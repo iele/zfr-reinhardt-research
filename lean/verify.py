@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic Lean 4.33.1 build, axiom audit, and optional `leanchecker --fresh`
-replay for all 39 upstream base modules and all 29 original modules.
+replay for all 39 upstream base modules and all 31 original modules.
 
 Usage:
     python3 lean/verify.py               # Build all modules + audit axioms
@@ -137,7 +137,7 @@ def main():
                 sys.exit(res.returncode)
             print(f"[OK]   ({idx:2d}/{len(order)}) {group_of[mod]:22s} / {mod}.lean")
 
-        # Compute terminal/root original modules (their transitive closures cover all 29 original modules)
+        # Compute terminal/root original modules (their transitive closures cover all 31 original modules)
         original_mods = [m for m in order if group_of[m] != "upstream_berkeley_base"]
         imported_by = {m: set() for m in order}
         for m in order:
