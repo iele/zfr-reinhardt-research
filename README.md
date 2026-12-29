@@ -5,7 +5,7 @@
 
 A systematic, two-ended mathematical and formal-verification investigation into the consistency vs. inconsistency of **`ZF + Reinhardt` (`ZFR`)**, **`ZF + Rank-Berkeley` (`rBC`)**, and the surrounding choiceless large cardinal hierarchy (`V_{λ+2} ≺ V_{λ+2}`, `V_{λ+3} ≺ V_{λ+3}`, `ZFR + λ-DC`, `ZF_2 + Super Reinhardt`, `ZF_2 + Totally Reinhardt`), inspired by and extending [`hzyhhzy/large-cardinal-research`](https://github.com/hzyhhzy/large-cardinal-research).
 
-> **Honest Research Status:** Neither the inconsistency nor the relative consistency of `ZF + Reinhardt` (`ZFR`) or `ZF + Rank-Berkeley` (`rBC`) has been settled here — **both remain open**. What this repository provides is a **36-wave, adversarial-audited map of 87 completely exhausted & calibrated barriers (`BANNED-01` – `BANNED-87`)**, **123 structured mathematical reports** (119 probe/audit reports + 4 milestone syntheses), a curated **[`LIVE_WEAPONS.md`](LIVE_WEAPONS.md)** registry of verified `ESCAPED-ZFC` pure-`ZF` theorems, an **[`ANTI_FRIENDLY_FIRE_PROTOCOL.md`](ANTI_FRIENDLY_FIRE_PROTOCOL.md)** governing our Wave 37+ Inventor/Prosecutor/Referee evolutionary invention campaign, and **29 Lean 4.33.1 machine-verified modules (35,729 lines, zero `sorry`, zero custom axioms, `leanchecker --fresh` replayed)**.
+> **Honest Research Status:** Neither the inconsistency nor the relative consistency of `ZF + Reinhardt` (`ZFR`) or `ZF + Rank-Berkeley` (`rBC`) has been settled here — **both remain open**. What this repository provides is a **36-wave, adversarial-audited map of 87 completely exhausted & calibrated barriers (`BANNED-01` – `BANNED-87`)**, **132 structured mathematical reports** (119 Core Wave 2–36 probe/audit reports + 9 Wave 37 Gen-1 Inventor/Prosecutor/Referee reports + 4 milestone syntheses), a curated **[`LIVE_WEAPONS.md`](LIVE_WEAPONS.md)** registry of **13 verified `ESCAPED-ZFC` pure-`ZF` theorems (`LW-01` – `LW-13`)**, an **[`ANTI_FRIENDLY_FIRE_PROTOCOL.md`](ANTI_FRIENDLY_FIRE_PROTOCOL.md)** governing our Wave 37+ Inventor/Prosecutor/Referee evolutionary invention campaign, and **29 Lean 4.33.1 machine-verified modules (35,729 lines, zero `sorry`, zero custom axioms, `leanchecker --fresh` replayed)**.
 
 ---
 
@@ -17,20 +17,21 @@ A systematic, two-ended mathematical and formal-verification investigation into 
 ├── LICENSE
 ├── NOTICE.md                           # Attribution for unmodified MIT upstream base files
 ├── DEAD_AND_DONE_BLACKLIST.md          # Canonical registry of BANNED-01 .. BANNED-87 (Waves 1–36)
-├── LIVE_WEAPONS.md                     # Curated registry of verified ESCAPED-ZFC pure-ZF weapons (LW-01+)
+├── LIVE_WEAPONS.md                     # Curated registry of verified ESCAPED-ZFC pure-ZF weapons (LW-01..13)
 ├── ANTI_FRIENDLY_FIRE_PROTOCOL.md      # Wave 37+ 4-rule Inventor / ZFC Prosecutor / Referee protocol
 ├── synthesis/                          # 4 milestone synthesis & seminar reports
 │   ├── reinhardt_two_ended_synthesis.md
 │   ├── zfr_wave8_synthesis.md
 │   ├── zfr_wave9_synthesis.md
 │   └── zfr_wave12_seminar_synthesis.md
-├── reports/                            # 119 detailed probe & adversarial audit reports (Waves 2–36)
+├── reports/                            # 128 detailed probe, audit, & evolutionary reports (Waves 2–37)
 │   ├── wave2_*.md
 │   ├── round3/
 │   ├── waves4_6/
 │   ├── wave8/ .. wave12_seminar/
 │   ├── wave13_probes/ .. wave31_probes/
-│   └── wave32_core/ .. wave36_core/
+│   ├── wave32_core/ .. wave36_core/
+│   └── wave37_gen1/                    # 9 reports (3 Tracks × Inventor / ZFC Prosecutor / Referee; LW-11..13)
 ├── lean/                               # Lean 4.33.1 formalizations (pure core, no Mathlib)
 │   ├── README.md
 │   ├── verify.py                       # Deterministic build + axiom audit + leanchecker replay
