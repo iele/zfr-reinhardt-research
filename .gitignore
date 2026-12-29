@@ -1,0 +1,11 @@
+*.olean
+*.ilean
+*.olean.server
+*.olean.private
+*.c
+*.o
+.lake/
+lean/.build/
+__pycache__/
+*.pyc
+.DS_Store
