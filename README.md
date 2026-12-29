@@ -1,11 +1,11 @@
-# ZFR / Choiceless Large Cardinal Research Corpus (Waves 1–30)
+# ZFR / Choiceless Large Cardinal Research Corpus (Waves 1–31)
 
 [![Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-blue.svg)](lean/lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A systematic, two-ended mathematical and formal-verification investigation into the consistency vs. inconsistency of **`ZF + Reinhardt` (`ZFR`)**, **`ZF + Rank-Berkeley` (`rBC`)**, and the surrounding choiceless large cardinal hierarchy (`V_{λ+2} ≺ V_{λ+2}`, `V_{λ+3} ≺ V_{λ+3}`, `ZFR + λ-DC`, `ZF_2 + Super Reinhardt`, `ZF_2 + Totally Reinhardt`), inspired by and extending [`hzyhhzy/large-cardinal-research`](https://github.com/hzyhhzy/large-cardinal-research).
 
-> **Honest Research Status:** Neither the inconsistency nor the relative consistency of `ZF + Reinhardt` (`ZFR`) or `ZF + Rank-Berkeley` (`rBC`) has been settled here — **both remain open**. What this repository provides is a **30-wave, adversarial-audited map of 69 completely exhausted & calibrated barriers (`BANNED-01` – `BANNED-69`)**, **105 structured mathematical reports**, and **29 Lean 4.33.1 machine-verified modules (35,729 lines, zero `sorry`, zero custom axioms, `leanchecker --fresh` replayed)** pinning down the exact structural, combinatorial, forcing, model-theoretic, and choice-theoretic boundaries of the problem.
+> **Honest Research Status:** Neither the inconsistency nor the relative consistency of `ZF + Reinhardt` (`ZFR`) or `ZF + Rank-Berkeley` (`rBC`) has been settled here — **both remain open**. What this repository provides is a **31-wave, adversarial-audited map of 72 completely exhausted & calibrated barriers (`BANNED-01` – `BANNED-72`)**, **108 structured mathematical reports**, and **29 Lean 4.33.1 machine-verified modules (35,729 lines, zero `sorry`, zero custom axioms, `leanchecker --fresh` replayed)** pinning down the exact structural, combinatorial, forcing, model-theoretic, and choice-theoretic boundaries of the problem.
 
 ---
 
