@@ -4,12 +4,12 @@ All formalizations target **Lean 4.33.1** (pure core Lean, **zero Mathlib depend
 
 ## Directory Layout
 
-| Directory | Files | Lines | Description |
+| Directory | Files | Lines | Mathematical Scope |
 | :--- | ---: | ---: | :--- |
-| `standalone/` | 15 | 18,216 | Self-contained zero-import Lean 4.33.1 core formalizations across Waves 2–10 & Wave 37 distillation (`ReinhardtFrontier`, `ReinhardtRoutes`, `ConsistencyWindow6B`, `W4ACores`, `X1–X3Cores`, `Wave8B/CCores`, `Wave9B/CCores`, `Wave10A/B/CCores`, **`DistilledWave37Cores`**). |
-| `end2end_zf/` | 9 | 9,926 | Original end-to-end first-order `ZF` modules built over `Bk.ModelsZFAxioms` (`ReinhardtBoundary`, `VHierarchy`, `InternalDef`, `ElemPreserves`, `ElemPreserves2`, `OrdOmegaR4_1`, `CoarseBerkeley4B1`, `CommutingNoGo6A`, **`LeastRankBerkeley`**). |
-| `wave8_8a/` | 5 | 6,049 | Wave 8-A end-to-end first-order `ZF` downward-barrier & Cliff-1 formalization (`DownwardCore8A`, `VRankEmb8A`, `VModelDef8A`, `Cliff1Ext8A`, `Verify8A`). |
-| `wave9_9a/` | 3 | 5,574 | Wave 9-A & Route T1 end-to-end first-order `ZF` refutations (`Wave9ACore`, `Verify9A`, **`CountableOrdBCP`** — refuting $\mathsf{BCP}_{\mathrm{rank}}([\mathrm{Ord}]^\omega)$ and atomic-predicate countable-ordinal rank-Berkeley). |
+| `first_order_zf/` | 9 | 9,926 | End-to-end first-order `ZF` theorems built directly over `Bk.ModelsZFAxioms`: least rank-Berkeley universal floor and unconditional $\operatorname{cf}(\lambda_{\min}) = \omega$ (`LeastRankBerkeley`), `Ord^ω`-proto-Berkeley (`OrdOmegaProtoBerkeley`), coarse-Berkeley (`CoarseBerkeleyNoGo`), commuting-witness no-go (`CommutingEmbeddingsNoGo`), boundary & rank-preservation infrastructure (`ReinhardtBoundary`, `VHierarchy`, `InternalDef`, `ElemPreserves`, `ElemPreserves2`). |
+| `extendible_cliff/` | 5 | 6,049 | End-to-end first-order `ZF` formalization of the sharp $V_{\kappa+1}$ vs. $V_{\kappa+2}$ cliff at every 1-extendible cardinal and downward reflection barriers (`DownwardBarrierCore`, `VRankEmbeddings`, `VModelDefinability`, `OneExtendibleCliff`, `VerifyExtendibleCliff`). |
+| `proto_berkeley_cliff/` | 3 | 5,574 | End-to-end first-order `ZF` refutations of $\mathsf{BCP}_{\mathrm{rank}}([\mathrm{Ord}]^\omega)$ and its atomic-predicate strengthening (`CountableOrdBCP`), plus $L_\omega(A)$-, $V_\omega(A)$-, and $V_\alpha(A)$-proto-Berkeley strengthenings (`ProtoBerkeleyCore`, `VerifyProtoBerkeley`). |
+| `standalone_cores/` | 15 | 18,216 | Zero-import pure-`ZF` algebraic, combinatorial, determinacy, forcing, and inner-model cores (`ChoicelessAlgebraicCores`, `ReinhardtFrontier`, `ReinhardtRoutes`, `ConsistencyWindowCores`, `DeltaApproxCores`, `GamesDeterminacyCores`, `ForcingLiftingCores`, `CategoryGraphCores`, `DeterminacyHODCores`, `SingularSuccessorCores`, `UltrapowerFactorizationCores`, `AlmostExtendibleCores`, `LaverIterationCores`, `ReverseForcingBaireCores`, `NonstandardCompactnessCores`). |
 | `upstream_berkeley_base/` | 39 | 6,313 | Verbatim MIT-licensed upstream base framework from [`hzyhhzy/large-cardinal-research`](https://github.com/hzyhhzy/large-cardinal-research) (`berkeley/lean/`). See [`../NOTICE.md`](../NOTICE.md). |
 
 **Total:** **32 original modules (39,765 lines)** + **39 untouched upstream modules (6,313 lines)** = **71 modules (46,078 lines)**.

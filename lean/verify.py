@@ -6,7 +6,7 @@ replay for all 39 upstream base modules and all 32 original modules.
 Usage:
     python3 lean/verify.py               # Build all modules + audit axioms
     python3 lean/verify.py --replay      # Also replay every original module with leanchecker --fresh
-    python3 lean/verify.py --group standalone
+    python3 lean/verify.py --group standalone_cores
 """
 
 import argparse
@@ -20,10 +20,10 @@ from pathlib import Path
 
 GROUPS = [
     "upstream_berkeley_base",
-    "end2end_zf",
-    "wave8_8a",
-    "wave9_9a",
-    "standalone",
+    "first_order_zf",
+    "extendible_cliff",
+    "proto_berkeley_cliff",
+    "standalone_cores",
 ]
 
 IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)", re.MULTILINE)
