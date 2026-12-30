@@ -5,7 +5,7 @@
 
 A systematic, two-ended mathematical and formal-verification investigation into the consistency vs. inconsistency of **`ZF + Reinhardt` (`ZFR`)**, **`ZF + Rank-Berkeley` (`rBC`)**, and the surrounding choiceless large cardinal hierarchy (`V_{λ+2} ≺ V_{λ+2}`, `V_{λ+3} ≺ V_{λ+3}`, `ZFR + λ-DC`, `ZF_2 + Super Reinhardt`, `ZF_2 + Totally Reinhardt`), inspired by and extending [`hzyhhzy/large-cardinal-research`](https://github.com/hzyhhzy/large-cardinal-research).
 
-> **Honest Research Status (2026-12-29):** Neither the inconsistency nor the relative consistency of `ZF + Reinhardt` (`ZFR`), `ZF + Rank-Berkeley` (`rBC`), `V_{λ+3} ≺ V_{λ+3}`, `ZFR + λ-DC`, `ZF_2 + TR`, or `1-ext(κ) + TR(κ)` has been settled here — **all remain open**. Start with **[`DISTILLED_CORE.md`](DISTILLED_CORE.md)** for the **5 standalone core theorems**, the **Final `ZFR + λ-DC` Kill-Shot verdicts**, and the **Dedicated `ZF_2 + TR` Campaign (T1–T3 + Cracks 1–2 & Residual Ultraproduct Strike)**. The full archive preserves **87 calibrated barriers (`BANNED-01` – `BANNED-87`)**, **176 structured mathematical reports** (119 Core Wave 2–36 reports + 45 Wave 37 Gen-1–Gen-5 reports + 2 Final `ZFR + λ-DC` Kill-Shot reports + 6 `ZF_2 + TR` T1–T3, Crack 1–2, & Residual Strike reports + 4 milestone syntheses), a frozen **[`LIVE_WEAPONS.md`](LIVE_WEAPONS.md)** registry (`LW-01` – `LW-25`), and **32 original Lean 4.33.1 machine-verified modules (39,765 lines; 71 modules / 46,078 lines including 39 untouched MIT upstream base files; zero `sorry`, zero custom axioms, `leanchecker --fresh` replayed)**.
+> **Honest Research Status (2026-12-30):** Neither the inconsistency nor the relative consistency of `ZF + Reinhardt` (`ZFR`), `ZF + Rank-Berkeley` (`rBC`), `V_{λ+3} ≺ V_{λ+3}`, `ZFR + λ-DC`, `ZF_2 + TR`, or `1-ext(κ) + TR(κ)` has been settled here — **all remain open**. Start with **[`DISTILLED_CORE.md`](DISTILLED_CORE.md)** for the **5 standalone core theorems**, the **Final `ZFR + λ-DC` Kill-Shot verdicts**, the **Dedicated `ZF_2 + TR` Campaign (T1–T3 + Cracks 1–2 & Residual Strike)**, and the **Final Clean-Sheet `ZFR ⊢ ⊥` Audit (6/6 killed)**. The full archive preserves **87 calibrated barriers (`BANNED-01` – `BANNED-87`)**, **178 structured mathematical reports** (119 Core Wave 2–36 reports + 45 Wave 37 Gen-1–Gen-5 reports + 2 Final `ZFR + λ-DC` Kill-Shot reports + 6 `ZF_2 + TR` T1–T3, Crack 1–2, & Residual Strike reports + 2 Clean-Sheet `ZFR ⊢ ⊥` Local/Global Root reports + 4 milestone syntheses), a frozen **[`LIVE_WEAPONS.md`](LIVE_WEAPONS.md)** registry (`LW-01` – `LW-25`), and **32 original Lean 4.33.1 machine-verified modules (39,765 lines; 71 modules / 46,078 lines including 39 untouched MIT upstream base files; zero `sorry`, zero custom axioms, `leanchecker --fresh` replayed)**.
 
 ---
 
@@ -25,11 +25,12 @@ A systematic, two-ended mathematical and formal-verification investigation into 
 │   ├── zfr_wave8_synthesis.md
 │   ├── zfr_wave9_synthesis.md
 │   └── zfr_wave12_seminar_synthesis.md
-├── reports/                            # 172 detailed probe, audit, evolutionary, Kill-Shot, & TR reports
+├── reports/                            # 174 detailed probe, audit, evolutionary, Kill-Shot, TR, & Clean-Sheet reports
 │   ├── wave2_*.md .. wave36_core/      # 119 Core Wave 2–36 reports
 │   ├── wave37_gen1/ .. wave37_gen5/    # 45 Wave 37 Gen-1–Gen-5 reports (5 gens × 9 reports; LW-11..25)
 │   ├── final_killshot/                 # 2 Final ZFR + λ-DC Kill-Shot obstruction reports (Strikes A & B)
-│   └── tr_campaign/                    # 6 Dedicated ZF_2 + TR reports (Routes T1–T3 + Cracks 1–2 & Residual Strike)
+│   ├── tr_campaign/                    # 6 Dedicated ZF_2 + TR reports (Routes T1–T3 + Cracks 1–2 & Residual Strike)
+│   └── zfr_clean_sheet/                # 2 Final Clean-Sheet ZFR ⊢ ⊥ Local & Global Root audits (6/6 candidates killed)
 ├── lean/                               # Lean 4.33.1 formalizations (pure core, no Mathlib)
 │   ├── README.md
 │   ├── verify.py                       # Deterministic build + axiom audit + leanchecker replay
