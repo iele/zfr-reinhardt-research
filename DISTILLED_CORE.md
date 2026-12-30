@@ -77,15 +77,16 @@
 
 ## 2. Lean 4.33.1 Verification Highlight Table
 
-All **70 Lean 4.33.1 modules** (**31 original modules = 38,702 lines** + **39 untouched MIT upstream modules = 6,313 lines**, total **45,015 lines**) compile with `-DwarningAsError=true`, **zero `sorry`**, **zero custom axioms** (only standard `propext`, `Classical.choice`, `Quot.sound`), and clean-room **`leanchecker --fresh`** kernel replay:
+All **71 Lean 4.33.1 modules** (**32 original modules = 39,765 lines** + **39 untouched MIT upstream modules = 6,313 lines**, total **46,078 lines**) compile with `-DwarningAsError=true`, **zero `sorry`**, **zero custom axioms** (only standard `propext`, `Classical.choice`, `Quot.sound`), and clean-room **`leanchecker --fresh`** kernel replay:
 
 | Module | Group | Lines | Key Verified Theorems | Kernel Replay |
 | :--- | :--- | ---: | :--- | :--- |
+| **[`CountableOrdBCP.lean`](lean/wave9_9a/CountableOrdBCP.lean)** *(NEW — Route T1 Thm B2)* | `wave9_9a` | **1,063** | `Bk.ModelsZFAxioms.no_boundedCritCountableOrd` ($\mathrm{ZF} \vdash \neg\mathsf{BCP}_{\mathrm{rank}}([\mathrm{Ord}]^\omega)$) & **strictly stronger atomic-predicate `no_predRankBerkeleyCountableOrd`** across all first-order models of `ZF` (381 decls audited) | `leanchecker --fresh` **PASS (exit 0)** |
 | **[`LeastRankBerkeley.lean`](lean/end2end_zf/LeastRankBerkeley.lean)** *(NEW)* | `end2end_zf` | **2,287** | `Bk.ModelsZFAxioms.least_rBC_universal_floor`, `least_rBC_cofinality_omega_of_fixing`, **unconditional `least_rBC_cofinality_omega`** across all first-order models of `ZF` (628 decls audited) | `leanchecker --fresh` **PASS (exit 0)** |
 | **[`DistilledWave37Cores.lean`](lean/standalone/DistilledWave37Cores.lean)** *(NEW)* | `standalone` | **686** | `phi_not_internal` (0 axioms), `disjoint_image_iff` (0 axioms), `twin_section_fix_inter` (0 axioms), `exact_enum_collapse` & `global_case_R_forced` (0 axioms), `kappa_dc_equiv_lambda_dc` (124 decls audited) | `leanchecker --fresh` **PASS (exit 0)** |
 | [`ReinhardtBoundary.lean`](lean/end2end_zf/ReinhardtBoundary.lean) + 7 core `end2end_zf/` modules | `end2end_zf` | 7,639 | End-to-end first-order `ZF` refutations of `Ord^ω`-preserving (`OrdOmegaR4_1`), coarse-Berkeley (`CoarseBerkeley4B1`), and commuting-witness (`CommutingNoGo6A`) strengthenings | `leanchecker --fresh` **PASS (exit 0)** |
 | [`wave8_8a/Verify8A.lean`](lean/wave8_8a/Verify8A.lean) (5 modules) | `wave8_8a` | 6,049 | End-to-end first-order `ZF` Wave 8-A downward barrier & Cliff-1 formalization | `leanchecker --fresh` **PASS (exit 0)** |
-| [`wave9_9a/Verify9A.lean`](lean/wave9_9a/Verify9A.lean) (2 modules) | `wave9_9a` | 4,511 | End-to-end first-order `ZF` refutation of $L_\omega(A)$-, $V_\omega(A)$-, and $V_\alpha(A)$-proto-Berkeley strengthenings (zero `CofGtOmega`, internal `gDef`) | `leanchecker --fresh` **PASS (exit 0)** |
+| [`wave9_9a/Verify9A.lean`](lean/wave9_9a/Verify9A.lean) (2 prior modules) | `wave9_9a` | 4,511 | End-to-end first-order `ZF` refutation of $L_\omega(A)$-, $V_\omega(A)$-, and $V_\alpha(A)$-proto-Berkeley strengthenings (zero `CofGtOmega`, internal `gDef`) | `leanchecker --fresh` **PASS (exit 0)** |
 | 14 prior `standalone/` modules (Waves 2–10) | `standalone` | 17,530 | Zero-import formalizations of no-go walls, consistency-window reductions, forcing obstructions, anti-covering bounds, and structural dichotomies | `verify.py` + `leanchecker --fresh` **PASS** |
 
 ---
@@ -101,9 +102,19 @@ Both strikes were executed with **zero `LW` bloat** and strict Rule-1 `ZFC` cali
 
 ---
 
-## 4. What Was NOT Achieved (Explicit Ledger)
+## 4. Dedicated `ZF_2 + TR` (`KM + TR`) Three-Route Campaign Summary (Zero `LW` Bloat)
 
-1. No proof of inconsistency or relative consistency for `ZFR`, `rBC`, `V_{λ+3} ≺ V_{λ+3}`, or `ZFR + λ-DC`.
-2. No resolution of Regime I vs. Regimes II–III in $M_2$ (Door I-a and Door I-b remain open).
+| Route & Target | Binary Verdict | Key Verified Theorems & Sharp Obstructions |
+| :--- | :--- | :--- |
+| **[Route T1](reports/tr_campaign/route_T1_cliff_downward_cut.md):** Downward cut from `Club Berkeley` / `No-Berkeley` to `KM + TR` ($K$-class self-reference & sharpest `TR + X ⊢ ⊥` cliff) | **T1-A (`KM + TR ⊢ ⊥`): `CLEAN OBSTRUCTION / SURVIVES`**<br>**T1-B (Sharpest Cliff): `SHARP 3-AXIS CLIFF MAPPED`** | **Thms A0–A3:** Automatic unboundedness of `TR_min`; Global Disagreement Cutoff $\operatorname{crit}(e) > \alpha^*(j_1, j_2)$; $E_{f,L}^G \cap \mathrm{HEF}(e) = \emptyset$; bare-`KM` $K^{(\mathrm{Ord})}$ non-monotonicity at $\lambda(e)$ (`C5-1`).<br>**Thm B1:** Minimal-crit $\Sigma^1_1$ dies in 3 lines, yet full `KM + Club-TR_{Σ^1_∞}` is modeled by $(V_\lambda, V_{\lambda+1})$ from `1-ext TR` (`OPEN`).<br>**Thm B2 (Lean-verified in [`CountableOrdBCP.lean`](lean/wave9_9a/CountableOrdBCP.lean)):** Pure `ZF` refutes $\mathsf{BCP}_{\mathrm{rank}}([\mathrm{Ord}]^\omega)$ and even atomic-predicate $\mathsf{PredRankBerkeleyCountableOrd}$ (triply sharp against `ZFR ⊢ BCP([Ord]^{<ω})` and `KM + TR ⊢ ∀A ∃δ rBC_A(δ)`).<br>**Thm B3:** `1-ext(κ) + TR_2(κ)` on $\mathcal{P}(\mathcal{P}(\kappa))$ is refuted in pure `ZF` via `oneExtSeries`. |
+| **[Route T2](reports/tr_campaign/route_T2_set_exhaustion_killshot.md):** `KM + TR` Set-Exhaustion Collapse (`M^{set} = M`) & Multi-Attainer / Stage-0 Fixity Kill-Shot | **Door T2-A: `CLEAN OBSTRUCTION / SURVIVES`**<br>**Door T2-B: `CLEAN OBSTRUCTION / SURVIVES`** | **Thms T2-1..T2-5:** Permanently seals Gen-5 Track C (`C6-1`/`C6-2`): $\overline{J_\theta} \cap \mathrm{Reg} = \overline{J_\theta} \cap C_\emptyset = \emptyset$ (Regime II $U_e^{\mathrm{sup}}(\delta^*)$ cleanly disjoint from $J_\theta \subseteq S_\omega$); $\theta \notin \mathrm{SR}(\mathcal{F}_{<\alpha})$ ($\forall \alpha \ge \theta$); $\kappa_n(i)$-orbit $h = \bigcup_n (e'_n \upharpoonright V_{\kappa_n})$ has $i^+(h) = h$, $\lambda(h) < \kappa_0$, $h(\kappa_0) > \kappa_0$ evading `LW-01`/`LW-11`(1); Stage-0 Fixity & Bonus R-1 realized in plain `ZFR` via $X_m = \mathrm{Fix}(j_m) \cap X$; $j_r \upharpoonright V_\mu \notin \mathrm{EF}(j)$ seals non-$j_s$-fixing lifts. |
+| **[Route T3](reports/tr_campaign/route_T3_TR_vs_OP_KWP1.md):** Human Open Problem (Goldberg MO `#512602`): Does `KM + TR` refute Set-Form `OP` or `KWP_1`? | **Q-T3a (`KM + TR ⊢ ¬OP`): `CLEAN OBSTRUCTION / OPEN`**<br>**Q-T3b (`KM + TR ⊢ ¬KWP_1`): `CLEAN OBSTRUCTION / OPEN`** | **Thm 1:** 8-line pure-`ZF` proto-Berkeley refutation of $\mathsf{AC}_2(V_{\delta+3}), \mathsf{LO}(V_{\delta+2}), \mathsf{OP}, \mathsf{KWP}_1$ (zero Ketonen ranks).<br>**Thm 2:** Sharp cutoff $K_{\mathrm{LO}}(\beta+2) > \beta+2$ & pure-`ZFR` kill $\mathrm{LO}(V_{\lambda+2}) \cap \mathrm{EF}(j) = \emptyset$ (strengthening `OD_{V_λ}` across $\mathrm{HEF}(j) \subsetneq \mathrm{EF}(j)$).<br>**Thm 3:** Pure-`ZF` Hartogs-limit kill ($\aleph(X) = \aleph(\mathcal{P}(X)) = \theta$ limit of measurables $\implies \neg\mathsf{KWP}_1$) & exact even-periodicity sandwich $\theta_\varepsilon \le \gamma(V_\varepsilon) \le \gamma(V_{\varepsilon+1}) < \theta_{\varepsilon+2} \le \gamma(V_{\varepsilon+2}) < \aleph(V_{\varepsilon+3}) \le \theta_{\varepsilon+4}$ with $\gamma(V_\gamma) = \gamma$ on $S_{\mathrm{rr},\omega}$, harmonizing with `N_ν ⊨ NBG + TR + KWP^*_1 + KWP_2`. |
+
+---
+
+## 5. What Was NOT Achieved (Explicit Ledger)
+
+1. No proof of inconsistency or relative consistency for `ZFR`, `rBC`, `V_{λ+3} ≺ V_{λ+3}`, `ZFR + λ-DC`, or `KM + TR` (`ZF_2 + TR`).
+2. No resolution of Regime I vs. Regimes II–III in $M_2$ (Door I-a and Door I-b remain open), and no resolution of Goldberg's open problem `KM + TR ⊢ ¬OP` / `¬KWP_1`.
 3. No elimination of the `+2` rank gap between `No-Berkeley` / `I_0(λ)` and `V_{λ+3} ≺ V_{λ+3}` / `rBC(λ)`.
-4. Routine continuation of Wave 37 beyond Gen-5 (`LW-26+`) was deliberately halted: without a genuinely new conceptual paradigm outside the 87 catalogued barriers and the 6 `ZFR + λ-DC` obstructions above, further `LW` accumulation has diminishing marginal return.
+4. Both the Gen-5 Track C (`M^{set} = M`) engine and the direct downward `No-Berkeley` $\to$ `KM + TR` port are now decisively closed with exact structural obstruction theorems.
