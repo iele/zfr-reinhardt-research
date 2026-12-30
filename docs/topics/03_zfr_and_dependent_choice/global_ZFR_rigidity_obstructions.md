@@ -2,7 +2,7 @@
 
 > **Overall Verdict:** **`ALL 3 CANDIDATES KILLED — NO VIABLE GLOBAL ZFR ENGINE FOUND`**  
 > **Scope:** Single-shot clean-sheet search exclusively targeting `ZFR ⊢ ⊥` (and `ZFR + λ-DC ⊢ ⊥` / `ZF + rBC(λ) ⊢ ⊥`) via mechanisms that genuinely exploit all three global proper-class pillars of `ZFR`: (i) codomain-all-$V$ elementarity $j : V \prec V$, (ii) global rank amenability $j \upharpoonright V_\alpha \in V$ for every $\alpha \in \mathrm{Ord}$, and (iii) full `ZF(j)` Separation/Replacement across all of `Ord`.  
-> **Novelty & Non-Overlap Audit:** Checked against [`DEAD_AND_DONE_BLACKLIST.md`](../../DEAD_AND_DONE_BLACKLIST.md) (`BANNED-01`–`BANNED-87`) and [`DISTILLED_CORE.md`](../../DISTILLED_CORE.md) (Cores 1–5, Strikes A–B, Routes T1–T3). All three candidates are strictly outside `BANNED-01`–`BANNED-87` and strictly vanish or fail in $(L(V_{\lambda+1}), j)$ (`I_0(λ)`), in `ZFC + I_2(λ)`, and in every bounded $V_{\lambda+n} \prec V_{\lambda+n}$ (`M_0`, `M_2`). Zero side quests; `LIVE_WEAPONS.md` untouched.
+> **Novelty & Non-Overlap Audit:** Checked against [`DEAD_AND_DONE_BLACKLIST.md`](../../overview/obstruction_catalog.md) (`BANNED-01`–`BANNED-87`) and `DISTILLED_CORE.md` (Cores 1–5, Strikes A–B, Routes T1–T3). All three candidates are strictly outside `BANNED-01`–`BANNED-87` and strictly vanish or fail in $(L(V_{\lambda+1}), j)$ (`I_0(λ)`), in `ZFC + I_2(λ)`, and in every bounded $V_{\lambda+n} \prec V_{\lambda+n}$ (`M_0`, `M_2`). Zero side quests; `LIVE_WEAPONS.md` untouched.
 
 ---
 

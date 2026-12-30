@@ -1,12 +1,12 @@
 # Wave 8 Ruthless Adversarial Audit Report — Team 8-A
 
 **Audited Artifacts:**
-- [`/tmp/reinhardt_lab/wave8/team8a/report.md`](file:///tmp/reinhardt_lab/wave8/team8a/report.md)
-- [`/tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean) (1,469 lines)
-- [`/tmp/reinhardt_lab/wave8/team8a/lean/VRankEmb8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/VRankEmb8A.lean) (1,225 lines)
-- [`/tmp/reinhardt_lab/wave8/team8a/lean/VModelDef8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/VModelDef8A.lean) (1,509 lines)
-- [`/tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean) (1,757 lines)
-- [`/tmp/reinhardt_lab/wave8/team8a/lean/Verify8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Verify8A.lean) (89 lines)
+- `/tmp/reinhardt_lab/wave8/team8a/report.md`
+- [`/tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean`](../../../../lean/extendible_cliff/DownwardBarrierCore.lean) (1,469 lines)
+- [`/tmp/reinhardt_lab/wave8/team8a/lean/VRankEmb8A.lean`](../../../../lean/extendible_cliff/VRankEmbeddings.lean) (1,225 lines)
+- [`/tmp/reinhardt_lab/wave8/team8a/lean/VModelDef8A.lean`](../../../../lean/extendible_cliff/VModelDefinability.lean) (1,509 lines)
+- [`/tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean`](../../../../lean/extendible_cliff/OneExtendibleCliff.lean) (1,757 lines)
+- [`/tmp/reinhardt_lab/wave8/team8a/lean/Verify8A.lean`](../../../../lean/extendible_cliff/VerifyExtendibleCliff.lean) (89 lines)
 
 **Overall Verdict:**
 - **All 7 Lean 4.33.1 theorems in `Verify8A.lean` are MATHEMATICALLY GENUINE, NON-VACUOUS, NON-DEGENERATE, AND KERNEL-VERIFIED (`SOLID`, with minor scope caveats on `no_iterSucc_proto_berkeley`).** Unlike Wave 7's degenerate `WeakRankBerkeley`, there are **zero** swapped quantifiers, **zero** `Fragment (vRank τ)` shortcuts, **zero** `sorry`/`admit`/custom axioms, and **zero** modifications to the read-only upstream repository.
@@ -43,7 +43,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
 ## 2. Itemized Audit of Every Lean Definition & Theorem (Quantifier Order, Non-Degeneracy, Faithfulness)
 
 ### 2.1 `Elementary` & `ElemEmb` (Meta-Level vs Internal Satisfaction)
-- **Definitions:** [`Embeddings.lean:53-55`](file:///home/antigravity/large-cardinal-research/berkeley/lean/Embeddings.lean#L53-L55) (`Elementary M j`) and [`VRankEmb8A.lean:268-270`](file:///tmp/reinhardt_lab/wave8/team8a/lean/VRankEmb8A.lean#L268-L270) (`ElemEmb M N p`):
+- **Definitions:** [`Embeddings.lean:53-55`](../../../../lean/upstream_berkeley_base/Embeddings.lean#L53-L55) (`Elementary M j`) and [`VRankEmb8A.lean:268-270`](../../../../lean/extendible_cliff/VRankEmbeddings.lean#L268-L270) (`ElemEmb M N p`):
   `IsFun p M N ∧ ∀ {ι : Type} (φ : Formula ι) (v : ι → V), (∀ i, v i ∈ M) → (φ.sat M v ↔ φ.sat N (fun i => app p (v i)))`.
 - **Audit:**
   - `Formula` ranges over **all standard (meta-level) finite first-order formulas** in `{=, ∈}` (equivalent to finite variable names `FinElementary`, upstream `FiniteNames.lean:109`). It is NOT a bounded fragment like `Fragment`!
@@ -52,7 +52,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
   - Could $V = L$ satisfy `Elementary (vRank κ) q` for a `ClosedRank κ` with `CriticalAt q c` ($c \in \kappa$)? **NO.** Beyond Team 8-A's Lean-verified `TR2Minus_crit_cardinal` (showing $c$ is an uncountable limit cardinal, already ruling out Wave 7's $\omega + \omega$), $U = \{A \subseteq c : c \in q(A)\}$ is a $c$-complete nonprincipal ultrafilter on $c$ (using `vRank κ` closure below limit $\kappa$), which is impossible in $V = L$ by Scott's theorem (using only finitely many standard formulas).
 - **Verdict:** **SOLID**.
 
-### 2.2 `TwoCallProto` & `no_twoCall_proto` ([`DownwardCore8A.lean:70-244`](file:///tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean#L70-L244))
+### 2.2 `TwoCallProto` & `no_twoCall_proto` ([`DownwardCore8A.lean:70-244`](../../../../lean/extendible_cliff/DownwardBarrierCore.lean#L70-L244))
 - **Exact Lean definitions:**
   - `Call1Holds δ := Ord δ ∧ ∃ j c, CriticalAt j c ∧ c ∈ δ ∧ Call1Req δ j`
   - `Call2Holds δ := ∀ h s, Ord h → Thin h → δ ⊆ h → ListAt h s → (∀ n ∈ ω, app s n ∈ KW h h) → ∃ q c, CriticalAt q c ∧ c ∈ δ ∧ LowerMap (succ h) (localRecord (succ h)) q ∧ app q h = h ∧ app q s = s`
@@ -64,7 +64,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
   - `no_twoCall_proto` (`DownwardCore8A.lean:238`) refutes `∃ δ, TwoCallProto δ`.
 - **Verdict:** **SOLID**.
 
-### 2.3 `twinSeries_infinite_aperiodic_orbit` ([`DownwardCore8A.lean:352-399`](file:///tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean#L352-L399))
+### 2.3 `twinSeries_infinite_aperiodic_orbit` ([`DownwardCore8A.lean:352-399`](../../../../lean/extendible_cliff/DownwardBarrierCore.lean#L352-L399))
 - **Exact Lean statement:** Given any `TwoMaps` fork `(h, d, e)` with `TwinSeries h d e b s`, there exists a single `p_low` (independent of `M, q, c`, extracted from `control_lower (succ h) (localRecord (succ h))`, hence $\mathrm{OD}(\{h\})$) such that for ANY transitive `M`, ANY `Fragment M q` fixing `p_low` and `h` with `s ∈ M`, and ANY `c ∈ δ` moved by `q`, `∀ k1 k2 : Nat, k1 ≠ k2 → iterApp q k1 s ≠ iterApp q k2 s`.
 - **Audit:**
   - Quantifier order (`∃ p_low` outside `∀ M q c`) is exact.
@@ -73,7 +73,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
   - Note on `report.md` §2.2 ("zero fixed points on `Top(M^*)`" under arbitrary $k \in \mathcal{A}_j$): for $k = j$ itself, $j(j^n(B)) = j^{n+1}(B) \neq j^n(B)$ follows directly from `k1 = n, k2 = n+1`; for a distinct $k \in \mathcal{A}_j$, non-fixing of $j^n(B)$ requires applying Theorem 4 to the shifted `TwinSeries` $j^n(s)$ of $(h, j^n(d), j^n(e))$, which is valid provided $j$ fixes both $\delta$ and $h$ (true in Case B under `ZFR` at $\delta = \lambda$).
 - **Verdict:** **SOLID**.
 
-### 2.4 `OmegaClosedProtoBerkeley` & `no_omegaClosed_proto_berkeley` ([`DownwardCore8A.lean:404-1041`](file:///tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean#L404-L1041))
+### 2.4 `OmegaClosedProtoBerkeley` & `no_omegaClosed_proto_berkeley` ([`DownwardCore8A.lean:404-1041`](../../../../lean/extendible_cliff/DownwardBarrierCore.lean#L404-L1041))
 - **Exact Lean definitions:**
   - `OmegaClosed M := ∀ f, IsFun f (omega V) M → f ∈ M`
   - `CofGtOmega ρ := Ord ρ ∧ omega V ∈ ρ ∧ ∀ g, IsFun g (omega V) ρ → ∃ b, b ∈ ρ ∧ ∀ n ∈ ω, app g n ∈ b`
@@ -95,7 +95,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
   - Line 156 repeats the non-transitive formula $X_{n+1} = X_n \cup \mathrm{funcs}(\kappa, X_n)$ for the $\kappa$-closed generalization (though the generalization *does* work if written with length-$\rho$ iteration, $\kappa \in \mathrm{pinBase}$, `pinCode p`, and Kuratowski pair parts).
 - **Verdict:** Lean theorem is **SOLID**; prose sketch in `report.md` lines 151 & 156 is **REPAIR NEEDED**.
 
-### 2.5 `IterSuccProtoBerkeley` & `no_iterSucc_proto_berkeley` ([`DownwardCore8A.lean:1045-1179`](file:///tmp/reinhardt_lab/wave8/team8a/lean/DownwardCore8A.lean#L1045-L1179))
+### 2.5 `IterSuccProtoBerkeley` & `no_iterSucc_proto_berkeley` ([`DownwardCore8A.lean:1045-1179`](../../../../lean/extendible_cliff/DownwardBarrierCore.lean#L1045-L1179))
 - **Exact Lean definitions:**
   - `iterSucc 0 N = N`, `iterSucc (n+1) N = succ (iterSucc n N)`
   - `IterSuccProtoBerkeley (n : Nat) (δ : V) := Ord δ ∧ ∀ N, TransSet N → δ ∈ N → ∃ j c, Elementary (iterSucc n N) j ∧ CriticalAt j c ∧ c ∈ δ`
@@ -105,22 +105,22 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
   - **Prose check for $L_n(A)$-Proto-Berkeley (`report.md` line 162):** The prose claim that $L_n(A)$-Proto-Berkeley is refuted for every finite $n < \omega$ IS mathematically true, **but** line 162's parenthetical justification (*"$L_0(N) = N$ is definable as the unique $\subseteq$-maximal transitive set of minimal rank"*) is garbled. The clean true argument is identical to `iterSucc`: for any transitive $N$ and every $k \ge 0$, every $z \in L_{k+1}(N) = \mathrm{Def}(L_k(N))$ satisfies $z \subseteq L_k(N)$ and $L_k(N) \in L_{k+1}(N)$, so $L_k(N)$ is the **unique $\subseteq$-largest element** of $L_{k+1}(N)$, and $n$ peeling steps fix $L_0(N) = N$.
   - **Prose check at $\alpha = \omega$ (`report.md` lines 27, 165–173):**
     - $L_\omega(V_\tau \cup \{V_\tau, \{V_\tau, p_2\}\}) = L_\omega(V_\tau) \in \mathrm{OD}$ (for $p_2 \in V_\tau$) is **TRUE** ($V_\tau \in L_1(V_\tau)$, $\{V_\tau, p_2\} \in L_2(V_\tau)$, $N \in L_3(V_\tau)$).
-    - $L_\omega(\mathrm{tc}(\{p_2\})) = L_\omega(A_h) \in \mathrm{OD}(\{h\})$ is **TRUE** — verified against [`Arena.lean:77-79`](file:///home/antigravity/large-cardinal-research/berkeley/lean/Arena.lean#L77-L79) and [`Lower.lean:19-21`](file:///home/antigravity/large-cardinal-research/berkeley/lean/Lower.lean#L19-L21) that `s ∈ arena (succ h) ⊆ tc({p_low}) = A_h`, so the few extra Kuratowski pairs in $\mathrm{tc}(\{p_2\}) \setminus A_h$ are definable over $A_h$ in finite steps!
+    - $L_\omega(\mathrm{tc}(\{p_2\})) = L_\omega(A_h) \in \mathrm{OD}(\{h\})$ is **TRUE** — verified against [`Arena.lean:77-79`](../../../../lean/upstream_berkeley_base/Arena.lean#L77-L79) and [`Lower.lean:19-21`](../../../../lean/upstream_berkeley_base/Lower.lean#L19-L21) that `s ∈ arena (succ h) ⊆ tc({p_low}) = A_h`, so the few extra Kuratowski pairs in $\mathrm{tc}(\{p_2\}) \setminus A_h$ are definable over $A_h$ in finite steps!
     - The analysis of $M = L_\alpha(V_{h+1} \cup \{s\})$ (lines 169–173) — including $h \setminus \{\operatorname{crit}(t)\} \notin \operatorname{ran}(t^+)$ and why Ketonen minimization fails to pin $s$ — is **TRUE** and honest in leaving $L_\omega(A)$-Berkeley genuinely open.
 - **Verdict:** **SOLID WITH CAVEAT** (meta-level `Nat`; `iterSucc` is weaker than `L_n`; garbled parenthetical on line 162).
 
-### 2.6 `OneExtendible`, `TR2Minus`, `P2Fixing`, `no_1extendible_TR2`, `no_1extendible_P2_fixing` ([`VRankEmb8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/VRankEmb8A.lean), [`VModelDef8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/VModelDef8A.lean), [`Cliff1Ext8A.lean`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean))
+### 2.6 `OneExtendible`, `TR2Minus`, `P2Fixing`, `no_1extendible_TR2`, `no_1extendible_P2_fixing` ([`VRankEmb8A.lean`](../../../../lean/extendible_cliff/VRankEmbeddings.lean), [`VModelDef8A.lean`](../../../../lean/extendible_cliff/VModelDefinability.lean), [`Cliff1Ext8A.lean`](../../../../lean/extendible_cliff/OneExtendibleCliff.lean))
 - **Exact Lean definitions:**
   - `vRank α`: exact cumulative hierarchy $V_\alpha = \bigcup_{\beta < \alpha} \mathcal{P}(V_\beta)$ (`vRank_eq`, `vRank_succ`).
-  - `OneExtendible κ := Ord κ ∧ ∃ H p, Ord H ∧ ElemEmb (vRank (succ κ)) (vRank (succ H)) p ∧ CriticalAt p κ` ([`VRankEmb8A.lean:688-689`](file:///tmp/reinhardt_lab/wave8/team8a/lean/VRankEmb8A.lean#L688-L689)).
+  - `OneExtendible κ := Ord κ ∧ ∃ H p, Ord H ∧ ElemEmb (vRank (succ κ)) (vRank (succ H)) p ∧ CriticalAt p κ` ([`VRankEmb8A.lean:688-689`](../../../../lean/extendible_cliff/VRankEmbeddings.lean#L688-L689)).
     - Exact formalization of 1-extendibility ($p : V_{\kappa+1} \prec V_{H+1}$, $\operatorname{crit}(p) = \kappa$). `OneExtendible.props` proves `app p κ = H`, `κ ∈ H`, `∀ x ∈ vRank κ, app p x = x`, `ClosedRank κ`, `ClosedRank H`. Completely standard `ZFC`-compatible large cardinal (NOT secretly inconsistent!).
-  - `liftFun κ q A := un (repl κ (fun ξ => app q (cap A ξ)))` ([`Cliff1Ext8A.lean:886-887`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean#L886-L887)).
+  - `liftFun κ q A := un (repl κ (fun ξ => app q (cap A ξ)))` ([`Cliff1Ext8A.lean:886-887`](../../../../lean/extendible_cliff/OneExtendibleCliff.lean#L886-L887)).
     - Exact canonical lift $q^+(A) = \bigcup_{\xi < \kappa} q(A \cap \xi)$ for $A \subseteq \kappa$.
-  - `TR2Minus κ := ∀ S, S ⊆ pow κ → ∃ q c, Elementary (vRank κ) q ∧ CriticalAt q c ∧ c ∈ κ ∧ ∀ A, A ∈ pow κ → (A ∈ S ↔ liftFun κ q A ∈ S)` ([`Cliff1Ext8A.lean:890-892`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean#L890-L892)).
+  - `TR2Minus κ := ∀ S, S ⊆ pow κ → ∃ q c, Elementary (vRank κ) q ∧ CriticalAt q c ∧ c ∈ κ ∧ ∀ A, A ∈ pow κ → (A ∈ S ↔ liftFun κ q A ∈ S)` ([`Cliff1Ext8A.lean:890-892`](../../../../lean/extendible_cliff/OneExtendibleCliff.lean#L890-L892)).
     - **Quantifier order check:** `∀ S ⊆ P(κ), ∃ q c, ...` — **CORRECT** (NOT the trivial `∃ q ∀ S`!).
     - **Preservation law check:** Uses the exact non-surjective pullback law `A ∈ S ↔ liftFun κ q A ∈ S` (NOT the bogus `q^+[S] = S`!).
     - **Domain check:** `q` acts ONLY on $V_\kappa$ (`Elementary (vRank κ) q`), with genuine full `Elementary`.
-  - `P2Fixing κ := ∀ S, S ⊆ pow κ → ∃ q c, Elementary (vRank (succ (succ κ))) q ∧ CriticalAt q c ∧ c ∈ κ ∧ app q κ = κ ∧ app q S = S` ([`Cliff1Ext8A.lean:895-897`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean#L895-L897)).
+  - `P2Fixing κ := ∀ S, S ⊆ pow κ → ∃ q c, Elementary (vRank (succ (succ κ))) q ∧ CriticalAt q c ∧ c ∈ κ ∧ app q κ = κ ∧ app q S = S` ([`Cliff1Ext8A.lean:895-897`](../../../../lean/extendible_cliff/OneExtendibleCliff.lean#L895-L897)).
     - **Quantifier order check:** `∀ S ⊆ P(κ), ∃ q c, ...` — **CORRECT**.
     - **Domain check:** `q` acts on the single fixed rank segment $V_{\kappa+2}$, with `crit(q) < κ`, `q(κ) = κ`, `q(S) = S`.
     - `P2Fixing.to_TR2Minus` (`Cliff1Ext8A.lean:922`) proves `ClosedRank κ → P2Fixing κ → TR2Minus κ` cleanly by relativizing formulas to `vRank κ` inside `vRank (succ (succ κ))` and proving `app q A = liftFun κ q0 A`.
@@ -131,13 +131,13 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
   - **Does it refute `TR`, `SR`, or `ZFR`? Is `P2Fixing κ` / `TR2Minus κ` stronger than `TR(κ)`?**
     `TR(κ)` (Totally Reinhardt) fixes **1st-order predicates $A \subseteq V_\kappa$ ($A \in V_{\kappa+1}$)** with unbounded critical points, whereas `TR2Minus κ` / `P2Fixing κ` fixes **2nd-order families $S \subseteq \mathcal{P}(\kappa)$ ($S \in V_{\kappa+2}$)** with a single critical point $< \kappa$. Thus `TR2Minus κ` is formally incomparable with `TR(κ)` (stronger in parameter rank by one power set: $V_{\kappa+1} \to \mathcal{P}^2(\kappa) \subseteq V_{\kappa+2}$; weaker in critical-point unboundedness). Hence `TR`, `SR`, and `ZFR` all survive, while **every** 2nd-order lift of `TR` (fixing subsets of $\mathcal{P}(\kappa)$) at any 1-extendible/Reinhardt cardinal is refuted in pure `ZF`!
 - **Verification of Empty-Pass Obstruction (`Theorem 3B'`, $Z(\kappa, s) = \emptyset$):**
-  - Checked [`Cliff1Ext8A.lean:1593-1724`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Cliff1Ext8A.lean#L1593-L1724) line by line.
+  - Checked [`Cliff1Ext8A.lean:1593-1724`](../../../../lean/extendible_cliff/OneExtendibleCliff.lean#L1593-L1724) line by line.
   - `htr2` (`TR2Minus κ`) is invoked ONLY at lines 1615–1639 to produce a single `q, c` with `Elementary (vRank κ) q`, `CriticalAt q c`, `c ∈ κ`, and `Pass κ s q`.
   - Lines 1640–1724 derive `False` solely from `OneExtendible κ` (the embedding `p : V_{κ+1} ≺ V_{H+1}`) and the existence of that single passing `q`.
   - Therefore **Theorem 3B' ($Z(\kappa, s) = \emptyset$ for EVERY 1-extendible $\kappa$ and EVERY witness $p : V_{\kappa+1} \prec V_{H+1}$) really IS proved inside `Cliff1Ext8A.lean`!** (Recommend factoring it out as an explicit exported theorem in `Verify8A.lean`.)
 - **Verdict:** Lean theorems `no_1extendible_TR2` and `no_1extendible_P2_fixing` are **SOLID** (genuine, deep, major machine-verified results).
 
-### 2.7 `nonvacuity_and_nondegeneracy_audit_8A` ([`Verify8A.lean:67-79`](file:///tmp/reinhardt_lab/wave8/team8a/lean/Verify8A.lean#L67-L79))
+### 2.7 `nonvacuity_and_nondegeneracy_audit_8A` ([`Verify8A.lean:67-79`](../../../../lean/extendible_cliff/VerifyExtendibleCliff.lean#L67-L79))
 - **Audit:** Proves:
   1. `omegaPinHull δ p ρ` is transitive, contains `δ`, is `OmegaClosed`, and admits the identity elementary embedding (`omegaClosed_nonvacuity`).
   2. Every `OneExtendible κ` implies `ClosedRank κ ∧ Thin κ ∧ Cardinal κ ∧ omega V ∈ κ` (`oneExtendible_nondegeneracy`).
@@ -154,15 +154,15 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
     - **Call #1:** `TwoMaps.lean:88` → `Landings.lean:104-108` (`WeakProto.two_maps`) → `Escape.lean:147-157` (`WeakProto.fork`) → `Escape.lean:129-130` (`WeakProto.escape`). Parameter is 100% $\mathrm{OD}(\{\delta\})$ (`forkPred δ`, `forkSeq δ`, `forkTheta δ`, and explicit `Control` combinators from `Control.lean`). Succeeds under `rPBC(δ)`, `rBC(δ)`, and `ZFR` (at $\delta = \lambda = \kappa_\omega(j)$ via `j ↾ V_β` with `j(β) = β`).
     - **Call #2:** `TwoMaps.lean:91` → `LocalRows.lean:184-186` (`WeakProto.localWitness`). Control predicate is `((control_lower (succ h) (localRecord (succ h))).and (control_fixed h)).and (control_fixed s)`, where everything except `s ∈ KW(h, h)^ω` is $\mathrm{OD}(\{h\})$.
 - **Inaccurate Citations / Typos Found in `report.md` §1.1–§1.2:**
-  1. **`Responses.lean` line numbers & hull construction (`report.md` lines 37–39, 88):** Cites `Responses.lean:94-114` (the file has only 99 lines; `Responses.obtain_control` is `Responses.lean:44-95`) and asserts it builds $N(x) = A(x) \cup \{A(x), \{A(x), x\}\}$. In reality, [`Responses.lean:47-63`](file:///home/antigravity/large-cardinal-research/berkeley/lean/Responses.lean#L47-L63) sets `A := hull (op δ (up p p))`, `B := omitted A p = A \ {p}`, and **`N := A ∪ {B}`**! (The $A \cup \{A, \{A, x\}\}$ construction is the paper hull from `Restricted-Power-Set.md` §6, not `Responses.lean`.)
-  2. **Call #1 table entry (`report.md` line 43):** Lists `control_landing (forkTheta δ) ∧ control_fixed (forkSeq δ) ∧ control_fixed δ` (`Escape.lean:128`); actual [`Escape.lean:129`](file:///home/antigravity/large-cardinal-research/berkeley/lean/Escape.lean#L129) is `((control_action δ).and (control_op1 δ (app H) d)).and (req θ ot)`. Also line 44 cites `LocalRows.lean:189`, which should be `LocalRows.lean:184-186`.
+  1. **`Responses.lean` line numbers & hull construction (`report.md` lines 37–39, 88):** Cites `Responses.lean:94-114` (the file has only 99 lines; `Responses.obtain_control` is `Responses.lean:44-95`) and asserts it builds $N(x) = A(x) \cup \{A(x), \{A(x), x\}\}$. In reality, [`Responses.lean:47-63`](../../../../lean/upstream_berkeley_base/Responses.lean#L47-L63) sets `A := hull (op δ (up p p))`, `B := omitted A p = A \ {p}`, and **`N := A ∪ {B}`**! (The $A \cup \{A, \{A, x\}\}$ construction is the paper hull from `Restricted-Power-Set.md` §6, not `Responses.lean`.)
+  2. **Call #1 table entry (`report.md` line 43):** Lists `control_landing (forkTheta δ) ∧ control_fixed (forkSeq δ) ∧ control_fixed δ` (`Escape.lean:128`); actual [`Escape.lean:129`](../../../../lean/upstream_berkeley_base/Escape.lean#L129) is `((control_action δ).and (control_op1 δ (app H) d)).and (req θ ot)`. Also line 44 cites `LocalRows.lean:189`, which should be `LocalRows.lean:184-186`.
   3. **Rank of `TwinSeries` $s$ (`report.md` lines 12, 44, 50):** Writes $\mathrm{KW}(h, h)^\omega \subseteq V_{h+3}$; with Kuratowski pairs $\langle n, s(n) \rangle$, $s(n) \in V_{h+2} \implies \langle n, s(n) \rangle \in V_{h+4} \implies s \in V_{h+5}$ (written correctly as $V_{\kappa+5}$ on line 131).
   4. **Sloppy $\mathcal{A}_j$ remark (`report.md` line 53):** Under `ZFR`, `Call1Holds λ` DOES succeed via $j \restriction V_\beta$, yielding a `TwoMaps` fork $(h, d, e)$ by diagonalization (`Call1Holds.two_maps`); however, the parenthetical claim that *"applying $j$ or varying embeddings in the algebra $\mathcal{A}_j$ gives pairs $(d, e)$ with $d(h) < e(h)$ agreeing on $\lambda$"* is inaccurate because distinct elements of $\mathcal{A}_j$ do not agree on $\lambda$.
 - **Verdict:** **SOLID WITH CAVEAT** (core mathematical dissection is 100% verified; fix the 4 prose/citation inaccuracies above).
 
 ### 3.2 Prose Theorem 1: `rPBC ↔ OD-ProtoBerkeley`, `rBC ↔ OD-Berkeley ↔ OD(V_δ)-Berkeley` (`report.md` §2.1)
 - **Audit:**
-  - Verified against [`Rank-Berkeley-Mahlo.md` §1](file:///home/antigravity/large-cardinal-research/research-notes/Rank-Berkeley-Mahlo.md#L15-L21). Using Hartogs initial ordinals $\chi$ and Gödel ordinal pairing (which gives $|\chi \times \chi| = |\chi|$ in pure `ZF` without AC), $b = \chi + \omega \cdot (\zeta + 1)$ pins $(\beta, \vec\alpha)$ inside $V_{b+1}$, so any $j : V_{b+1} \prec V_{b+1}$ fixes $V_\beta$ and every $\mathrm{OD}$ set $M$.
+  - Verified against [`Rank-Berkeley-Mahlo.md` §1](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/Rank-Berkeley-Mahlo.md#L15-L21). Using Hartogs initial ordinals $\chi$ and Gödel ordinal pairing (which gives $|\chi \times \chi| = |\chi|$ in pure `ZF` without AC), $b = \chi + \omega \cdot (\zeta + 1)$ pins $(\beta, \vec\alpha)$ inside $V_{b+1}$, so any $j : V_{b+1} \prec V_{b+1}$ fixes $V_\beta$ and every $\mathrm{OD}$ set $M$.
   - For part (2), every `RankBerkeley` ordinal $\delta$ is automatically a limit ordinal (if $\delta = \gamma + 1$, no critical point can lie strictly between $\gamma$ and $\gamma + 1$), so for $a_1, \dots, a_m \in V_\delta$, $\eta = \max_i \operatorname{rk}(a_i) + 1 < \delta$ holds genuinely, and choosing $\eta < \operatorname{crit}(j) < \delta$ fixes $V_\eta$ pointwise by rank induction.
   - **Minor caveats:** (i) prose-only (not Lean-formalized); (ii) line 69's parenthetical *"or directly choosing $\tau$ to be the least reflection stage above $\vec\alpha$"* does not fix $\vec\alpha$ on its own — the ordinal coding $b = \chi + \omega \cdot (\zeta + 1)$ is required; (iii) for internal $\mathrm{OD}$ in nonstandard models, internal satisfaction on $V_{b+1}$ is required.
 - **Verdict:** **SOLID WITH CAVEAT**.
@@ -177,7 +177,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
 - **Verdict:** **SOLID WITH CAVEAT**.
 
 ### 3.4 Citation of `Restricted-Power-Set.md` §3 and the $V_{\kappa+1}$ vs $V_{\kappa+2}$ Cliff (`report.md` lines 18–20, 116–126, 176–182, 219–222)
-- **Verified on disk:** [`/home/antigravity/large-cardinal-research/berkeley/Restricted-Power-Set.md`](file:///home/antigravity/large-cardinal-research/berkeley/Restricted-Power-Set.md) exists, and §3 (lines 70–97) proves that under `ZF + TR(λ) + 1-extendible(λ)` (actually $S(\lambda)$), letting $\theta$ be the **first** height $> \lambda$ with $W = V_\theta \models \mathrm{ZF}$, for every club $C \subseteq \lambda$, finitely many ordinals $< \theta$, and finitely many $A \in V_{\lambda+1}$, there is $s : W \prec W$ fixing all specified parameters and $\lambda$ with $\operatorname{crit}(s) \in C$.
+- **Verified on disk:** [`/home/antigravity/large-cardinal-research/berkeley/Restricted-Power-Set.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/berkeley/Restricted-Power-Set.md) exists, and §3 (lines 70–97) proves that under `ZF + TR(λ) + 1-extendible(λ)` (actually $S(\lambda)$), letting $\theta$ be the **first** height $> \lambda$ with $W = V_\theta \models \mathrm{ZF}$, for every club $C \subseteq \lambda$, finitely many ordinals $< \theta$, and finitely many $A \in V_{\lambda+1}$, there is $s : W \prec W$ fixing all specified parameters and $\lambda$ with $\operatorname{crit}(s) \in C$.
 - **Subtle Overstatements Caught:**
   1. **$\lambda$ is NOT 1-extendible inside $W = V_\theta$!** Because $\theta$ is the *least* ordinal $> \lambda$ with $V_\theta \models \mathrm{ZF}$, and any 1-extendible target $H > \lambda$ satisfies `ClosedRank H` $\implies V_H \models \mathrm{ZF}$, we necessarily have $H \ge \theta$, so no $p : V_{\lambda+1} \prec V_{H+1}$ exists inside $W$.
   2. **What DOES hold simultaneously in the same model $V$:** In the ambient universe $V \models \mathrm{ZF} + \mathrm{TR}(\lambda) + \mathrm{OneExtendible}(\lambda)$, $\lambda$ IS simultaneously `OneExtendible(λ)` AND satisfies `P1Fixing(λ)` (restricting $s : V_\theta \prec V_\theta$ to $V_{\lambda+1}$ gives $s \restriction V_{\lambda+1} : V_{\lambda+1} \prec V_{\lambda+1}$ fixing $\lambda$ and any $A \in V_{\lambda+1}$ with $\operatorname{crit}(s) \in C$, and indeed fixing all $\mathrm{OD}^{V_\theta}(V_{\lambda+1})$ sets). Thus the **`P1Fixing κ` vs `P2Fixing κ` (and `TR1(κ)` vs `TR2Minus(κ)`) cliff at a 1-extendible $\kappa$ IS 100% genuine and zero-gap**, whereas lines 18–19 / 180 / 220 blur the distinction between `P1Fixing` (in $V$, where $\kappa$ is 1-extendible) and full `OD^W(V_{\kappa+1})`-Club-Berkeley (in $W = V_\theta$, where $\kappa$ is NOT 1-extendible).
@@ -188,7 +188,7 @@ Verified `#print axioms` output from clean build of `Verify8A.lean`:
 - **What IS Solid:**
   - $\mathsf{ML}_{\mathrm{pass}}$ (lines 199–204) for a `TwoMaps` fork $(h, d, e)$ at $\delta$ is **100% accurate**: Call #1 already holds under `rPBC`/`rBC`/`ZFR`, and a single passing witness $t \in \mathrm{testMaps}(h)$ with `LocalGood h t ∧ Pass h s t ∧ ∃ x ∈ δ, t(x) ≠ x` immediately fires `TwoMaps.lean:91-100` to yield $\bot$.
   - **Theorem 3B' (lines 211–214)** at a **1-extendible / Reinhardt cardinal $\kappa$** ($p : V_{\kappa+1} \prec V_{H+1}$, $\operatorname{crit}(p) = \kappa$): $Z(\kappa, s) = \emptyset$ is **GENUINELY PROVED** for every 1-extendible $\kappa$ inside `Cliff1Ext8A.lean:1593-1724`!
-  - The citation of [`107-history-gap.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/main/107-history-gap.zh-CN.md) (line 223) accurately reflects the $\ell[\bigcap_\alpha E_\alpha] \subsetneq \bigcap_\alpha \ell[E_\alpha]$ compactness barrier.
+  - The citation of [`107-history-gap.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/main/107-history-gap.zh-CN.md) (line 223) accurately reflects the $\ell[\bigcap_\alpha E_\alpha] \subsetneq \bigcap_\alpha \ell[E_\alpha]$ compactness barrier.
 - **CRITICAL PROSE ERROR (`report.md` lines 205–207 & 227) — REPAIR NEEDED:**
   - Line 205 states: *"`ZFR` (with $j : V \prec V$, $\lambda = \kappa_\omega(j)$) is refuted **if and only if** for the deterministic trace-rank series $s(n) = \mathrm{trace}(j, \lambda, b_n) \in \mathrm{KW}(\lambda, \lambda)$, the set of passing embeddings $Z(\lambda, s) := \{t : V_\lambda \prec V_\lambda \mid \operatorname{crit}(t) < \lambda \land \forall n < \omega, \mathrm{movedSet}(t, \lambda) \notin s(n)\}$ is **nonempty**!"* (repeated on line 227 as `Z(λ, s) ≠ ∅`).
   - **Two fatal bugs in this sentence:**

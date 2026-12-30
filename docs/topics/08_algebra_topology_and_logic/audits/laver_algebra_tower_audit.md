@@ -1,8 +1,8 @@
 # Wave 10 Ruthless Adversarial Audit: Team 10-A
 
 **Audited Artifacts (read-only):**
-- [`report.md`](file:///tmp/reinhardt_lab/wave10/team10a/report.md) (289 lines)
-- [`Wave10ACores.lean`](file:///tmp/reinhardt_lab/wave10/team10a/Wave10ACores.lean) (1150 lines; 40 total `theorem` declarations, 27 exported in summary table)
+- `report.md` (289 lines)
+- [`Wave10ACores.lean`](../../../../lean/standalone_cores/LaverIterationCores.lean) (1150 lines; 40 total `theorem` declarations, 27 exported in summary table)
 
 **Independent Lean 4.33.1 Verification (staged in `/tmp/audit_10a_lean`):**
 - `lean -DwarningAsError=true -o /tmp/audit_10a_lean/Wave10ACores.olean /tmp/audit_10a_lean/Wave10ACores.lean` → **EXIT 0** (zero errors, zero warnings).
@@ -97,7 +97,7 @@
 
 #### 3C. Theorem 1B-3 (Report L120–130) — **CAVEAT**
 - **Item (1) non-sequitur (Report L18, L127):** Team 10-A writes: *"The derived $\lambda$-extender $E_\lambda \in V_{\lambda+2}$ is not self-internal ($E_\lambda \notin \mathrm{ran}(j)$ because $\kappa_0 = \operatorname{crit}(E_\lambda) \notin \mathrm{ran}(j)$, and $j(E_\lambda)$ has critical point $\kappa_1 > \kappa_0$)."*
-  - Verified directly against Goldberg (*JSL*, [`Goldberg_RankIntoRankEmbeddingsAndSteel'sConjecture.txt`](file:///tmp/reinhardt_lab/wave7/papers/Goldberg_RankIntoRankEmbeddingsAndSteel'sConjecture.txt#L389-L397), Definition 5.1): $F$ is internal to $E$ ($F \sqsubset E$) iff $j_F \restriction \mathrm{Ult}(V, E)$ is definable over $\mathrm{Ult}(V, E)$ (for $\lambda$-extenders under `ZFC`, $E_\lambda \in \mathrm{Ult}(V, E_\lambda)$) — **NOT** $E_\lambda \in \mathrm{ran}(j)$! Showing $E_\lambda \notin \mathrm{ran}(j)$ via $\kappa_0 \notin \mathrm{ran}(j)$ is a non-sequitur for Definition 5.1 (for comparison, $\kappa_0 \notin \mathrm{ran}(j_{E_\lambda})$ even though $\kappa_0 \in \mathrm{Ult}(V, E_\lambda)$).
+  - Verified directly against Goldberg (*JSL*, `Goldberg_RankIntoRankEmbeddingsAndSteel'sConjecture.txt`, Definition 5.1): $F$ is internal to $E$ ($F \sqsubset E$) iff $j_F \restriction \mathrm{Ult}(V, E)$ is definable over $\mathrm{Ult}(V, E)$ (for $\lambda$-extenders under `ZFC`, $E_\lambda \in \mathrm{Ult}(V, E_\lambda)$) — **NOT** $E_\lambda \in \mathrm{ran}(j)$! Showing $E_\lambda \notin \mathrm{ran}(j)$ via $\kappa_0 \notin \mathrm{ran}(j)$ is a non-sequitur for Definition 5.1 (for comparison, $\kappa_0 \notin \mathrm{ran}(j_{E_\lambda})$ even though $\kappa_0 \in \mathrm{Ult}(V, E_\lambda)$).
   - The actual obstructions are: (a) for the set extender $E_\lambda$, $\mathrm{Ult}(V, E_\lambda)$ need not satisfy Łoś's Theorem without `AC`; (b) for the class embedding $j : V \prec V$ (whose target IS $V$), $j \restriction V = j$ is not definable over $(V, \in)$ by **Suzuki's Theorem (1999)**, so $j$ is not self-internal over $(V, \in)$.
 - **Item (2) (Report L128):** **SOLID.** Checked line-by-line against Goldberg's Theorem 4.4 proof (lines 289–386). The formal self-comparison $(O, \kappa_0) >_k (j, \kappa_0) >_k (j, \kappa_0) >_k \cdots$ produces $G_0 = G_m = j$, $\alpha_1^1 = \kappa_0 < \kappa_1 = j(\kappa_0)$, and $H_{m+1} = j^m$; the final elementarity step fails because $j : (V, j) \prec (V, j_1)$ shifts the predicate $j \mapsto j_1$, so $\kappa_1$ is minimal for the $j_1$-Ketonen order whereas the replicated chain uses $G_m = j$ (and moreover the full class of $\mathcal{L}_{\in, j}$-definable embeddings isn't even first-order definable over $(V, j)$).
 - **Item (3) (Report L129, Lean L590–664):** **SOLID.** We independently verified Goldberg's `hstep` dichotomy ($\beta \notin \mathrm{ran}(j_n) \implies j_{n+1}(\beta) < j_n(\beta)$) in 5 lines in pure `ZFR` (if $\gamma$ is least with $\beta < j_n(\gamma)$, then $\gamma$ is a limit ordinal, so $\sup j_n[\gamma] \le \beta < \beta + 1 < j_n(\gamma)$, and $j_{n+1}(\beta) < j_{n+1}(\beta+1) \le \sup j_{n+1}[j_n(\gamma)] = j_n(\sup j_n[\gamma]) \le j_n(\beta)$).
@@ -118,7 +118,7 @@
     - $\Theta(V_{\lambda+\xi})$ (strictly increasing in pure `ZF` since $V_\gamma \times V_\gamma \hookrightarrow V_\gamma$ for all $\gamma \ge \omega$, so $V_{\gamma+1}$ surjects onto $\Theta(V_\gamma)$),
     - regular cardinals $> \lambda$ (proper class in pure `ZFR` without `DC` by Goldberg *APAL* 2024 Theorem 2.20 / 3.13).
   - Universal discontinuity propagation verified: if $\mu$ is regular and $w(\mu) > \mu$, then $w(\mu)$ is regular and $w \restriction \mu \in V$ forces $\delta := \sup w[\mu] < w(\mu)$, pushing forward along any cofinal $g : \mu \to \alpha$ to $\sup w[\alpha] \le w(g)(\delta) < w(\alpha)$. **SOLID**.
-- **Theorem 2-3 (L166–168):** Critical-sequence invariance $\kappa_\omega(w) = \lambda$ for all $w \in \mathcal{P}_j \setminus \{\mathrm{id}\}$ is **SOLID** in pure `ZFR` (for $u \cdot v$, transfer $\forall \alpha \in [\operatorname{crit}(v), \lambda),\, (v \restriction V_\lambda)(\alpha) > \alpha$ via $u : V \prec V$). *(Tiny Lean caveat: `LDMWord.IsNontriv` marks `.comp .id .gen` as `False`.)*
+- **Theorem 2-3 (L166–168):** Critical-sequence invariance $\kappa_\omega(w) = \lambda$ for all $w \in \mathcal{P}_j \setminus \{\mathrm{id}\}$ is **SOLID** in pure `ZFR` (for $u \cdot v$, transfer $\forall \alpha \in \operatorname{crit}(v), \lambda),\, (v \restriction V_\lambda)(\alpha) > \alpha$ via $u : V \prec V$). *(Tiny Lean caveat: `LDMWord.IsNontriv` marks `.comp .id .gen` as `False`.)*
 - **Theorem 2-4 (L170–187) — Centerpiece Result: SOLID!**
   - Checked every line of the pure-`ZFR` (zero `AC`, zero `DC`, no regularity of $\gamma$) hull-rank descent proof:
     - $\gamma$ pure-`ZF`-inaccessible limit $> \omega \implies \forall \beta < \gamma,\, \Theta(V_\beta) < \gamma$.
@@ -135,7 +135,7 @@
 ### 5. Test 3 (`ZF + BTEE` vs `WA_0` vs `WA` vs `ZFR` & Gödel-II Ceiling) — **REPAIR NEEDED** *(two defects; core tiers & Gödel-II ceiling SOLID)*
 
 1. **Tier 0 vs Tier 1/2 vs Tier 3 Separations (L220–233):**
-   - $(L(V_{\lambda+1}), \in, j) \models \mathrm{ZF} + \mathrm{BTEE} + \neg\Sigma_0(j)\text{-Sep}$ under `ZFC + I_0`: **SOLID** (verified against [`EvenOrdinals.txt`](file:///tmp/reinhardt_lab/wave2_audit_a/EvenOrdinals.txt#L2202-L2206), Theorem 6.9 proof).
+   - $(L(V_{\lambda+1}), \in, j) \models \mathrm{ZF} + \mathrm{BTEE} + \neg\Sigma_0(j)\text{-Sep}$ under `ZFC + I_0`: **SOLID** (verified against [`EvenOrdinals.txt`, Theorem 6.9 proof).
    - $(V_\lambda, \in, j \restriction V_\lambda) \models \mathrm{ZFC} + \mathrm{WA} + \neg\Sigma_1(j)\text{-Rep}$ under `ZFC + I_3`: **SOLID** ($V_{\kappa_n} \prec V_\lambda$ gives full $\mathcal{L}_\in$-Replacement; full powersets in $V_\lambda$ give full second-order Separation, hence full $\mathcal{L}_{\in, j}$-Separation; $n \mapsto \kappa_n$ refutes $\Sigma_1(j)$-Replacement).
    - **CAVEAT (Incomplete 4-tier separation, L24, L220–233):** Team 10-A claims a *"Complete 4-tier separation"*, yet Tier 1 (`ZF + WA_0`) and Tier 2 (`ZF + WA`) have **identical columns** in the table and use the exact same model $(V_\lambda, j \restriction V_\lambda)$. No separating model between `Σ_0(j)-Sep` and full `Sep(j)` is given; it is a **3-tier** separation presented in 4 columns.
 2. **Gödel-II Ceiling on $\theta > \lambda$ in First-Order `ZFR` (L228–229, L234):** **SOLID!**

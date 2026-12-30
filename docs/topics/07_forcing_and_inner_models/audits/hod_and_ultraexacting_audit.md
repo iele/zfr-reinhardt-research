@@ -1,21 +1,21 @@
 # Round 3 Adversarial Auditor B — Forensic Audit Report (Route 2 & Route 3)
 
 **Target Audited Reports**:
-- **Route 3**: [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md)
-- **Route 2**: [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md)
+- **Route 3**: `r3_report.md`
+- **Route 2**: `r2_report.md`
 
 **Primary Sources Cross-Verified Line-by-Line**:
-- [`No-Berkeley.md`](file:///home/antigravity/large-cardinal-research/berkeley/No-Berkeley.md) & [`README.md`](file:///home/antigravity/large-cardinal-research/README.md) (Lean-verified `ZF ⊢ ¬ProtoBerkeley`, hence `ZF ⊢ ¬Berkeley` and `ZF ⊢ ¬ClubBerkeley`)
-- [`r4_report.md`](file:///tmp/reinhardt_lab/round3/r4/r4_report.md) (Theorem R4-1: pure `ZF` refutes `[\mathrm{Ord}]^\omega`-proto Rank-Berkeley)
-- [`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt) (Blue–Goldberg, Jul 2026)
-- [`cover_exacting.txt`](file:///tmp/reinhardt_lab/wave2_d3/cover_exacting.txt) (Lücke–Poveda, Nov 2026)
-- [`ABGL_2509.10254.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABGL_2509.10254.txt) (Aguilera–Bagaria–Goldberg–Lücke, Sep 2025)
-- [`ABL_2411.11568.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABL_2411.11568.txt) (Aguilera–Bagaria–Lücke, Nov 2024)
-- [`CanonicalModel.txt`](file:///tmp/reinhardt_lab/wave2_d3/CanonicalModel.txt) (Goldberg / BIMTG, Dec 27, 2026)
-- [`LP_2609.32338.txt`](file:///tmp/reinhardt_lab/wave2_d3/LP_2609.32338.txt) (Lücke–Poveda, Sep 2026)
-- [`Poveda_2612.36019.txt`](file:///tmp/reinhardt_lab/wave2_d3/Poveda_2612.36019.txt) (Poveda, Dec 21, 2026)
-- [`DetCon.txt`](file:///tmp/reinhardt_lab/wave2_d3/DetCon.txt) (Goldberg / BIMTG, Dec 26, 2026)
-- [`audit_report_b.md`](file:///tmp/reinhardt_lab/wave2_audit_b/audit_report_b.md) (Wave 2B Audit)
+- [`No-Berkeley.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/berkeley/No-Berkeley.md) & [`README.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/README.md) (Lean-verified `ZF ⊢ ¬ProtoBerkeley`, hence `ZF ⊢ ¬Berkeley` and `ZF ⊢ ¬ClubBerkeley`)
+- `r4_report.md` (Theorem R4-1: pure `ZF` refutes `[\mathrm{Ord}]^\omega`-proto Rank-Berkeley)
+- `CoverExact.txt` (Blue–Goldberg, Jul 2026)
+- `cover_exacting.txt` (Lücke–Poveda, Nov 2026)
+- `ABGL_2509.10254.txt` (Aguilera–Bagaria–Goldberg–Lücke, Sep 2025)
+- `ABL_2411.11568.txt` (Aguilera–Bagaria–Lücke, Nov 2024)
+- `CanonicalModel.txt` (Goldberg / BIMTG, Dec 27, 2026)
+- `LP_2609.32338.txt` (Lücke–Poveda, Sep 2026)
+- `Poveda_2612.36019.txt` (Poveda, Dec 21, 2026)
+- `DetCon.txt` (Goldberg / BIMTG, Dec 26, 2026)
+- `audit_report_b.md` (Wave 2B Audit)
 - Yong Cheng, *The HOD Hypothesis and a Supercompact Cardinal*, `arXiv:1801.10420v1` (verified verbatim)
 
 ---
@@ -53,21 +53,21 @@
 
 ### 1.1 LANDMINE #1 — Club Berkeley Is Outright Inconsistent with `ZF`!
 
-**Claim audited** ([`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L132-L141), Theorem 3B):
+**Claim audited** (`r3_report.md`, Theorem 3B):
 R3 asserts that assuming $\mathrm{ZF}$ is consistent with *"an extendible cardinal $\kappa$ < a **Club Berkeley** cardinal $\delta_B$ < $\gamma$ ($V_\gamma \prec_{\Sigma_2} V$) < a supercompact cardinal $\delta$ ($V_{\delta_B} \prec_{\Sigma_3} V_\delta$)"*, forcing with Woodin's $\mathbb{Q}_\delta$ yields $W = V[G]_\delta \models \mathrm{ZFC} + \text{"extendible }\kappa < \text{weakly }\gamma'\text{-cover ultraexacting }\lambda\text{"}$, concluding (line 22 & line 293) that Problem 5.4 is *"SOLVED IN THE AFFIRMATIVE ... UNREFUTABLE WITHOUT REFUTING CLUB BERKELEY."*
 
 #### Finding 1A — Catastrophic Vacuity of the Stated Theorem 3B (and of `CoverExact.txt` Thm 2.8)
-1. **By `No-Berkeley`** ([`No-Berkeley.md`](file:///home/antigravity/large-cardinal-research/berkeley/No-Berkeley.md#L11-L21), formally verified in Lean as `Bk.zf_proves_no_proto` in [`README.md`](file:///home/antigravity/large-cardinal-research/README.md#L14-L18)), **pure $\mathrm{ZF}$ proves there is NO proto-Berkeley cardinal, hence NO Berkeley cardinal, and hence NO Club Berkeley cardinal!**
-2. **Even the weaker rank-with-predicate definition of Berkeley** used in [`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt#L158-L159) Definition 2.1 ($\forall \alpha > \delta > \beta\,\forall Y \subseteq V_\alpha\,\exists j : (V_\alpha, Y) \to (V_\alpha, Y)$ with $\beta < \operatorname{crit}(j) < \delta$) is **outright refuted in pure $\mathrm{ZF}$**:
+1. **By `No-Berkeley`** ([`No-Berkeley.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/berkeley/No-Berkeley.md#L11-L21), formally verified in Lean as `Bk.zf_proves_no_proto` in [`README.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/README.md#L14-L18)), **pure $\mathrm{ZF}$ proves there is NO proto-Berkeley cardinal, hence NO Berkeley cardinal, and hence NO Club Berkeley cardinal!**
+2. **Even the weaker rank-with-predicate definition of Berkeley** used in `CoverExact.txt` Definition 2.1 ($\forall \alpha > \delta > \beta\,\forall Y \subseteq V_\alpha\,\exists j : (V_\alpha, Y) \to (V_\alpha, Y)$ with $\beta < \operatorname{crit}(j) < \delta$) is **outright refuted in pure $\mathrm{ZF}$**:
    - `No-Berkeley.md` lines 15–21 only applies the hypothesis to transitive sets of the form $M = V_\tau \cup \{V_\tau, \{V_\tau, b\}\}$, which is strictly equivalent to an elementary self-embedding of $(V_\tau, \{b\})$!
-   - Independently, Route 4's **Theorem R4-1** ([`r4_report.md`](file:///tmp/reinhardt_lab/round3/r4/r4_report.md#L75-L102)) refutes in pure $\mathrm{ZF}$ even fixing a single order-type-$\omega$ set of ordinals $A \subseteq \zeta$ in $V_\zeta$!
+   - Independently, Route 4's **Theorem R4-1** (`r4_report.md`) refutes in pure $\mathrm{ZF}$ even fixing a single order-type-$\omega$ set of ordinals $A \subseteq \zeta$ in $V_\zeta$!
 3. **Consequence**:
    - **Theorem 3B as stated is vacuously true ($\mathrm{Con}(\bot) \implies \text{anything}$) and MUST BE REJECTED AS STATED.**
-   - **`CoverExact.txt` Theorem 2.8** ([`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt#L195-L196)), which derives the existence of a $V_\gamma$-coarsely Berkeley cardinal $\lambda$ (via embeddings with $\kappa_\omega(j) = \lambda$) from a Berkeley cardinal $\delta$, is **likewise vacuously true in $\mathrm{ZF}$** (it was written in July 2026 prior to `No-Berkeley`).
+   - **`CoverExact.txt` Theorem 2.8** (`CoverExact.txt`), which derives the existence of a $V_\gamma$-coarsely Berkeley cardinal $\lambda$ (via embeddings with $\kappa_\omega(j) = \lambda$) from a Berkeley cardinal $\delta$, is **likewise vacuously true in $\mathrm{ZF}$** (it was written in July 2026 prior to `No-Berkeley`).
 
 #### Finding 1B — Exact Forensic Dissection of Lemma 3B-2: Why Club Rank-Berkeley / Rank-Berkeley / `ZFR` CANNOT Replace Club Berkeley
-Look at [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L178-L187) (Proof of Lemma 3B-2):
-- Line 179 invokes Goldberg's Well-Ordered Collection Lemma ([`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt#L201-L221), Lemma 2.9), which only requires a **Rank-Berkeley** cardinal below $\gamma$ ($V_\gamma \prec_{\Sigma_2} V$), to obtain a set $X \subseteq V_\delta \times \delta$ with $X \le^* V_\gamma$ and $X \cap W_\xi \neq \emptyset$ for all $\xi \in C_{\mathbb{Q}} \cap (\kappa, \delta_B)$.
+Look at `r3_report.md` (Proof of Lemma 3B-2):
+- Line 179 invokes Goldberg's Well-Ordered Collection Lemma (`CoverExact.txt`, Lemma 2.9), which only requires a **Rank-Berkeley** cardinal below $\gamma$ ($V_\gamma \prec_{\Sigma_2} V$), to obtain a set $X \subseteq V_\delta \times \delta$ with $X \le^* V_\gamma$ and $X \cap W_\xi \neq \emptyset$ for all $\xi \in C_{\mathbb{Q}} \cap (\kappa, \delta_B)$.
 - **Line 181 is the fatal step**:
   > *"By Club Berkeleyness of $\delta_B$ applied to the transitive set $V_{\zeta_0+2}$, the club $C_{\mathbb{Q}} \cap (\kappa, \delta_B)$, and a single predicate coding $(X, \delta, \delta_B, \gamma, \kappa)$, there exists an elementary embedding $i : (V_{\zeta_0+2}, X, \delta, \delta_B, \gamma, \kappa) \to (V_{\zeta_0+2}, X, \delta, \delta_B, \gamma, \kappa)$ with $\operatorname{crit}(i) \in C_{\mathbb{Q}} \cap (\kappa, \delta_B)$."*
 - **Why this CANNOT be salvaged from Club Rank-Berkeley, Rank-Berkeley, Reinhardt (`ZFR`), or Super-Reinhardt**:
@@ -79,7 +79,7 @@ Look at [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L178-L
 #### Finding 1C — Subtle Distinction & New Pure-`ZF` Auditor Theorem on $V_\gamma$-Coarsely Berkeley Cardinals
 Notice the razor-sharp difference between:
 - **Fixing a specific $B$** ($j(B) = B$, killed by R4-1 when $\mathrm{otp}(B) = \omega$), versus
-- **Fixing a cloud $Z \ni B$** ($Z \le^* V_\gamma$, $j(Z) = Z$, where $j(B) \neq B$ is allowed), i.e. **$V_\gamma$-coarsely Berkeley** ([`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt#L188-L189), Def 2.7):
+- **Fixing a cloud $Z \ni B$** ($Z \le^* V_\gamma$, $j(Z) = Z$, where $j(B) \neq B$ is allowed), i.e. **$V_\gamma$-coarsely Berkeley** (`CoverExact.txt`, Def 2.7):
   > $\lambda$ is **$V_\gamma$-coarsely Berkeley** if for all $\alpha > \lambda > \beta$ and all $y \in V_\alpha$, there exist $Y \subseteq V_\alpha$ with $y \in Y \le^* V_\gamma$ and an elementary $j : (V_\alpha, Y) \to (V_\alpha, Y)$ with $\beta < \operatorname{crit}(j) < \lambda$.
 
 In fact, testing Theorem R4-1 against Def 2.7 immediately yields a **sharp pure-$\mathrm{ZF}$ upper bound** on $V_\gamma$-coarsely Berkeley cardinals:
@@ -87,7 +87,7 @@ In fact, testing Theorem R4-1 against Def 2.7 immediately yields a **sharp pure-
 > **Auditor Theorem B-1 (Pure $\mathrm{ZF}$ Upper Bound on $V_\gamma$-Coarsely Berkeley Cardinals).**
 > In pure $\mathrm{ZF}$, **no cardinal $\lambda > \Theta(V_\gamma)$ can be $V_\gamma$-coarsely Berkeley**. Equivalently, every $V_\gamma$-coarsely Berkeley cardinal $\lambda$ satisfies $\lambda \le \Theta(V_\gamma)$.
 
-*Proof.* Suppose toward a contradiction that $\lambda > \Theta(V_\gamma)$ is $V_\gamma$-coarsely Berkeley. We show that $\lambda$ satisfies the hypothesis of Theorem R4-1 ([`r4_report.md`](file:///tmp/reinhardt_lab/round3/r4/r4_report.md#L75)). Fix any $\zeta > \lambda$ and any $A \in [\zeta]^\omega$ (strictly increasing enumeration $\langle a_n : n < \omega \rangle$). Apply $V_\gamma$-coarsely Berkeleyness of $\lambda$ at $\alpha = \zeta$ to $y = A$ with lower bound $\beta := \Theta(V_\gamma) < \lambda$: we obtain $Y \subseteq V_\zeta$ with $A \in Y \le^* V_\gamma$ and an elementary $q : (V_\zeta, Y) \to (V_\zeta, Y)$ with $\Theta(V_\gamma) < \operatorname{crit}(q) < \lambda$. For each $n < \omega$, define
+*Proof.* Suppose toward a contradiction that $\lambda > \Theta(V_\gamma)$ is $V_\gamma$-coarsely Berkeley. We show that $\lambda$ satisfies the hypothesis of Theorem R4-1 (`r4_report.md`). Fix any $\zeta > \lambda$ and any $A \in [\zeta]^\omega$ (strictly increasing enumeration $\langle a_n : n < \omega \rangle$). Apply $V_\gamma$-coarsely Berkeleyness of $\lambda$ at $\alpha = \zeta$ to $y = A$ with lower bound $\beta := \Theta(V_\gamma) < \lambda$: we obtain $Y \subseteq V_\zeta$ with $A \in Y \le^* V_\gamma$ and an elementary $q : (V_\zeta, Y) \to (V_\zeta, Y)$ with $\Theta(V_\gamma) < \operatorname{crit}(q) < \lambda$. For each $n < \omega$, define
 $$S_n := \{b(n) : b \in Y \cap [\zeta]^\omega\} \subseteq \zeta,$$
 where $b(n)$ is the $n$-th element of $b$ in increasing order. Since $q(Y) = Y$ and $q(\omega) = \omega$, we have $q(S_n) = S_n$ for every $n < \omega$. Because $S_n \le^* Y \le^* V_\gamma$ and $S_n$ is a set of ordinals, $\theta_n := \mathrm{otp}(S_n) < \Theta(V_\gamma) < \operatorname{crit}(q)$. Since $q \restriction \theta_n = \mathrm{id}$ and $q$ is order-preserving on $S_n$ with $q(S_n) = S_n$, $q$ fixes every element of $S_n$ pointwise! Because $a_n \in S_n$ for all $n < \omega$, $q$ fixes $A$ pointwise, so $q(A) = A$. This contradicts Theorem R4-1! $\blacksquare$
 
@@ -120,7 +120,7 @@ $$\mathrm{Con}\bigl(\mathrm{ZF} + \exists \kappa < \lambda < \gamma < \delta\,(\
 
 **Verdict: PASS (with 1 minor precision fix).**
 
-We audited all four cardinal cases of [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L145-L170) without AC in $V$:
+We audited all four cardinal cases of `r3_report.md` without AC in $V$:
 1. **Structural GCH and $(\mu^{<\mu})^W = \mu$ on $[\kappa_0, \delta)$** (lines 150–151):
    - Every infinite cardinal $\mu \ge \kappa_0$ in $W$ is either $\kappa_\beta$ (regular in $W$: $\beta=0$, successor $\beta=\alpha+1$, strongly inaccessible limit $\beta$, or singular limit $\beta$ with $\kappa_\beta = (\gamma'^+)^W$) or $\gamma' = \sup_{\alpha<\beta}\kappa_\alpha$ (singular limit).
    - **Verified $(\kappa_0^{<\kappa_0})^W = \kappa_0$ even when $\kappa_0 > \omega_1$**: Since $V \models <\kappa_0\text{-DC}$ and $\mathbb{Q}$ is $<\kappa_0$-closed, $(\kappa_0^{<\kappa_0})^W = (\kappa_0^{<\kappa_0})^V \subseteq V_{\kappa_0}^V$, and $Q_{\kappa_0}^{\kappa_1}$ surjects $\kappa_0$ onto $V_{\kappa_0}^V$!
@@ -142,7 +142,7 @@ We audited all four cardinal cases of [`r3_report.md`](file:///tmp/reinhardt_lab
 
 **Verdict: PASS (with 2 minor tightenings).**
 
-We audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L189-L214) line by line:
+We audited `r3_report.md` line by line:
 1. **Master condition $p_j \in \mathbb{P} = \mathbb{Q}_\lambda$ from $\lambda \in C_{\mathbb{Q}}$ alone** (line 192):
    - *Tightening*: To apply `ABL24` Thm 6.6(iv)(e), one needs $\lambda_m \in C_{\mathbb{Q}}$ (so $\mathbb{Q}_{\lambda_m} \subseteq V_{\lambda_m}$ is a direct limit) for every $m<\omega$. This holds automatically from $\lambda \in C_{\mathbb{Q}}$, $j(\delta)=\delta$, and $\kappa_\omega(j) = \lambda$: for any $\alpha < \lambda_0 = \operatorname{crit}(j)$, $\kappa_\alpha < \lambda$ and $j(\kappa_\alpha) = \kappa_{j(\alpha)} = \kappa_\alpha$; since $\lambda = \kappa_\omega(j)$ is the least fixed point of $j$ above $\lambda_0$, $\kappa_\alpha < \lambda_0$. Hence $\lambda_0 \in C_{\mathbb{Q}}$, and by elementarity $\lambda_m \in C_{\mathbb{Q}}$ (and strongly inaccessible in $V$) for all $m < \omega$.
 2. **Lifting $j$ to $j_{G_0}$ & fixing $A'$** (lines 194–200):
@@ -150,7 +150,7 @@ We audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L18
    - *Tightening*: One does not even need parameter-free definability of $\dot{\mathbb{R}}_{G_0}$ in $V[G_0]_\delta$: since $j(\delta)=\delta$ and $j(\lambda)=\lambda$, $j(\mathbb{Q}_\delta)=\mathbb{Q}_\delta$, $j(\mathbb{P})=\mathbb{P}$, and $j(\dot{\mathbb{R}})=\dot{\mathbb{R}} \in V_{\delta+\omega}$, so $j_{G_0}(\dot{\mathbb{R}}_{G_0}) = \dot{\mathbb{R}}_{G_0}$ directly! Moreover, since $\dot{\mathbb{R}}_{G_0}$ is a direct limit in $V[G_0]_\delta$ and every element of $W = V[G_0][G_1]_\delta$ has a name in $V[G_0]_\delta$, the forcing relation of $V[G_0][\dot{G}_1]_\delta$ is definable over $V[G_0]_{\delta+\omega}$ from $\dot{\mathbb{R}}_{G_0}$.
    - The $<_{\mathrm{OD}_{\{Y\}}}$-least offending $A' \subseteq W_{\lambda+1} = V[G_0]_{\lambda+1}$ is definable in $W$ from $(\lambda, Y)$ alone, hence by weak homogeneity of $\dot{\mathbb{R}}_{G_0}$ is definable over $V[G_0]_{\delta+\omega}$ from $(\lambda, \delta, Y, \dot{\mathbb{R}}_{G_0})$, hence fixed by $j_{G_0}$, and $j_{G_0}\restriction W_{\lambda+1} = (j_{G_0}\restriction W_\lambda)^+ \in W$ yields the contradiction.
 3. **Relativized `ABGL25` Thm 3.1 & Completion** (lines 202–214):
-   - Verified that in $W \models \mathrm{ZFC}$, $\forall A \in \mathrm{OD}^W_{\{Y\}} \cap \mathcal{P}(W_{\lambda+1})\,\exists i:(W_{\lambda+1},A)\to(W_{\lambda+1},A)$ ($\operatorname{crit}(i)<\lambda$) implies $\lambda$ is ultraexacting (hence exacting) relative to $Y$ in the exact sense of [`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt#L316-L317) Def 3.2 & [`CoverExact.txt`](file:///tmp/reinhardt_lab/wave2_d3/CoverExact.txt#L512-L513) Def 5.3 (encoding $(X, \in, X\cap Y)$ as pairs $(E_\in, E_Y)$ on $W_\lambda$ at the least failure rank $\alpha \ge \max(\lambda+1, \operatorname{rank}(Y))$).
+   - Verified that in $W \models \mathrm{ZFC}$, $\forall A \in \mathrm{OD}^W_{\{Y\}} \cap \mathcal{P}(W_{\lambda+1})\,\exists i:(W_{\lambda+1},A)\to(W_{\lambda+1},A)$ ($\operatorname{crit}(i)<\lambda$) implies $\lambda$ is ultraexacting (hence exacting) relative to $Y$ in the exact sense of `CoverExact.txt` Def 3.2 & `CoverExact.txt` Def 5.3 (encoding $(X, \in, X\cap Y)$ as pairs $(E_\in, E_Y)$ on $W_\lambda$ at the least failure rank $\alpha \ge \max(\lambda+1, \operatorname{rank}(Y))$).
    - Verified $Y = \bigcup \{b \in Z : b \subseteq \mathrm{Ord} \land \mathrm{otp}(b) \le \theta\} \in V_\delta$: since $Z \le^* V_\gamma$ and $\delta > \gamma$ is strongly inaccessible in $V$ (Def 6.3), $\sup(Y) = \sup_{b\in Z}\sup(b) < \delta$, so $Y \in V_\delta$!
    - Verified $A \subseteq B \subseteq Y$, $|Y|^W \le |Z|^W \cdot |\theta|^W \le \gamma' \cdot \mu = \mu = |A|^W$ (for $\mu \ge \gamma'$), and $j(Y) = Y$.
 
@@ -159,7 +159,7 @@ We audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L18
 ## 2. Forensic Audit of Theorems 3A-1, 3A-2, 3A-2b, 3A-3, and 3C-1
 
 ### 2.1 Theorem 3A-1 (Gödel Consistency-Strength Barrier) — **PASS** *(2 minor exposition gaps filled)*
-Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L34-L49):
+Audited `r3_report.md`:
 - **Step 1 & Step 2**: Proper class of measurables from extendible $\delta$; $E = V_{\lambda+1}^\# \in V_{\lambda+2}$ is $\Pi_1(\lambda)$, fixed by any $2$-ultraexact $j:X\to V_\zeta$ with $\operatorname{crit}(j)>\delta$; `ABL24` Thm 3.22 gives $i: L(V_{\lambda+1}, V_{\lambda+1}^\#) \to L(V_{\lambda+1}, V_{\lambda+1}^\#)$. **PASS.**
 - **Step 3 (Prompt's critical check: Is every critical point of an $I_3$-embedding of $V_\lambda$ really extendible in $V_\lambda$?)**: **YES — 100% VERIFIED!** Given ANY $I_3$-embedding $e:V_\lambda \to V_\lambda$ in $\mathrm{ZFC}$, Kunen forces $\kappa_\omega(e) = \lambda$. Using its self-application iterates $e_0=e, e_{n+1}=e_n^+(e_n)$ with critical sequence $\langle \mu_n : n < \omega\rangle \uparrow \lambda$, for any $\alpha \in (\mu_0, \lambda)$ pick $m$ with $\mu_m > \alpha$; then $f := e_{m-1}\circ\dots\circ e_0 : V_\lambda \to V_\lambda$ has $\operatorname{crit}(f) = \mu_0$ and $f(\mu_0) = \mu_m > \alpha$, and its restriction $f \restriction V_\alpha : V_\alpha \to V_{f(\alpha)}$ **belongs to $V_\lambda$** (as $\alpha, f(\alpha) < \lambda$ and $\lambda$ is a limit), genuinely witnessing $\alpha$-extendibility of $\mu_0$ inside $V_\lambda$!
 - **Step 4 & 2 Minor Exposition Gaps Filled**:
@@ -167,14 +167,14 @@ Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L34-L4
   2. For *"proper class of limits of extendibles of $V_\lambda$ carrying $I_0$"*: `ABL24` Thm 3.26 only quotes the black-box conclusion of Cramer `[Cra15, Thm 3.9]`, not its internal construction. However, `[Cra15, Thm 3.9]` (lifting Laver `[Lav97]`, cf. `LP_2609.32338.txt` lines 1912–1939) indeed constructs $\bar{\lambda} = \sup_m \operatorname{crit}(e_m)$ from $I_0$-embeddings $e_m: L(V_{\lambda+1})\to L(V_{\lambda+1})$, and each $e_m\restriction V_\lambda$ is $I_3$, making every $\operatorname{crit}(e_m)$ extendible in $V_\lambda$ by Step 3!
 
 ### 2.2 Theorem 3A-2 (Transfer of Ultraexactingness from $N$ to $W = N[G]_\delta$) — **REPAIRED GAP**
-Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L55-L65):
+Audited `r3_report.md`:
 - **GENUINE BUG FOUND**: Theorem 3A-2 assumes only that $\lambda \in (C^{(3)})^N$ is *"ultraexacting in $N$ (in the $\mathrm{ZF}$ sense of `ABGL25` Def 3.2)"* — i.e. $\forall A \in \mathrm{OD}^N \cap \mathcal{P}(N_{\lambda+1})\,\exists j:(N_{\lambda+1},A)\to(N_{\lambda+1},A)$ with $\operatorname{crit}(j) < \lambda$ — **without requiring $\kappa_\omega(j) = \lambda$**!
   - **Counterexample in $\mathrm{ZF}$**: If a model $N \models \mathrm{ZF}$ contains a Rank-Berkeley cardinal $\mu$ below a **regular** (e.g. extendible) cardinal $\lambda \in (C^{(3)})^N$, then by Schlutzenberg's finite-ordinal-fixing lemma, $\lambda$ satisfies `ABGL25` Def 3.2 in $N$ (via embeddings with $\kappa_\omega(j) \le \mu < \lambda$), yet $\lambda$ remains **regular** in $W = N[G]_\delta \models \mathrm{ZFC}$, so $\lambda$ CANNOT be ultraexacting in $W$!
-  - In line 59 & line 63, R3 invoked `ABL24` Thm 6.6(iv), which **explicitly requires $\lambda = \kappa_\omega(j)$** ([`ABL_2411.11568.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABL_2411.11568.txt#L2296-L2297)) to split $\mathbb{Q}$ into $\mathbb{P} * \dot{\mathbb{R}}$ with $\operatorname{cf}^N(\lambda)=\omega$ and build the master condition $p_j \in \mathbb{P}$! (Nor can Kunen's theorem inside $V \models \mathrm{ZFC}$ automatically rule out $\kappa_\omega(j) < \lambda$ inside the choiceless inner model $N$, since $L(V_{\mu+1}) \subseteq V$ can already host $j:V_{\mu+2}\to V_{\mu+2}$ by Schlutzenberg's theorem.)
+  - In line 59 & line 63, R3 invoked `ABL24` Thm 6.6(iv), which **explicitly requires $\lambda = \kappa_\omega(j)$** (`ABL_2411.11568.txt`) to split $\mathbb{Q}$ into $\mathbb{P} * \dot{\mathbb{R}}$ with $\operatorname{cf}^N(\lambda)=\omega$ and build the master condition $p_j \in \mathbb{P}$! (Nor can Kunen's theorem inside $V \models \mathrm{ZFC}$ automatically rule out $\kappa_\omega(j) < \lambda$ inside the choiceless inner model $N$, since $L(V_{\mu+1}) \subseteq V$ can already host $j:V_{\mu+2}\to V_{\mu+2}$ by Schlutzenberg's theorem.)
 - **EXACT REPAIR**: Strengthen the hypothesis of Theorem 3A-2 to: *for every $\mathrm{OD}^N$ subset $B \subseteq N_{\lambda+1}$, there is an elementary $j : (N_{\lambda+1}, B) \to (N_{\lambda+1}, B)$ in $N$ with **$\kappa_\omega(j) = \lambda$***. Under this strengthened hypothesis, lines 59–65 are **100% airtight** (including verifying that weak homogeneity of $\dot{\mathbb{R}}$ and ordinal-only parameters in $\dot{A}$ justify replacing $(q, \dot{r}) \in G_0*G_1$ by $(q, 1_{\dot{\mathbb{R}}})$ in line 64!).
 
 ### 2.3 Proposition 3A-2b (Zero Extendibles in $L(V_{\lambda+1})$ and $L(V_{\lambda+1})[G]$) — **REPAIRED GAP (in `ZFC`); REJECTED "(or `ZF`)"**
-Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L76-L77):
+Audited `r3_report.md`:
 - **TWO GENUINE GAPS FOUND**:
   1. **Gap 1 (Łoś's Theorem without AC on $X$)**: Choosing $k(\delta) > \Theta_X^M$ is **not** enough to prove Łoś's Theorem for $\mathrm{Ult}(L(X), W)$ without AC on $X$: to pick $x(\xi) \in A_\xi := \{x \in X : \varphi(f(\xi), S(\alpha(\xi), x))\}$ for $W$-almost all $\xi < k(\delta)$, one must stabilize the map $\xi \mapsto A_\xi \in \mathcal{P}(X)$, which requires $k(\delta) > \aleph(\mathcal{P}(X))^M$ (the Hartogs number of $\mathcal{P}(X)$ in $M$, which can strictly exceed $\Theta_X^M$!).
   2. **Gap 2 (Well-foundedness of $\mathrm{Ult}(L(X), W)$)**: R3 asserts *"verified in $V \models \mathrm{ZFC}$ using countable completeness of $W$, or internally via $L(X)$-definable functions since $W$ is $k(\delta)$-complete and $\omega_1 < k(\delta)$."* **Both clauses are flawed!**
@@ -189,8 +189,8 @@ Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L76-L7
   - **Parenthetical "(or `ZF`)"**: **REJECTED** as unproved without $\mathrm{DC}$!
 
 ### 2.4 Theorem 3A-3 (Universal 6-Line Prikry Destruction Lemma + $N^*[g]$) — **PASS (100% AIRTIGHT!)**
-Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L85-L103) against the prompt's specific weak-homogeneity challenge:
-1. **Weak homogeneity of $P_U$ (and $k(P_U)$ in $k(W)$)**: **100% VERIFIED!** Prikry forcing $P_U$ genuinely IS weakly homogeneous (not merely cone-homogeneous after fixing a single stem!). Explicitly, given any two conditions $(s, A), (t, B) \in P_U$, set $C := (A \cap B) \setminus (\max(s \cup t) + 1) \in U$; the map $\pi : P_U \restriction (s, C) \xrightarrow{\sim} P_U \restriction (t, C)$ defined by $\pi(s^\frown u, D) := (t^\frown u, D)$ is a poset isomorphism between cones below $(s, A)$ and $(t, B)$, inducing an automorphism of $\mathrm{RO}(P_U)$ taking $[(s,C)]$ to $[(t,C)]$. Hence $1_{k(P_U)}$ decides every statement with parameters in $k(W)$! (Cf. [`ABGL_2509.10254.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABGL_2509.10254.txt#L1017), [`ABGL_2509.10254.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABGL_2509.10254.txt#L1135).)
+Audited `r3_report.md` against the prompt's specific weak-homogeneity challenge:
+1. **Weak homogeneity of $P_U$ (and $k(P_U)$ in $k(W)$)**: **100% VERIFIED!** Prikry forcing $P_U$ genuinely IS weakly homogeneous (not merely cone-homogeneous after fixing a single stem!). Explicitly, given any two conditions $(s, A), (t, B) \in P_U$, set $C := (A \cap B) \setminus (\max(s \cup t) + 1) \in U$; the map $\pi : P_U \restriction (s, C) \xrightarrow{\sim} P_U \restriction (t, C)$ defined by $\pi(s^\frown u, D) := (t^\frown u, D)$ is a poset isomorphism between cones below $(s, A)$ and $(t, B)$, inducing an automorphism of $\mathrm{RO}(P_U)$ taking $[(s,C)]$ to $[(t,C)]$. Hence $1_{k(P_U)}$ decides every statement with parameters in $k(W)$! (Cf. `ABGL_2509.10254.txt`, `ABGL_2509.10254.txt`.)
 2. **Every remaining line verified**:
    - $\vec{S} \in W$ stays stationary in $W[G]$ by $\kappa_0^+$-cc of $P_U$; $(\kappa_0^+)^{W[G]} = \kappa_0^+$.
    - Any fine $\omega_1$-complete ultrafilter on $\mathcal{P}_{\delta_1}(\kappa_0^+)$ ($\delta_1 < \kappa_0$) extends trivially to $\mathcal{W}$ on $\mathcal{P}_{\kappa_0}(\kappa_0^+)$.
@@ -203,11 +203,11 @@ Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L85-L1
 3. **Choiceless hybrid $N^*[g]$** (lines 94–102): Verified! Pure-$\mathrm{ZF}$ Rowbottom's theorem for $2$-colorings of $[\lambda]^n$ via normal $U^* \in N^*$ produces *canonically definable* homogeneous sets $H_{s,n} \in U^*$ (zero choice!), and diagonal intersection in $M_\omega \models \mathrm{ZFC}$ of $M_\omega$-chosen witnesses $B_{s,t} \in U^* \subseteq U_\omega$ verifies Mathias genericity of $g$ for $P_{U^*}$ over $N^*$. Both obstructions (lines 101–102) are completely sound.
 
 ### 2.5 Theorem 3C-1 (Downward Transfer into $\mathcal{N}$) & 2026 Weapons — **PASS** *(minor tightening in Part (3))*
-Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L225-L263):
+Audited `r3_report.md`:
 - **Poveda's Tower Sealing** (lines 225–237): All checks pass (note $\Pi_2(\lambda)$ sentence "$\lambda$ regular in $\mathrm{HOD}$" fails $\square_\delta$-invariance via $\lambda^+$-directed-closed coding of a cofinal $\omega$-sequence into GCH above $\lambda$).
 - **Theorem 3C-1(1)–(2)** (lines 252–253): 100% airtight (`<_{\mathrm{OD}}`-least counterexample $A$ is definable from $(\lambda, \delta_0)$ alone; `CanonicalModel.txt` Thm 3.9 gives $j \restriction N_{\lambda_n} \in N_\lambda$ for each critical point $\lambda_n > \delta_0$; $N^\omega \subseteq N$ assembles $j \restriction N_\lambda \in N_{\lambda+1}$ and $j \restriction N_{\lambda+1} \in N$; first-orderness of ultraexactingness in $N$ uses $\Sigma_2$-definability of $\mathrm{OD}^N$ in $N \models \mathrm{ZF}$).
 - **Theorem 3C-1(3)** (line 254 — *tightened*): R3's proof had three minor flaws: (a) claimed $(N_{\lambda+1})^\# \in N$ from "measurables above $\lambda$ in $N$" without justifying why ultrapowers in $N \models \mathrm{ZF}$ are well-founded and satisfy Łoś; (b) unnecessarily invoked `ABL24` Thm 3.22; (c) committed a type slip (*"$S = (N_{\lambda+1})^\#$ is fixed by $i_0$"*, whereas $S \subseteq N_{\lambda+1}$ is not in $\operatorname{dom}(i_0) = N_{\lambda+1}$!).
-  - **Clean 4-line repair**: Pick a measurable $\mu > \aleph(\mathcal{P}(N_{\lambda+1}))^N$ in $N$ (e.g. via `CanonicalModel.txt` Prop 3.12) with normal measure $U \in N$; since $N^\omega \subseteq N$ in $V \models \mathrm{ZFC}$, $\mathrm{Ult}(L(N_{\lambda+1}), U)$ is well-founded and satisfies Łoś's Theorem (as $\mu > \aleph(\mathcal{P}(N_{\lambda+1}))^N$), putting $S := (N_{\lambda+1})^\# \in \mathrm{OD}^N \cap \mathcal{P}(N_{\lambda+1})$ into $N$. Directly by **Part (1)** applied to $S$, there is an elementary $i_0 : (N_{\lambda+1}, S) \to (N_{\lambda+1}, S)$ in $N$ with $\delta_0 < \operatorname{crit}(i_0) < \lambda$; as in [`ABGL_2509.10254.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABGL_2509.10254.txt#L446-L457) Cor 3.8, $i^*(t(x,\vec{\iota})) := t(i_0(x),\vec{\iota})$ defines $i^* : L(N_{\lambda+1}) \to L(N_{\lambda+1})$ in $N$.
+  - **Clean 4-line repair**: Pick a measurable $\mu > \aleph(\mathcal{P}(N_{\lambda+1}))^N$ in $N$ (e.g. via `CanonicalModel.txt` Prop 3.12) with normal measure $U \in N$; since $N^\omega \subseteq N$ in $V \models \mathrm{ZFC}$, $\mathrm{Ult}(L(N_{\lambda+1}), U)$ is well-founded and satisfies Łoś's Theorem (as $\mu > \aleph(\mathcal{P}(N_{\lambda+1}))^N$), putting $S := (N_{\lambda+1})^\# \in \mathrm{OD}^N \cap \mathcal{P}(N_{\lambda+1})$ into $N$. Directly by **Part (1)** applied to $S$, there is an elementary $i_0 : (N_{\lambda+1}, S) \to (N_{\lambda+1}, S)$ in $N$ with $\delta_0 < \operatorname{crit}(i_0) < \lambda$; as in `ABGL_2509.10254.txt` Cor 3.8, $i^*(t(x,\vec{\iota})) := t(i_0(x),\vec{\iota})$ defines $i^* : L(N_{\lambda+1}) \to L(N_{\lambda+1})$ in $N$.
 - **$\mathrm{Col}(\lambda^+, |N_{\lambda+2}|^V)$ obstruction** (lines 259–262): Verified via `CanonicalModel.txt` Thm 2.24, `LP26` Prop 2.18(2), and `ABL24` Lemma 3.8.
 
 ---
@@ -222,18 +222,18 @@ Audited [`r3_report.md`](file:///tmp/reinhardt_lab/round3/r3/r3_report.md#L225-L
 
 **Verdict: SURVIVES WITH ONE GENUINE GAP REPAIRED (+ 2 precision polishings).**
 
-We aggressively tried to break [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L119-L132) along both traps flagged in the checklist:
+We aggressively tried to break `r2_report.md` along both traps flagged in the checklist:
 
 #### Check A — Does an extendible $\kappa$ really produce a global $j : V \to M$ with $V_{j(\lambda)} \subseteq M$ and $V_\lambda \prec_{\Sigma_2} M$?
 **YES — verified (with 1 precision fix on the extender domain)!**
 - Given $\lambda > \kappa > \kappa_0$ with $V_\lambda \prec_{\Sigma_2} V$, fix an extendibility embedding $i : V_{\lambda+2} \to V_{i(\lambda)+2}$ with $\operatorname{crit}(i) = \kappa$ and $i(\kappa) > \lambda + 2$.
 - **Precision fix on line 132**: R2 wrote *"the extender $E$ on $\lambda$ of length $i(\lambda)$ derived from $i$."* To capture arbitrary *sets* in $V_{i(\lambda)}$ (not merely ordinals $< i(\lambda)$), either derive $E$ on $V_\lambda$ of length $V_{i(\lambda)}$, or fix a bijection $b : \lambda \xrightarrow{\sim} V_\lambda$ in $V_{\lambda+1}$ (which exists since $\lambda \in C^{(2)}$ is strong limit, so $|V_\lambda| = \lambda$): then $i(b) : i(\lambda) \xrightarrow{\sim} V_{i(\lambda)}$ lies in the range of the factor map $k : V_{j(\lambda)+1}^M \to V_{i(\lambda)+1}$ ($k([a, f]_E) = i(f)(a)$ for $f \in V_{\lambda+1} \subseteq \operatorname{dom}(i)$).
 - Since $E$ is $\kappa$-complete ($\kappa > \omega$) in $V \models \mathrm{ZFC}$, $M = \mathrm{Ult}(V, E)$ is well-founded; $k$ maps $j(\lambda)$ order-isomorphically onto $i(\lambda)$ (every $\xi < i(\lambda)$ is $k([\{\xi\},\mathrm{id}]_E)$), so $j(\lambda) = i(\lambda)$, $k \restriction V_{j(\lambda)}^M = \mathrm{id}_{V_{i(\lambda)}}$, $V_{j(\lambda)} = V_{i(\lambda)} \subseteq M$, $j(\kappa) = i(\kappa) > \lambda$, and $j(\kappa_0) = \kappa_0$.
-- Since $\lambda \in C^{(2)}$ is strong limit, $j(\lambda)$ is strong limit in $M$ and (via $V_{j(\lambda)} \subseteq M$) strong limit in $V$, so $V_{j(\lambda)} \prec_{\Sigma_1} V$. Together with $V_\lambda \prec_{\Sigma_2} V$, this rigorously implies $V_\lambda \prec_{\Sigma_2} V_{j(\lambda)}$ (any $\Sigma_2$ witness $x_0 \in V_{j(\lambda)}$ satisfies a $\Pi_1$ property in $V_{j(\lambda)}$, hence in $V$ by $\Sigma_1$-correctness, hence reflects to $V_\lambda$ by $\Sigma_2$-correctness!). By elementarity of $j$, $V_{j(\lambda)} \prec_{\Sigma_2} M$, whence **$V_\lambda \prec_{\Sigma_2} M$** (matching [`CanonicalModel.txt`](file:///tmp/reinhardt_lab/wave2_d3/CanonicalModel.txt#L809-L810)).
+- Since $\lambda \in C^{(2)}$ is strong limit, $j(\lambda)$ is strong limit in $M$ and (via $V_{j(\lambda)} \subseteq M$) strong limit in $V$, so $V_{j(\lambda)} \prec_{\Sigma_1} V$. Together with $V_\lambda \prec_{\Sigma_2} V$, this rigorously implies $V_\lambda \prec_{\Sigma_2} V_{j(\lambda)}$ (any $\Sigma_2$ witness $x_0 \in V_{j(\lambda)}$ satisfies a $\Pi_1$ property in $V_{j(\lambda)}$, hence in $V$ by $\Sigma_1$-correctness, hence reflects to $V_\lambda$ by $\Sigma_2$-correctness!). By elementarity of $j$, $V_{j(\lambda)} \prec_{\Sigma_2} M$, whence **$V_\lambda \prec_{\Sigma_2} M$** (matching `CanonicalModel.txt`).
 
 #### Check B — Why DOES $\mathrm{HOD}^{\mathcal{N}^M} \cap V_\lambda = \mathrm{HOD}^{\mathcal{N}} \cap V_\lambda$ hold despite formulas quantifying arbitrarily high in $\mathcal{N}$?
 Because — astonishingly — **$x \in \mathrm{HOD}^{\mathcal{N}}$ is genuinely $\Sigma_2(\kappa_0)$-definable in $V$** (just as $x \in \mathrm{HOD}^V$ is $\Sigma_2$ via Lévy Reflection), and $M \models \text{"}\kappa_0\text{ is supercompact + proper class of supercompacts"}$ uses the exact same $\Sigma_2(\kappa_0)$ formula!
-We verified every single sub-claim in [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L122-L130):
+We verified every single sub-claim in `r2_report.md`:
 1. **$\Delta_0$-computability of $C_\xi$ and $\mathcal{F}_\xi$ in $V_\Theta$** ($\Theta > \max(\kappa_0,\xi)$ strong limit): Verified! $\mathcal{G}_{<\kappa_0}(\xi) \in V_\Theta$, the GH-rank function takes values $< |\mathcal{G}_{<\kappa_0}(\xi)|^+ < \Theta$, and all clubs in $\mathcal{P}_{\omega_1}(Y)$ ($Y \in V_{\kappa_0}$) and $\mathcal{P}_{\omega_1}(C_\xi)$ lie in $V_\Theta$. Also verified that "$Z = V_\Theta$" is strictly $\Pi_1(Z, \Theta)$ (using $\forall u \in Z\,\forall v\,(v \subseteq u \to v \in Z)$) and "$\Theta$ is strong limit" is $\Delta_0(Z, \Theta)$ when $Z = V_\Theta$.
 2. **Membership $\mathcal{J}_\eta \in N$ and uniform definability in $\mathcal{N}$ from $\eta$** (line 126): Verified! Note the subtle point that $\mathcal{P}_{\omega_1}(C_\eta)^V \subseteq L(C_\eta)[\mathcal{F}_\eta]$ holds for *every* infinite ordinal $\eta$ (not only $\omega$-closed $\eta$) because any canonical bijection $p_\eta : \omega\times\eta \xrightarrow{\sim} \eta$ is definable from $\eta$, hence has $j(p_\eta)$ independent of $G \subseteq \mathbb{Q}_{<\kappa}$ (`CanonicalModel.txt` Thm 2.3(1)), so $C_\eta$ is closed under countable joins via $p_\eta$!
 3. **GENUINE GAP FOUND IN EXHAUSTION & LÉVY REFLECTION (lines 127–128)**:
@@ -250,7 +250,7 @@ We verified every single sub-claim in [`r2_report.md`](file:///tmp/reinhardt_lab
 
 **Verdict: PASS (100% AIRTIGHT once Lemma 2B.1 is repaired; minor notation cleanup).**
 
-We audited every single step of [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L134-L164):
+We audited every single step of `r2_report.md`:
 1. **Part (1)** (line 144): $U_1 \in \beta^N(\kappa)$ (`CanonicalModel.txt` Prop 3.1, as $N^\omega \subseteq N$ and $\kappa > \omega$). Since $<_\kappa^{\mathcal{N}}$ well-orders $\beta^N(\kappa)$ without extra parameters in $(\mathcal{N}, \kappa)$ (Prop 3.2), $U_1 \in \mathrm{OD}^{\mathcal{N}}$; since $H = \mathrm{HOD}^{\mathcal{N}}$ is parameter-free definable in $\mathcal{N}$ (from Lemma 2B.1's $\mathcal{J}^*_\eta$), $u_1 = U_1 \cap H \in H$. Also verified $U_1$ is genuinely normal in $N$ (any regressive $f:\kappa\to\kappa$ in $N$ has $j(f)(\kappa) < \kappa$). **PASS.**
 2. **Part (2)** (lines 146–150):
    - $k : U^* \to H^M$ ($k([f]_{u_1}) = j(f)(\kappa)$) is elementary with $k \circ j_{u_1} = j \restriction H$; $f_A(\xi) = A \cap \xi$ gives $\mathcal{P}(\kappa)^{U^*} = \mathcal{P}(\kappa)^H = \mathcal{P}(\kappa)^{H^M}$ and $k \restriction \mathcal{P}(\kappa)^H = \mathrm{id}$.
@@ -277,27 +277,27 @@ We audited every single step of [`r2_report.md`](file:///tmp/reinhardt_lab/round
 ## 4. Forensic Audit of Proposition 2B.0, Theorems 2B-2 to 2B-5, and Investigations 2A & 2C
 
 ### 4.1 Proposition 2B.0 (Measurables in Pure $\mathrm{HOD}^N$) — **PASS**
-Audited [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L109-L113):
+Audited `r2_report.md`:
 - For any $\theta$ with $\operatorname{cf}^W(\theta) > \omega$, membership $A \in \mathcal{C}_{\theta,\omega}^W$ depends only on a set-sized initial segment $\mathbb{Q}_\alpha$ of Woodin's class forcing $\mathbb{Q}$ with $\kappa_\alpha > \theta$ (the tail is $<\kappa_\alpha$-closed), so weak homogeneity and parameter-free definability of $\mathbb{Q}$ in $(N, \in)$ rigorously give $\mathcal{C}_{\theta,\omega}^W \cap \mathrm{HOD}^N \in \mathrm{HOD}^N$.
 - Minor note: $\delta_0$ (least extendible of $V$) is supercompact in $N$ and $W$ (`CanonicalModel.txt` Thm 3.7), while $\delta_1 > \delta_0$ is extendible in $N$ and $W$ (Thm 3.9); either way, $\delta_0$ is $\omega_1$-strongly compact in $W$, so Goldberg's Dichotomy (`2107.00513v1` Cor 2.9) applies cleanly.
 
 ### 4.2 Theorem 2B-2 (Concentration, Covering & Projection Barrier) — **PASS** *(2 minor precision polishings)*
-Audited [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L174-L185):
+Audited `r2_report.md`:
 1. **Precision fix #1 (scope of Part (1))**: Line 174 writes *"let $H := \mathrm{HOD}^{\mathcal{N}}$ (or $H := \mathrm{HOD}^N$)."* Part (1) ($\omega$-club amenability in $V$) is only proved for $\mathrm{HOD}^{\mathcal{N}}$ (via the predicate $\vec{\mathcal{F}} \cap N$), NOT for pure $\mathrm{HOD}^N$. However, Parts (2) and (3) immediately inherit downward to every submodel of $\mathrm{HOD}^{\mathcal{N}}$ — including $\mathrm{HOD}^N$ and $\mathrm{HOD}^W$!
 2. **Precision fix #2 (self-contained 3-line proof of Part (2) + uniform $\lambda$ in Part (3))**: One does not even need to cite Goldberg `2107.00513v1` Thm 2.8 for Part (2): pick any singular limit $\mu > \max(\kappa, \delta_0)$ of extendible cardinals of $V$ and set $\lambda := (\mu^+)^V$. By `CanonicalModel.txt` Prop 3.12–3.13, $\lambda = (\mu^+)^N$ is regular in $V$ and $U := \mathcal{C}_{\lambda,\omega}^V \cap \mathrm{HOD}^{\mathcal{N}} \in \mathrm{HOD}^{\mathcal{N}}$ is a normal $\lambda$-complete ultrafilter on $\lambda$ in $\mathrm{HOD}^{\mathcal{N}}$. If $(\omega_1, \kappa)$-covering held at this single $\lambda$, every $\alpha \in \lambda \cap \operatorname{cof}^V(\omega)$ would have $\operatorname{cf}^{\mathrm{HOD}^{\mathcal{N}}}(\alpha) < \kappa < \lambda$, forcing $U$ to concentrate on $\mathrm{HOD}^{\mathcal{N}}$-singular ordinals — contradiction! This also makes the final sentence of Part (3) (line 178) completely explicit and uniform: **$\lambda = (\mu^+)^V$ works simultaneously for EVERY embedding $j : V \to M$ with $\operatorname{crit}(j) = \kappa$!**
 
 ### 4.3 Theorem 2B-3 (Set-Forcing Invariance of $\neg\mathrm{HOD\ Hypothesis}$) — **PASS** *(2 minor clarifications)*
-Audited [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L210-L226):
+Audited `r2_report.md`:
 - Every step of $M^* = \mathrm{HOD}^{W[H]}_{\{r^*\}} = \mathrm{HOD}^W[K_1] = \mathrm{HOD}^{W[H]}[K_2]$ via Vopěnka's Theorem (in both $W$ and $W[H]$) and the Intermediate Model Theorem is **100% airtight**.
 - **Clarification (i)**: In line 216, $B \in W$ should explicitly code the transitive structure $(H(\mu^{++})^W, \in)$ (via a well-founded extensional relation on $|H(\mu^{++})^W|^W$), so that $r = \mathcal{P}(\mu^+) \cap W$ — and hence $W$ by Laver–Woodin ground definability — is uniquely definable in $W[H]$ from $B$ alone (via Mostowski collapse).
 - **Clarification (ii)**: For Clause (1) *without* assuming an extendible cardinal in $W$: for any $W[H]$-regular $\theta > \max(|\mathbb{P}|, |\mathbb{Q}_1|, |\mathbb{Q}_2|, \theta_0)^+$, if $\theta$ is $\omega$-strongly measurable in $\mathrm{HOD}^W$ via $\kappa < \theta$ (so $S^\theta_\omega$ is covered mod $\mathcal{C}_{\theta,\omega}^W$ by $<\kappa$ atoms yielding normal ultrafilters $U_S$ in $\mathrm{HOD}^W$), Lévy–Solovay for $|\mathbb{Q}_1| < \theta$ extends each $U_S$ to a normal ultrafilter in $M^* = \mathrm{HOD}^W[K_1]$, preserving $\omega$-strong measurability of $\theta$ in $M^*$ and hence downward in $\mathrm{HOD}^{W[H]} \subseteq M^*$!
 
 ### 4.4 Theorem 2B-4 (Arbitrary Rank-Local Large Cardinals in $\mathrm{HOD}$) — **PASS** *(minor forcing cleanup)*
-Audited [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L232-L240):
+Audited `r2_report.md`:
 - Airtight! Minor cleanup on line 237: replace the slightly imprecise *"Easton product of $\mathrm{Col}(\theta^+, 2^\theta)$"* with the standard $<\lambda^+$-closed Easton-support **iteration** of $\mathrm{Col}(\gamma^+, 2^\gamma)$ on $[\lambda^+, \lambda^{+\lambda+2}]$ (or simply observe that GCH already holds on $[\kappa_0, \infty)$ in Woodin's $W = N[G]$!), followed by the $\lambda^{++}$-closed Easton product $\prod_{\beta < \lambda,\, \beta \notin X} \mathrm{Add}(\lambda^{+\beta+2}, \lambda^{+\beta+4})$. Everything has size $< \delta_2$, preserves $W_\lambda$ and all extendibles $\ge \delta_2$, preserves $\neg\mathrm{HOD\ Hypothesis}$ by Theorem 2B-3(1), and puts $W_\lambda^* \subseteq \mathrm{HOD}^{W^*}$.
 
 ### 4.5 Theorem 2B-5 (Class-Coding Covering Dilemma) — **REPAIRED GAP (PARTIAL REJECTION OF SECOND SENTENCE AS STATED)**
-Audited [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L248-L256):
+Audited `r2_report.md`:
 - **Transitivity-covering collapse (line 254–255)**: 100% airtight ($\mathcal{P}_{\omega_1}(\mathrm{Ord})^{W'} = \mathcal{P}_{\omega_1}(\mathrm{Ord})^W \subseteq \mathcal{P}_{\delta_1}(\mathrm{Ord})^W \subseteq \mathrm{HOD}^{W'}$).
 - **Headline conclusion ("the HOD Hypothesis HOLDS in $W'$")**: **PASS — UNCONDITIONALLY, WITH ZERO LARGE CARDINALS NEEDED IN $W'$!**
   - *Self-contained 4-line proof*: For any $W'$-regular $\theta > \omega_1$, since $\mathcal{P}_{\omega_1}(\mathrm{Ord})^{W'} \subseteq \mathrm{HOD}^{W'}$, every $\alpha \in S^\theta_\omega$ has $\operatorname{cf}^{\mathrm{HOD}^{W'}}(\alpha) = \omega$. Hence no normal ultrafilter on $\theta$ in $\mathrm{HOD}^{W'} \models \mathrm{ZFC}$ can concentrate on $S^\theta_\omega$, so no regular $\theta > \omega_1$ is $\omega$-strongly measurable in $\mathrm{HOD}^{W'}$, i.e., $W' \models \mathrm{HOD\ Hypothesis}$!
@@ -313,7 +313,7 @@ Audited [`r2_report.md`](file:///tmp/reinhardt_lab/round3/r2/r2_report.md#L248-L
   2. Restrict the second sentence ("every singular $\mu \ge \max(\delta_1, \delta^*)$ is singular in $\mathrm{HOD}^{W'}$ with $(\mu^+)^{\mathrm{HOD}^{W'}} = (\mu^+)^{W'}$") to the case where $W'$ preserves an $\omega_1$-strongly compact (e.g. extendible) cardinal $\delta^*$ (which holds in the target class-coding attack preserving $\delta_2$ extendible!).
 
 ### 4.6 Investigations 2A & 2C and Yong Cheng `1801.10420v1` Erratum — **PASS (100% VERIFIED)**
-- Verbatim wording of Woodin's Revised HOD Conjecture in [`ABL_2411.11568.txt`](file:///tmp/reinhardt_lab/wave2_d3/ABL_2411.11568.txt#L2539-L2541) confirmed.
-- Logical orthogonality to `ZFR`, `Super Reinhardt`, `C^{(3)}-Reinhardt + supercompact`, and `extendible + ultraexacting` confirmed (including verifying the exact hypotheses of [`LP_2609.32338.txt`](file:///tmp/reinhardt_lab/wave2_d3/LP_2609.32338.txt#L1780-L2150) Thm 6.2, Cor 6.4, Thm 6.6).
+- Verbatim wording of Woodin's Revised HOD Conjecture in `ABL_2411.11568.txt` confirmed.
+- Logical orthogonality to `ZFR`, `Super Reinhardt`, `C^{(3)}-Reinhardt + supercompact`, and `extendible + ultraexacting` confirmed (including verifying the exact hypotheses of `LP_2609.32338.txt` Thm 6.2, Cor 6.4, Thm 6.6).
 - **Yong Cheng `arXiv:1801.10420v1` erratum verified verbatim**: In the Proof of Theorem 3.21 of Cheng (2018), the exact sentence *"By Theorem 3.12 and Theorem 3.11, $\delta$ is supercompact in $\mathrm{HOD}$ if and only if $\mathrm{HOD}$ is a weak extender model for $\delta$ supercompact"* indeed appears verbatim and is mathematically unjustified (conflating internal Magidor embeddings in $\mathrm{HOD}$ with external weak-extender embeddings in $V$, which would settle Case II $\kappa=\delta$ of Woodin's open Revised HOD Conjecture!).
 - **Investigation 2D Core Theorems 1, 2, 4**: All 100% airtight (with Core Theorem 3 repaired to $V_{\kappa+4}^H = V_{\kappa+4}^{H'}$ as noted in §3.3).

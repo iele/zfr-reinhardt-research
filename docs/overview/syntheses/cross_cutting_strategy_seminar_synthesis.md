@@ -3,10 +3,10 @@
 **Date:** December 28, 2026  
 **Format:** Two-Round Multi-Agent Research Seminar (Round 1 independent ideation + frontier mapping $\to$ Round 2 live primary-source cross-examination & hybrid stress-testing; zero premature Lean coding).  
 **Panel:**
-- **Panelist 1 — Consistency-End Architect:** [`p1_round1.md`](../reports/wave12_seminar/p1_round1.md) / [`p1_round2.md`](../reports/wave12_seminar/p1_round2.md)
-- **Panelist 2 — Inconsistency-End Radical:** [`p2_round1.md`](../reports/wave12_seminar/p2_round1.md) / [`p2_round2.md`](../reports/wave12_seminar/p2_round2.md)
-- **Panelist 3 — Cross-Disciplinary / Paradigm Breaker:** [`p3_round1.md`](../reports/wave12_seminar/p3_round1.md) / [`p3_round2.md`](../reports/wave12_seminar/p3_round2.md)
-- **Panelist 4 — Frontier Cartographer & Master Executioner:** [`p4_dossier.md`](../reports/wave12_seminar/p4_dossier.md) / [`p4_round2.md`](../reports/wave12_seminar/p4_round2.md)
+- **Panelist 1 — Consistency-End Architect:** [`p1_round1.md`](seminar_panel_consistency_1.md) / [`p1_round2.md`](seminar_panel_consistency_2.md)
+- **Panelist 2 — Inconsistency-End Radical:** [`p2_round1.md`](seminar_panel_inconsistency_1.md) / [`p2_round2.md`](seminar_panel_inconsistency_2.md)
+- **Panelist 3 — Cross-Disciplinary / Paradigm Breaker:** [`p3_round1.md`](seminar_panel_structural_1.md) / [`p3_round2.md`](seminar_panel_structural_2.md)
+- **Panelist 4 — Frontier Cartographer & Master Executioner:** [`p4_dossier.md`](seminar_whitespace_gap_dossier.md) / [`p4_round2.md`](seminar_master_audit.md)
 
 **Hygiene & Provenance Discipline:** `/home/antigravity/large-cardinal-research` (`HEAD = dbd38d1`) was kept strictly read-only. Every theorem below strictly separates **[Peer-Reviewed Published]** results from **[Unrefereed 2020–2026 Preprints / Slides]** and explicitly flags every bug caught during Round 2 cross-examination.
 

@@ -1,6 +1,6 @@
 # Wave 37 Gen-1 ZFC Prosecutor A (Role B) Audit: Inventor A's `V_{λ+3}` / `V_{λ+4}` Fiber-Filter & Stone-Dense Non-Lifting Engine
 
-- **Audited Blueprint:** [`inventor_A_crack1_vlambda3_minimal_fiber_engine.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen1/inventor_A_crack1_vlambda3_minimal_fiber_engine.md) (Lines 1–89)
+- **Audited Blueprint:** [`inventor_A_crack1_vlambda3_minimal_fiber_engine.md`](../vlambda3_minimal_fiber_and_filter_internality.md) (Lines 1–89)
 - **Blacklist Cross-Check:** `BANNED-01..84` checked; **0 blacklist violations** (strictly disjoint from `BANNED-23/41/45/58/74/79/81/82`).
 - **Rule 1 Compliance:** Zero reliance on `M_2`, `W_γ`, `SR`, or `TR` as consistency refutations (`M_2` inspected solely for internal behavior of `TARGET BRIDGE LEMMA` and `2006.01077` Cor 4.4).
 - **Prosecutor's Official Recommendation:** **`LIVE-WEAPON / ESCAPED-ZFC`** for Steps 1–6 (4 verified pure-`ZF` theorems escaping EVERY `ZFC` calibration model, needing only localized proof-wording/precision cleanups), and **`PATCHABLE`** for the overall contradiction attempt (Step 7 has a line-pinned quantifier mismatch in general `ℰ_1(V_{λ+4})`, misreads `2006.01077` Cor 4.4, and leaves the bridge to `⊥` unproved). **NOT `DEAD-BY-ZFC-MODEL`; NOT `POTENTIAL BREAKTHROUGH`.**

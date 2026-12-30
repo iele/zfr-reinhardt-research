@@ -1,6 +1,6 @@
 # Wave 37 Gen-4 Referee & Patcher B Ruling (Track B — Crack 2)
 
-- **Audited Artifacts:** [`inventor_B_gen4_VKprime_d0Ue0_crossheight_engine.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen4/inventor_B_gen4_VKprime_d0Ue0_crossheight_engine.md) (Lines 1–73) vs. [`prosecutor_B_gen4_audit.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen4/prosecutor_B_gen4_audit.md) (Lines 1–62)
+- **Audited Artifacts:** [`inventor_B_gen4_VKprime_d0Ue0_crossheight_engine.md`](../cross_height_rank_hull_analysis.md) (Lines 1–73) vs. [`prosecutor_B_gen4_audit.md`](cross_height_hull_audit.md) (Lines 1–62)
 - **Official 4-Tier Verdict (Rule 3):** **`LIVE-WEAPON / ESCAPED-ZFC`** → Promote Patched Theorems 1–4 + Verified Prosecutor Theorem P3(a)–(b) + Referee Bonus Observations (Disjointly-Banded $d_1^*(d_0(U_{e_0}))$ & Fixed-$\nu$ Cofinal $d_0$-Movement) as **`LW-20`** (seamlessly upgrading `LW-17`, zero duplication or contradiction). Zero additions to `DEAD_AND_DONE_BLACKLIST.md`. All 4 Anti-Friendly-Fire Rules and all 4 parts of the Gen-4 Acid Test verified.
 
 ---

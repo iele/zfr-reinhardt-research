@@ -1,6 +1,6 @@
 # Wave 37 Gen-2 Referee & Patcher A (Role C) Official Ruling (Track A / Crack 1)
 
-- **Adjudicated Pair:** [`inventor_A_gen2_M2_theta3_pruning_engine.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen2/inventor_A_gen2_M2_theta3_pruning_engine.md) vs. [`prosecutor_A_gen2_audit.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen2/prosecutor_A_gen2_audit.md)
+- **Adjudicated Pair:** [`inventor_A_gen2_M2_theta3_pruning_engine.md`](../M2_theta3_stone_density_pruning.md) vs. [`prosecutor_A_gen2_audit.md`](theta3_pruning_audit.md)
 - **Official 4-Tier Verdict:** **`LIVE-WEAPON / ESCAPED-ZFC`** *(Patched Theorems 1–4 + Prosecutor A's Exact `W`-Discontinuity Identity + Referee Cross-Branch Separation are 100% verified pure-`ZF` theorems escaping `ZFC` calibration → promote as **`LW-14`**)* + **`PATCHABLE`** *(Defects #1–#5 localized and patched; Step 5 `TARGET BRIDGE LEMMA` remains unproved → routed to Gen-3 under §3 below)*. Strictly **NOT `DEAD-BY-ZFC-MODEL`**; **NOT `POTENTIAL BREAKTHROUGH`**.
 - **Blacklist & Protocol Status:** **0 violations** of `BANNED-01..87`; **NEVER blacklisted** (Rule 3). Prosecutor A fully complied with Rules 1 & 2 (zero unproven-model consistency kills; every critique is line-pinned, proved internally, or backed by `ZFC + I_0(λ)` `M_0` calibration). Primary LaTeX source of `2006.01077` independently verified.
 

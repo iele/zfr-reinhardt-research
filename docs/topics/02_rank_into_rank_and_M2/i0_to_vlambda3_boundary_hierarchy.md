@@ -3,8 +3,8 @@
 **Team:** Team 8-C (Pure `ZFR` Boundary Assault — Consistency vs. Obstruction)  
 **Date:** December 28, 2026  
 **Deliverables:**
-- Technical report: [`report.md`](file:///tmp/reinhardt_lab/wave8/team8c/report.md)
-- Machine-verified Lean 4.33.1 cores: [`Wave8CCores.lean`](file:///tmp/reinhardt_lab/wave8/team8c/Wave8CCores.lean) (18 theorems, zero `Classical.choice`, zero `sorry`, `-DwarningAsError=true`, `leanchecker --fresh` verified)
+- Technical report: `report.md`
+- Machine-verified Lean 4.33.1 cores: [`Wave8CCores.lean`](../../../lean/standalone_cores/SingularSuccessorCores.lean) (18 theorems, zero `Classical.choice`, zero `sorry`, `-DwarningAsError=true`, `leanchecker --fresh` verified)
 
 **Strict Constraints & Audited Foundation Honored:**
 - **Zero side-quests:** 100% focused on the exact `I_0 ↔ V_{λ+2} ≺ V_{λ+2} ↔ Σ_1-V_{λ+3} ↔ rBC ↔ ZFR` frontier (Goldberg Problems 8(a)–(b) & 9(d), concrete symmetric Namba/Prikry/Woodin-collapse lifting, iterated-adjunction barrier & `CanonicalModel` $N$, Goldberg–Hou `AtomicitySplittingReinhardt` parity oscillation at $\omega$, Schlutzenberg Problem 11, Matthews Problem 23).
@@ -66,7 +66,7 @@ Suppose $f : \gamma \to \nu$ is cofinal in $V$ with $\gamma < \nu$. Since $\gamm
 1. *(Singular-completeness boost):* If $\lambda$ is singular and $F$ is a $\lambda$-complete filter, then $F$ is automatically $\lambda^+$-complete (if $\langle \lambda_\xi : \xi < \gamma \rangle$ is cofinal in $\lambda$ with $\gamma < \lambda$, then $\bigcap_{\alpha < \lambda} A_\alpha = \bigcap_{\xi < \gamma} \bigcap_{\alpha < \lambda_\xi} A_\alpha \in F$ with zero choice).
 2. *(Measurability kills $\mathcal{P}(\lambda)$-injections):* If $\nu$ carries a nonprincipal $\lambda^+$-complete ultrafilter $U$, there is **no injection** $\iota : \nu \hookrightarrow \mathcal{P}(\lambda)$ (define $b_U(\xi) \iff \{\gamma < \nu : \xi \in \iota(\gamma)\} \in U$; intersecting $X_\xi = \{\gamma : (\xi \in \iota(\gamma)) \leftrightarrow b_U(\xi)\} \in U$ over all $\xi < \lambda$ puts $\{\gamma : \iota(\gamma) = b_U\} \in U$, a set of size $\le 1$, contradicting nonprincipality of $U$).
 
-**Corollary (Pure `ZF + rBC`):** By published Goldberg [`2106.05916`](file:///tmp/reinhardt_lab/wave7/papers/2106.05916.txt) Thm. 3.13, at every **singular almost supercompact cardinal $\lambda \ge \delta_0$**, $\mathcal{F}_\omega(\lambda^+)$ has a $\lambda$-complete atom $U$, which by (1) is $\lambda^+$-complete, hence by (2) forbids $\lambda^+ \hookrightarrow \mathcal{P}(\lambda)$ — giving $(\lambda^+)^M < (\lambda^+)^V$ for **every** $M \models \mathrm{ZFC}$ (since $M \models (\lambda^+)^M \le (2^\lambda)^M$).
+**Corollary (Pure `ZF + rBC`):** By published Goldberg `2106.05916` Thm. 3.13, at every **singular almost supercompact cardinal $\lambda \ge \delta_0$**, $\mathcal{F}_\omega(\lambda^+)$ has a $\lambda$-complete atom $U$, which by (1) is $\lambda^+$-complete, hence by (2) forbids $\lambda^+ \hookrightarrow \mathcal{P}(\lambda)$ — giving $(\lambda^+)^M < (\lambda^+)^V$ for **every** $M \models \mathrm{ZFC}$ (since $M \models (\lambda^+)^M \le (2^\lambda)^M$).
 
 ---
 
@@ -154,7 +154,7 @@ We trace **every single step** — (i) subsets of $V_{\lambda+1}$ & cardinal col
 
 ## 1.3 Goldberg Problem 8(a)–(b), Exact Iterated-Adjunction $M_\alpha$ Barrier, and `CanonicalModel` $N$
 
-Recall **Goldberg Problem 8(b)** ([`cheese_problems.txt`](file:///tmp/reinhardt_lab/wave7/cheese_problems.txt#L37-L39)):
+Recall **Goldberg Problem 8(b)** (`cheese_problems.txt`):
 > *Assume the Axiom of Choice and let $\lambda$ be a cardinal such that Woodin's $E_0(\lambda)$ exists. Is there an inner model of $\mathrm{DC}_\lambda$ containing $V_{\lambda+1}$ in which there is an elementary embedding from $V_{\lambda+3}$ to $V_{\lambda+3}$?*
 
 ### Theorem 1C-1 (Exact Iterated-Adjunction & $\mathrm{HOD}_{V_{\lambda+1}, P}$ Barrier; Lean Core `hod_surjection_builds_theta_sequence`)
@@ -211,7 +211,7 @@ BIMTG's `CanonicalModel` $N$ **cannot** solve Goldberg Problem 8(b) and hits **f
 
 ## 2.1 `AtomicitySplittingReinhardt` Parity Oscillation at $C_\omega(\kappa)$ & Under `ZFR` / `SR` / `TR`
 
-We work in the background theory of Goldberg–Hou [`AtomicitySplittingReinhardt.txt`](file:///tmp/reinhardt_lab/wave7/AtomicitySplittingReinhardt.txt) (**unrefereed June 24, 2025 talk notes!**): `ZF + λ is rank Berkeley + DC_λ`, with $\kappa > \lambda$ totally indescribable. Recall $F_n(\kappa) = C_n(\kappa)$ is the $\Pi^1_n$-indescribable **filter** (an increasing chain $F_0(\kappa) \subseteq F_1(\kappa) \subseteq \dots$, while the positive sets $F_n^+(\kappa)$ form a decreasing chain), atomic for even $n$ (Thm. 5.8) and atomless for odd $n$ (Thm. 5.5).
+We work in the background theory of Goldberg–Hou `AtomicitySplittingReinhardt.txt` (**unrefereed June 24, 2025 talk notes!**): `ZF + λ is rank Berkeley + DC_λ`, with $\kappa > \lambda$ totally indescribable. Recall $F_n(\kappa) = C_n(\kappa)$ is the $\Pi^1_n$-indescribable **filter** (an increasing chain $F_0(\kappa) \subseteq F_1(\kappa) \subseteq \dots$, while the positive sets $F_n^+(\kappa)$ form a decreasing chain), atomic for even $n$ (Thm. 5.8) and atomless for odd $n$ (Thm. 5.5).
 
 ### Sharp Distinction Between the Two Limit Filters at $\omega$
 1. **Raw union filter** $F_{<\omega}(\kappa) := \bigcup_{n<\omega} F_n(\kappa)$ (whose positive sets are $F_{<\omega}^+(\kappa) = \bigcap_{n<\omega} F_n^+(\kappa)$, the $\omega$-stationary sets):
@@ -247,14 +247,14 @@ proving $\alpha \in j(R_{\mathrm{Th}, Y}^\alpha)$, i.e., **$U_\alpha$ extends $F
 ## 2.2 Matthews Problem (23) and Schlutzenberg Problem (11)
 
 ### Theorem 2B-1 (Complete Resolution of Matthews Problem 23 & Exact Axiomatic Threshold; Lean Cores `wa0_crit_is_regular` & `wa0_least_regular_bound_equals_kappa_omega`)
-Recall **Matthews Problem (23)** ([`cheese_problems.txt`](file:///tmp/reinhardt_lab/wave7/cheese_problems.txt#L95)): *"Suppose $j : V \to V$, can we prove that there is a regular cardinal $\gamma > \kappa_\omega(j)$?"*
+Recall **Matthews Problem (23)** (`cheese_problems.txt`): *"Suppose $j : V \to V$, can we prove that there is a regular cardinal $\gamma > \kappa_\omega(j)$?"*
 
 **Theorem 2B-1 (Pure `ZF`, zero unrefereed preprints!).**
 1. **In `ZFR` (= `ZF(j)` with full $j$-Replacement & $j$-Separation) — AND ALREADY in `ZF + WA` (`ZF` + elementarity of $j$ + ONLY $\Sigma_0(j)$-Separation, ZERO $j$-Replacement!):**
    - If $\kappa_\omega(j)$ is not a set (cofinal in $\mathrm{Ord}$), then every $\kappa_n$ is regular (Part 2 below), so there is already a proper class of regular cardinals (and "$\gamma > \kappa_\omega(j)$" is vacuous).
    - If $\lambda := \kappa_\omega(j) \in \mathrm{Ord}$ IS a set, then for EVERY ordinal $\alpha$,
      $$j \restriction V_\alpha = \{(x, y) \in V_\alpha \times V_{j(\alpha)} : j(x) = y\} \in V$$
-     by **$\Sigma_0(j)$-Separation ALONE** (zero $j$-Replacement!). Therefore Goldberg's published [`2106.05916`](file:///tmp/reinhardt_lab/wave7/papers/2106.05916.txt) Prop. 2.1 proves $\lambda = \kappa_\omega(j)$ is **rank Berkeley** (the least $\alpha$ with no $k : V_\alpha \prec V_\alpha$ of supremum $\lambda$ is $\mathcal{L}_\in$-definable from $\lambda$, hence fixed by $j$, contradicted by $j \restriction V_\alpha \in V$), and published `2106.05916` Thm. 2.20 yields a **proper class of regular cardinals** (hence a regular $\gamma > \kappa_\omega(j)$)!
+     by **$\Sigma_0(j)$-Separation ALONE** (zero $j$-Replacement!). Therefore Goldberg's published `2106.05916` Prop. 2.1 proves $\lambda = \kappa_\omega(j)$ is **rank Berkeley** (the least $\alpha$ with no $k : V_\alpha \prec V_\alpha$ of supremum $\lambda$ is $\mathcal{L}_\in$-definable from $\lambda$, hence fixed by $j$, contradicted by $j \restriction V_\alpha \in V$), and published `2106.05916` Thm. 2.20 yields a **proper class of regular cardinals** (hence a regular $\gamma > \kappa_\omega(j)$)!
 2. **In bare `ZF + WA_0` (elementarity of $j$ ONLY — NO $j$-Separation, NO $j$-Replacement):**
    - Even with ZERO $j$-Separation, $\kappa_0 = \mathrm{crit}(j)$ (and hence every $\kappa_n = j^n(\kappa_0)$) is regular (`wa0_crit_is_regular`: if $f : \beta \to \kappa_0$ is cofinal with $\beta < \kappa_0$, then $j(f)[\beta] = f[\beta] \subseteq \kappa_0 < j(\kappa_0)$, contradicting elementarity).
    - If $\lambda = \kappa_\omega(j) \in \mathrm{Ord}$ and there were no regular cardinal $> \lambda$, then the least ordinal $\alpha_0$ with no regular cardinal $> \alpha_0$ (parameter-free $\mathcal{L}_\in$-definable, hence fixed by $j$) **must equal $\lambda$ exactly** (`wa0_least_regular_bound_equals_kappa_omega`). Thus $\Sigma_0(j)$-Separation is the exact axiomatic threshold where `2106.05916` Prop. 2.1 activates. *(Note: Matthews posed Problem (23) in Sept. 2022 before `2106.05916` was published in APAL 2024, likely also with `ZF^-_j` in mind — cf. Jeon Problem 25.)*
@@ -262,7 +262,7 @@ Recall **Matthews Problem (23)** ([`cheese_problems.txt`](file:///tmp/reinhardt_
 ---
 
 ### Theorems 2C-1 & 2C-2 (New Structural Obstructions on Schlutzenberg Problem 11; Lean Cores `gaifman_suzuki_fixed_class_obstruction` & `vopenka_solovay_non_recoverability`)
-Recall **Schlutzenberg Problem (11)** ([`cheese_problems.txt`](file:///tmp/reinhardt_lab/wave7/cheese_problems.txt#L61-L62)): *"Can $j : V \to V$ be definable from some class of ordinals? In particular, from $j \restriction \mathrm{Ord}$?"*
+Recall **Schlutzenberg Problem (11)** (`cheese_problems.txt`): *"Can $j : V \to V$ be definable from some class of ordinals? In particular, from $j \restriction \mathrm{Ord}$?"*
 
 #### Theorem 2C-1 (Relativized Gaifman–Suzuki, pure `ZF(A)`)
 *If $(V, \in, A) \models \mathrm{ZF}(A)$ ($A \subseteq \mathrm{Ord}$) and $j : V \prec V$ is definable over $(V, \in, A)$ from a set parameter $p \in V$, then **$j(A) \neq A$**.*
@@ -295,7 +295,7 @@ Suppose towards a contradiction that $A$ is definable over $(V, \in, j(A))$ from
 
 ## 3. Lean 4.33.1 Machine Verification Log
 
-File: [`Wave8CCores.lean`](file:///tmp/reinhardt_lab/wave8/team8c/Wave8CCores.lean) (850 lines, 18 theorems).
+File: [`Wave8CCores.lean`](../../../lean/standalone_cores/SingularSuccessorCores.lean) (850 lines, 18 theorems).
 - **Compilation:** `/tmp/lean433/lean-4.33.1-linux/bin/lean -DwarningAsError=true -o Wave8CCores.olean Wave8CCores.lean` → **EXIT 0, zero warnings, zero errors**.
 - **Axiom Audit (`#print axioms` on all 18 theorems):**
   - 17 theorems: `does not depend on any axioms` (pure constructive CIC!).

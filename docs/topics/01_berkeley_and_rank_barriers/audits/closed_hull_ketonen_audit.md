@@ -1,6 +1,6 @@
 # Wave 37 Gen-3 Prosecutor B Audit Report (Track B — Crack 2)
 
-- **Target Draft:** [`inventor_B_gen3_rBC_Gcl_ketonen_collision.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen3/inventor_B_gen3_rBC_Gcl_ketonen_collision.md) (Lines 1–90)
+- **Target Draft:** [`inventor_B_gen3_rBC_Gcl_ketonen_collision.md`](../rbc_closed_hull_ketonen_analysis.md) (Lines 1–90)
 - **Protocol Compliance (Rules 1–2):** 100% pure-`ZF` line-pinned audit & internal structural obstructions ONLY; zero `M_2`/`W_γ`/`SR`/`TR` friendly-fire. Zero overlap with `BANNED-01..87` and 100% immune to Gen-2 Theorem P1.
 - **Recommended Official 4-Tier Verdict for Referee B:** **`LIVE-WEAPON / ESCAPED-ZFC` (after 2 localized surgical 1-line patches — Defects 1 & 2 below — plus 4 minor proof clarifications)** → core Lem 0 + Thms 1, 2 (patched), 3 are **VERIFIED AIRTIGHT** in plain `ZF + rBC(λ)` and genuinely escape all 4 Rule-1 `ZFC` calibration families + `ZFC-2`. However, **Prosecutor Theorem P2** below proves an internal pure-`ZF` structural obstruction sealing ALL Gen-4 local-absorption, definable Ketonen-peeling, and raw $\Theta(V_{\Gamma+m})$-amalgamation attacks on Step 4's `TARGET BRIDGE LEMMA` (ii).
 

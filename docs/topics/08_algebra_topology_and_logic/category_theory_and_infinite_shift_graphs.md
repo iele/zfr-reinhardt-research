@@ -3,8 +3,8 @@
 **Working Directory:** `/tmp/reinhardt_lab/round5/x3/`  
 **Repository Integrity:** `/home/antigravity/large-cardinal-research` untouched (read-only).  
 **Machine-Verified Artifacts:**
-- Lean 4.33.1 formalization: [`X3Cores.lean`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean) — **20/20 theorems compiled with `-DwarningAsError=true`, verified by `leanchecker --fresh`, ZERO `sorry`, ZERO `Classical.choice`**!
-- Python verification script: [`verify_shift_graphs.py`](file:///tmp/reinhardt_lab/round5/x3/verify_shift_graphs.py) — all 5 finite/ordinal/topological verification suites passed!
+- Lean 4.33.1 formalization: [`X3Cores.lean`](../../../lean/standalone_cores/CategoryGraphCores.lean) — **20/20 theorems compiled with `-DwarningAsError=true`, verified by `leanchecker --fresh`, ZERO `sorry`, ZERO `Classical.choice`**!
+- Python verification script: `verify_shift_graphs.py` — all 5 finite/ordinal/topological verification suites passed!
 
 ---
 
@@ -24,7 +24,7 @@ We executed three orthogonal out-of-the-box attacks on `ZFR`, `rBC`, and $\Sigma
 
 ### 1.1 Exact Vopěnka Landscape in Pure `ZF` Post-Berkeley Refutation
 
-Recall from Marwan Salam Mohammd (`arXiv:2404.10455v2`, [`Mohammd_2404.10455v2.txt`](file:///tmp/reinhardt_lab/wave2_hist/Mohammd_2404.10455v2.txt)):
+Recall from Marwan Salam Mohammd (`arXiv:2404.10455v2`, `Mohammd_2404.10455v2.txt`):
 - $\mathbf{VP}$ (boldface Vopěnka's Principle): every proper class of structures of the same signature, definable with arbitrary set parameters, has two distinct members with an elementary embedding between them.
 - $\mathrm{VP}(\mathrm{OR})$ / $\mathrm{VP}(\emptyset)$: the same for ordinal-definable / parameter-free definable proper classes.
 - $\mathbf{VP}_\omega$ (boldface finite-signature VP) and $\mathrm{VP}_\omega(\mathrm{OR})$ (ordinal-parameter finite-signature VP): restricted to structures of a fixed **finite** signature $\tau$.
@@ -58,7 +58,7 @@ Viewing $j : V \prec V$ as a pointed logical endofunctor $(J, \eta)$ on $\mathbf
 2. **Discovery of the Choiceless Standard Part Transformation $\mathrm{st} : J \Rightarrow \mathrm{Id}$ on $\mathbf{CompHaus}$:**
    Despite the discontinuity of $j \restriction X$, moving **contravariantly** (in the opposite direction!) succeeds in **pure `ZF` with ZERO AC**:
 
-> **Theorem X3-A.2 (Choiceless Standard Part Natural Transformation & Contravariant Vopěnka — Pure `ZF`, Machine-Verified in [`X3Cores.lean`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L46-L246)!).**
+> **Theorem X3-A.2 (Choiceless Standard Part Natural Transformation & Contravariant Vopěnka — Pure `ZF`, Machine-Verified in [`X3Cores.lean`](../../../lean/standalone_cores/CategoryGraphCores.lean#L46-L246)!).**
 > Work in pure `ZF` (zero `AC`, zero `DC`). Let $k : V_\nu \prec V_\nu$ (or $j : V \prec V$ in `ZFR`), and let $X \in V_\nu$ be **any** compact Hausdorff space (not necessarily well-orderable!).
 > 1. **Choice-free Regularity (`compact_hausdorff_regular`):** Every compact Hausdorff space is regular (proved by finite-list induction on a finite subcover of the family $\mathcal{V} = \{V \text{ open} : \exists U \text{ open},\ x \in U \wedge U \cap V = \emptyset\}$, using only finite choice).
 > 2. **Existence & Uniqueness (`standard_part_exists_unique`):** For every $y \in k(X)$, the trace $\mathcal{F}_y = \{A \subseteq X : y \in k(A)\}$ is an ultrafilter on $X$, and $\bigcap \{F \subseteq X \text{ closed} : y \in k(F)\} = \{\mathrm{st}_{k, X}(y)\}$ is a **singleton**.
@@ -70,7 +70,7 @@ Viewing $j : V \prec V$ as a pointed logical endofunctor $(J, \eta)$ on $\mathbf
 
 ### 1.3 Complete Boolean Algebras ($\mathbf{cBA}$) Contrast & Categorical $J$-Algebras/Coalgebras
 
-- **Theorem X3-A.3 (`cba_no_backward_hom` in [`X3Cores.lean`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L274-L308)):**
+- **Theorem X3-A.3 (`cba_no_backward_hom` in [`X3Cores.lean`](../../../lean/standalone_cores/CategoryGraphCores.lean#L274-L308)):**
   In pure `ZF`, for every regular cardinal $\delta$ (which form a proper class under `rBC`/`ZFR` by Goldberg `2106.05916` Thm. 2.20 and `Rank-Berkeley-Mahlo.md`), the regular open algebra $B_\delta = \mathrm{RO}(2^{<\delta})$ is a complete Boolean algebra that is **nowhere $(\delta, 2)$-distributive** and **nowhere $\delta$-c.c.** (below every $p \in 2^{<\delta}$, $\{p^\frown 0^\xi {}^\frown 1 : \xi < \delta\}$ is a canonical $\delta$-antichain, zero `AC`). Defining $\delta_0 = \omega$ and $\delta_{\beta+1} = \min\{\delta \text{ regular} : \delta > \Theta(B_{\delta_\beta})\}$, **pure `ZF` unconditionally proves $\mathrm{Hom}_{\mathbf{cBA}}(B_{\delta_\beta}, B_{\delta_\alpha}) = \emptyset$ for ALL $\beta > \alpha$**! (In particular, unlike $\mathcal{P}(X)$ where $\eta_X^* : \mathcal{P}(j(X)) \twoheadrightarrow \mathcal{P}(X)$ is a backward complete homomorphism, **no backward complete homomorphism $B_{j(\alpha)} \to B_\alpha$ exists**!)
   - *Forward direction ($\alpha < \beta$):* In `ZFC`, $(\delta_\alpha, 2)$-distributivity of $B_{\delta_\beta}$ also kills all forward homomorphisms $B_{\delta_\alpha} \to B_{\delta_\beta}$, giving a parameter-free rigid proper class of cBAs even under `ZFC + VP`. Under `ZFR`, $(\delta_\alpha, 2)$-distributivity of $\mathrm{RO}(2^{<\delta_\beta})$ uses $\mathrm{DC}_{\delta_\alpha}$, which holds below the `DC` threshold ($\le \lambda$) and **fails above $\lambda$** (Theorem X3-C.2); replacing $2^{<\delta}$ by $(2^{<\delta})^L$ fails because external limits of length $\eta \ge \omega$ escape $L$.
 - **Verdict on $J$-Algebras, $J$-Coalgebras, Free Monads, & Lawvere Fixed Points (X3-A(ii)):**
@@ -84,12 +84,12 @@ Let $\mathrm{Sh}_\omega(\delta)$ have vertex set $[\delta]^\omega_\uparrow$ (str
 
 ### 2.1 Basic Pure-`ZF` Structure & The Crucial Reality-Check Theorem (`I_0` 2-Colors $\mathrm{Sh}_\omega(\lambda)$!)
 
-- **Theorem X3-B.0 (Acyclicity & Canonical Upper Bound — Pure `ZF`, [`shift_omega_no_directed_cycle`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L341-L357)):** Every vertex has out-degree $1$ in the directed graph $s \to \mathrm{shift}(s)$ and $s(0) < \mathrm{shift}^k(s)(0)$ for all $k \ge 1$; hence $\mathrm{Sh}_\omega(\delta)$ has **no cycles** (it is a forest, so every finite subgraph is 2-colorable!). Moreover, $c(s) = s(0)$ is a parameter-free proper $\delta$-coloring, so $\chi(\mathrm{Sh}_\omega(\delta)) \le |\delta|$.
+- **Theorem X3-B.0 (Acyclicity & Canonical Upper Bound — Pure `ZF`, [`shift_omega_no_directed_cycle`](../../../lean/standalone_cores/CategoryGraphCores.lean#L341-L357)):** Every vertex has out-degree $1$ in the directed graph $s \to \mathrm{shift}(s)$ and $s(0) < \mathrm{shift}^k(s)(0)$ for all $k \ge 1$; hence $\mathrm{Sh}_\omega(\delta)$ has **no cycles** (it is a forest, so every finite subgraph is 2-colorable!). Moreover, $c(s) = s(0)$ is a parameter-free proper $\delta$-coloring, so $\chi(\mathrm{Sh}_\omega(\delta)) \le |\delta|$.
 - **Decomposition:** $\mathrm{Sh}_\omega(\lambda) = \mathrm{Sh}_\omega^{\mathrm{bdd}}(\lambda) \sqcup \mathrm{Sh}_\omega^{\mathrm{cof}}(\lambda)$ into disconnected bounded ($\sup s < \lambda$) and cofinal ($\sup s = \lambda$) subgraphs.
 
 **CRITICAL REALITY-CHECK DISCOVERY:** One might hope that `j : V_{\lambda+2} \prec V_{\lambda+2}` or `ZFR` unconditionally refutes $\chi(\mathrm{Sh}_\omega(\lambda)) = 2$ (by analogy with $\mathrm{Sh}_\omega(\omega)$ under `AD`). **We proved this is FALSE whenever $V_\lambda$ is well-orderable (in particular, in $L(V_{\lambda+1}) \models I_0$)!**
 
-> **Theorem X3-B.1 (Block-Count Parity 2-Coloring Transfer Theorem — Pure `ZF`, [`block_count_parity_2coloring`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L407-L416) & [`verify_shift_graphs.py`](file:///tmp/reinhardt_lab/round5/x3/verify_shift_graphs.py)).**
+> **Theorem X3-B.1 (Block-Count Parity 2-Coloring Transfer Theorem — Pure `ZF`, [`block_count_parity_2coloring`](../../../lean/standalone_cores/CategoryGraphCores.lean#L407-L416) & `verify_shift_graphs.py`).**
 > Work in pure `ZF`. Suppose $\mathrm{cf}(\lambda) = \omega$ (with any fixed strictly increasing cofinal sequence $\vec{\lambda} = \langle \lambda_k : k < \omega \rangle$, defining $I_0 = [0, \lambda_0)$, $I_{k+1} = [\lambda_k, \lambda_{k+1})$), and suppose $\omega^\omega$ admits a single-step parity-flipping functional $\mathrm{par} : \omega^\omega \to \{0, 1\}$ (changing one coordinate by $\pm 1$ flips $\mathrm{par}$ — which holds immediately from **`WO(\omega^\omega)`** via taking a well-order-minimal representative $\mathrm{rep}(\vec{u})$ of each finite-difference class and setting $\mathrm{par}(\vec{u}) = \sum_k (u_k - \mathrm{rep}(\vec{u})_k) \bmod 2$, OR from **`BPI`** since the $\ell_1$-unit-step graph on $\omega^\omega$ is bipartite!).
 > Define the block-occupancy profile $\vec{m}(t) \in \omega^\omega$ of any $t \in [\lambda]^\omega_\uparrow$ with $\sup t = \lambda$ by $m_k(t) := |t \cap I_k| < \omega$.
 > Since $\mathrm{shift}(t)$ deletes $t(0)$ from its unique block $I_{k_0}$ and leaves all other $m_k(t)$ unchanged, **$c(t) := \mathrm{par}(\vec{m}(t))$ is a proper 2-coloring of $\mathrm{Sh}_\omega^{\mathrm{cof}}(\lambda)$!**
@@ -102,7 +102,7 @@ Let $\mathrm{Sh}_\omega(\delta)$ have vertex set $[\delta]^\omega_\uparrow$ (str
 
 In sharp contrast to Theorem X3-B.1, **every** 2-coloring of $\mathrm{Sh}_\omega(\lambda)$ is maximally non-definable and dynamically aperiodic under $j$ and $\mathrm{st}$:
 
-> **Theorem X3-B.2 (Non-Fixability, Exact $\mathrm{OD}(V_\lambda)$ Chromatic Number, & Zero Periodic Points — Pure `ZF`, [`shift_omega_nonfixable`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L365-L374), [`shift_omega_bool_reversal`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L376-L389), [`shift_omega_zero_periodic_points`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L393-L403)).**
+> **Theorem X3-B.2 (Non-Fixability, Exact $\mathrm{OD}(V_\lambda)$ Chromatic Number, & Zero Periodic Points — Pure `ZF`, [`shift_omega_nonfixable`](../../../lean/standalone_cores/CategoryGraphCores.lean#L365-L374), [`shift_omega_bool_reversal`](../../../lean/standalone_cores/CategoryGraphCores.lean#L376-L389), [`shift_omega_zero_periodic_points`](../../../lean/standalone_cores/CategoryGraphCores.lean#L393-L403)).**
 > Let $k : V_{\lambda+2} \prec V_{\lambda+2}$ be any nontrivial elementary embedding (so $\kappa_0 = \mathrm{crit}(k) < \lambda$ and $k(\lambda) = \lambda$), and for each $n \ge 1$ let $s_{k^n} := \langle \kappa_0, k^n(\kappa_0), k^{2n}(\kappa_0), \dots \rangle \in [\lambda]^\omega_\uparrow$, which satisfies **$k^n(s_{k^n}) = \mathrm{shift}(s_{k^n})$**.
 > 1. For **every** proper coloring $c : [\lambda]^\omega_\uparrow \to \theta$ with $\theta < \kappa_0$ and **every** $n \ge 1$: **$k^n(c) \ne c$**.
 > 2. For **every** proper 2-coloring $c : [\lambda]^\omega_\uparrow \to \{0, 1\}$ and **every** $n \ge 1$:
@@ -117,12 +117,12 @@ In sharp contrast to Theorem X3-B.1, **every** 2-coloring of $\mathrm{Sh}_\omega
 
 For $n \ge 2$, $\mathrm{Sh}_n(\delta)$ has vertices $[\delta]^n_\uparrow$ and edges $\langle \alpha_0, \dots, \alpha_{n-1} \rangle \sim \langle \alpha_1, \dots, \alpha_n \rangle$.
 
-> **Theorem X3-B.3 (Pure-`ZF` Exact Equivalence & Step-Down Induction — [`sh2_coloring_to_powerset_inj`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L421-L431), [`powerset_inj_to_sh2_coloring`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L435-L446), [`sh_step_down`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L455-L476)).**
+> **Theorem X3-B.3 (Pure-`ZF` Exact Equivalence & Step-Down Induction — [`sh2_coloring_to_powerset_inj`](../../../lean/standalone_cores/CategoryGraphCores.lean#L421-L431), [`powerset_inj_to_sh2_coloring`](../../../lean/standalone_cores/CategoryGraphCores.lean#L435-L446), [`sh_step_down`](../../../lean/standalone_cores/CategoryGraphCores.lean#L455-L476)).**
 > In pure `ZF` (zero `AC`):
 > 1. For every infinite ordinal $\theta$ and ordinal $\delta$: $\chi(\mathrm{Sh}_2(\delta)) \le \theta \iff \delta \hookrightarrow \mathcal{P}(\theta)$.
 > 2. For every finite $n \ge 2$: $\chi(\mathrm{Sh}_n(\delta)) \le \theta \implies \delta \hookrightarrow \mathcal{P}^{n-1}(\theta)$.
 >
-> **Theorem X3-B.4 (Proper-Class Choiceless Chromatic Explosion at Measurable Successors — Pure `ZF`, [`complete_uf_refutes_sh2_coloring`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L549-L563)!).**
+> **Theorem X3-B.4 (Proper-Class Choiceless Chromatic Explosion at Measurable Successors — Pure `ZF`, [`complete_uf_refutes_sh2_coloring`](../../../lean/standalone_cores/CategoryGraphCores.lean#L549-L563)!).**
 > - In **`ZFC`**: for EVERY infinite cardinal $\gamma$, $\gamma^+ \le 2^\gamma$, so **$\chi(\mathrm{Sh}_2(\gamma^+)) \le \gamma$ ALWAYS**.
 > - In **pure `ZF`**: whenever $\gamma^+$ is a **measurable successor cardinal**, Theorem X3-C.1 below gives $\gamma^+ \not\hookrightarrow \mathcal{P}(\gamma)$, forcing
 >   $$\chi(\mathrm{Sh}_2(\gamma^+)) \;=\; \gamma^+ \quad (\text{exact maximum!}).$$
@@ -132,9 +132,9 @@ For $n \ge 2$, $\mathrm{Sh}_n(\delta)$ has vertices $[\delta]^n_\uparrow$ and ed
 
 ### 2.4 Alternating-Block Aperiodicity on $\mathcal{P}(\lambda)/[\lambda]^{<\lambda}$ & The Open $\mathrm{Sh}_\omega(\lambda^+)$ Barrier
 
-- **Theorem X3-B.5 (`alternating_block_reversal_lo`, `alternating_block_reversal_uf` in [`X3Cores.lean`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L482-L505)):**
+- **Theorem X3-B.5 (`alternating_block_reversal_lo`, `alternating_block_reversal_uf` in [`X3Cores.lean`](../../../lean/standalone_cores/CategoryGraphCores.lean#L482-L505)):**
   For any nontrivial $j : V_{\lambda+2} \prec V_{\lambda+2}$ and any $n \ge 1$, the alternating-block set $A_{j^n} := \bigcup_{m < \omega} [\kappa_{2mn}, \kappa_{(2m+1)n}) \subseteq \lambda$ satisfies $j^n(A_{j^n}) = (\lambda \setminus \kappa_n) \setminus A_{j^n} \sim_{\mathrm{bdd}} \lambda \setminus A_{j^n}$ and $j^{2n}(A_{j^n}) \sim_{\mathrm{bdd}} A_{j^n}$. Hence for **every** $n \ge 1$, **$j^n$ and $\mathrm{st}_j^n$ fix NO linear ordering of $\mathcal{P}(\lambda)/[\lambda]^{<\lambda}$ and NO uniform ultrafilter on $\lambda$** (zero periodic points of any finite period on $K_2 = \mathrm{LO}(\mathcal{P}(\lambda)/[\lambda]^{<\lambda})$ and $K_3 = \beta(\lambda) \setminus \bigcup_{\alpha<\lambda}\beta(\alpha)$!). In particular, under `rBC` or `ZFR`, neither exists in $\mathrm{OD}(V_\lambda)$ (though a non-$\mathrm{OD}$ uniform ultrafilter on $\lambda$ DOES exist in $L(V_{\lambda+1}) \models I_0$ as the pushforward $\vec{\lambda}_*(D)$ of a free ultrafilter $D$ on $\omega$!).
-- **Why $\mathrm{Sh}_\omega(\lambda^+)$ escapes Theorem X3-B.1:** When $\lambda^+$ is regular, $\mathrm{Sh}_\omega(\lambda^+) = \bigsqcup_{\alpha \in S_\omega^{\lambda^+}} \mathrm{Sh}_\omega^{\mathrm{cof}}(\alpha)$. Applying Theorem X3-B.1 simultaneously across all $\alpha \in S_\omega^{\lambda^+}$ requires a **ladder system** $\langle s_\alpha : \alpha \in S_\omega^{\lambda^+} \rangle$. We proved in pure `ZF` ([`normal_uf_refutes_ladder_system`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L569-L598), zero `AC_\omega`!) that **no cardinal carrying a normal countably complete ultrafilter on $S_\omega^\delta$ admits a ladder system**. Thus whether $\chi(\mathrm{Sh}_\omega(\lambda^+)) = 2$ fails in $L(V_{\lambda+1}) \models I_0$ or `ZFR` remains a genuinely deep open problem tied directly to `BPI`.
+- **Why $\mathrm{Sh}_\omega(\lambda^+)$ escapes Theorem X3-B.1:** When $\lambda^+$ is regular, $\mathrm{Sh}_\omega(\lambda^+) = \bigsqcup_{\alpha \in S_\omega^{\lambda^+}} \mathrm{Sh}_\omega^{\mathrm{cof}}(\alpha)$. Applying Theorem X3-B.1 simultaneously across all $\alpha \in S_\omega^{\lambda^+}$ requires a **ladder system** $\langle s_\alpha : \alpha \in S_\omega^{\lambda^+} \rangle$. We proved in pure `ZF` ([`normal_uf_refutes_ladder_system`](../../../lean/standalone_cores/CategoryGraphCores.lean#L569-L598), zero `AC_\omega`!) that **no cardinal carrying a normal countably complete ultrafilter on $S_\omega^\delta$ admits a ladder system**. Thus whether $\chi(\mathrm{Sh}_\omega(\lambda^+)) = 2$ fails in $L(V_{\lambda+1}) \models I_0$ or `ZFR` remains a genuinely deep open problem tied directly to `BPI`.
 
 ---
 
@@ -142,7 +142,7 @@ For $n \ge 2$, $\mathrm{Sh}_n(\delta)$ has vertices $[\delta]^n_\uparrow$ and ed
 
 ### 3.1 Flagship Pure-`ZF` Refutations
 
-> **Theorem X3-C.1 (Abstract Choiceless Refutation of `PP` — Pure `ZF`, 6 Lines, [`ultrafilter_refutes_powerset_inj`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L521-L545)!).**
+> **Theorem X3-C.1 (Abstract Choiceless Refutation of `PP` — Pure `ZF`, 6 Lines, [`ultrafilter_refutes_powerset_inj`](../../../lean/standalone_cores/CategoryGraphCores.lean#L521-L545)!).**
 > Let $X, Y$ be any sets such that $Y$ carries a non-principal $X$-complete ultrafilter $U$. Then **there is NO injection $f : Y \hookrightarrow \mathcal{P}(X)$**.
 > *Proof:* Suppose $f : Y \hookrightarrow \mathcal{P}(X)$. Set $S := \{x \in X : \{y \in Y : x \in f(y)\} \in U\}$ and $B_x := \{y \in Y : x \in f(y) \iff x \in S\} \in U$ (canonical, zero `AC`). By $X$-completeness, $B := \bigcap_{x \in X} B_x \in U$. Every $y \in B$ satisfies $f(y) = S$, so $|B| \le 1$ by injectivity, contradicting non-principality of $U$. $\square$
 >
@@ -150,7 +150,7 @@ For $n \ge 2$, $\mathrm{Sh}_n(\delta)$ has vertices $[\delta]^n_\uparrow$ and ed
 > 1. In `ZF + PP`, every measurable cardinal $\mu$ is a strong limit ($\forall \gamma < \mu,\ \mathcal{P}(\gamma) \not\twoheadrightarrow \mu$); equivalently, **every measurable successor cardinal $\gamma^+$ unconditionally refutes `PP`** (since $\mathcal{P}(\gamma) \twoheadrightarrow \gamma^+$ in pure `ZF`).
 > 2. Hence **`PP` is unconditionally refuted** in $L(V_{\lambda+1}) \models I_0(\lambda)$, in $\mathrm{ZF} + \exists j : V_{\lambda+2} \prec V_{\lambda+2} + \mathrm{DC}_\lambda$, in $\mathrm{ZF} + \mathrm{rBC}$, and in **`ZFR`** (zero `DC`, via Goldberg `2106.05916` Thm. 3.13!).
 
-> **Theorem X3-C.2 (EXACT `AC_\alpha` / `DC_\alpha` Refutation Threshold at $\lambda^+$ — Pure `ZF`, [`woodin_stationary_nonsplitting`](file:///tmp/reinhardt_lab/round5/x3/X3Cores.lean#L606-L625)!).**
+> **Theorem X3-C.2 (EXACT `AC_\alpha` / `DC_\alpha` Refutation Threshold at $\lambda^+$ — Pure `ZF`, [`woodin_stationary_nonsplitting`](../../../lean/standalone_cores/CategoryGraphCores.lean#L606-L625)!).**
 > $$\mathrm{ZF} + \exists j : V_{\lambda+2} \prec_{\Sigma_2} V_{\lambda+2}\ \bigl(\lambda = \kappa_\omega(j)\bigr) \;\vdash\; \neg \mathrm{AC}_{\lambda^+} \quad (\text{hence } \neg \mathrm{DC}_{\lambda^+} \text{ and } \neg \mathrm{AC}_{\mathrm{WO}})!$$
 > *Complete Pure-`ZF` Proof (Zero `DC`, Zero Löwenheim–Skolem Cardinals):*
 > Assume $\mathrm{AC}_{\lambda^+}$ (which implies $\mathrm{AC}_\lambda$).

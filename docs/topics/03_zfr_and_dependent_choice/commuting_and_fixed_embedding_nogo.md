@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-28  
 **Workspace:** `/tmp/reinhardt_lab/round6/w6a/` (read-only reference: `/home/antigravity/large-cardinal-research/`)  
-**Lean 4 Formalization:** [`CommutingNoGo6A.lean`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean) (1,432 lines; Lean 4.33.1 `-DwarningAsError=true` exit 0; `leanchecker --fresh CommutingNoGo6A` exit 0; zero `sorry`/`axiom`/`admit`/`unsafe`)
+**Lean 4 Formalization:** [`CommutingNoGo6A.lean`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean) (1,432 lines; Lean 4.33.1 `-DwarningAsError=true` exit 0; `leanchecker --fresh CommutingNoGo6A` exit 0; zero `sorry`/`axiom`/`admit`/`unsafe`)
 
 ---
 
@@ -32,7 +32,7 @@ Before stating `Thm 6A-1`, we isolate a distinction that is easy to blur in info
 3. **Pointwise commutation**: $\forall x,\, k(j(x)) = j(k(x))$.
 
 **Exact logical relationship (pure `ZF`):**
-- **(1) $\implies$ (3)** (proved formally in Lean as [`FixesEmbedding.commutes`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L664-L682)): Given $x \in V_\zeta$, pick $\alpha < \zeta$ with $x \in V_\alpha$; then $k(j(x)) = k((j \restriction V_\alpha)(x)) = k(j \restriction V_\alpha)(k(x)) = (j \restriction V_{k(\alpha)})(k(x)) = j(k(x))$.
+- **(1) $\implies$ (3)** (proved formally in Lean as [`FixesEmbedding.commutes`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L664-L682)): Given $x \in V_\zeta$, pick $\alpha < \zeta$ with $x \in V_\alpha$; then $k(j(x)) = k((j \restriction V_\alpha)(x)) = k(j \restriction V_\alpha)(k(x)) = (j \restriction V_{k(\alpha)})(k(x)) = j(k(x))$.
 - **(3) $\not\implies$ (1) AND pointwise commutation IS consistent with $\operatorname{crit}(k) < \operatorname{crit}(j)$!**  
   *Proof:* Suppose $j^+(k) = k$ with $\operatorname{crit}(j) > \lambda(k)$ (which exists under $k$-Reinhardt / Totally Reinhardt). Then by the previous bullet (with $j, k$ swapped), **$j \circ k = k \circ j$ holds pointwise everywhere**, yet $\operatorname{crit}(k) < \operatorname{crit}(j)$! Passing to a Schlutzenberg tail iterate $k_r$ of $k$ fixing $\operatorname{crit}(j)$ even yields pointwise commutation $k_r \circ j = j \circ k_r$ with $\operatorname{crit}(k_r) < \operatorname{crit}(j)$ and $k_r(\operatorname{crit}(j)) = \operatorname{crit}(j)$ — because $j$ fixes $k_r$, NOT $k_r$ fixing $j$!
 
@@ -42,9 +42,9 @@ What `Thm 6A-1` refutes in pure `ZF` is **application-fixing / bounded restricti
 
 ### 1.2 Theorem 6A-1: Minimal Rank Thresholds & Parameters (Pure `ZF`, Zero Choice)
 
-Let $\delta$ be an ordinal and suppose $e : V_{\delta+1} \prec V_{L+1}$ is a nontrivial elementary embedding with $\operatorname{crit}(e) = \delta$ and $e(\delta) = L > \delta$. By [`main/63-countable-test.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/main/63-countable-test.zh-CN.md) §1 (pure `ZF`), both $\delta$ and $L$ are **closed heights** (uncountable regular cardinals admitting no cofinal map from any subset of $V_\rho$ for $\rho < \delta$, resp. $\rho < L$; in particular $V_\delta, V_L \models \mathrm{ZF}$).
+Let $\delta$ be an ordinal and suppose $e : V_{\delta+1} \prec V_{L+1}$ is a nontrivial elementary embedding with $\operatorname{crit}(e) = \delta$ and $e(\delta) = L > \delta$. By [`main/63-countable-test.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/main/63-countable-test.zh-CN.md) §1 (pure `ZF`), both $\delta$ and $L$ are **closed heights** (uncountable regular cardinals admitting no cofinal map from any subset of $V_\rho$ for $\rho < \delta$, resp. $\rho < L$; in particular $V_\delta, V_L \models \mathrm{ZF}$).
 
-Recall from `main/63` §§2–4 (which refines [`obstructions/20-countable-obstruction.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/obstructions/20-countable-obstruction.zh-CN.md) down from $V_{\delta+\omega}$ to $V_{\delta+1}$):
+Recall from `main/63` §§2–4 (which refines [`obstructions/20-countable-obstruction.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/obstructions/20-countable-obstruction.zh-CN.md) down from $V_{\delta+\omega}$ to $V_{\delta+1}$):
 - For $\alpha \le \delta$, $\mathcal W_\alpha$ is the set of ultrafilters $D$ on $\alpha$ such that $({}^\alpha \delta / D, <_D)$ is well-ordered; $\lhd_\alpha$ is the local Mitchell-like sum relation on $\mathcal W_\alpha$, provably well-founded in pure `ZF` (zero `DC`, zero `AC`), with relation rank $\rho_\alpha$ computed inside $V_L$ purely from $\delta$.
 - Set $D_\beta := \{A \subseteq \delta : \beta \in e(A)\} \in \mathcal W_\delta$ for $\beta < L$, and define recursively (zero Choice):
   $$\beta_0 := \delta, \qquad \beta_{n+1} := \rho_\delta(D_{\beta_n}) < L \qquad (n < \omega).$$
@@ -59,7 +59,7 @@ Recall from `main/63` §§2–4 (which refines [`obstructions/20-countable-obstr
 >    $$\widehat D(e) \;:=\; \Bigl\{\,\{n\} \cup \{\omega + \xi : \xi \in A\} : n < \omega,\; A \in D_{\beta_n}\,\Bigr\} \;\subseteq\; \mathcal P(\delta) \;\subseteq\; V_{\delta+1}, \qquad \widehat D(e) \in V_{\delta+2} \setminus V_{\delta+1}.$$
 >    - **(1a, Predicate Optimum)** There is NO elementary embedding $k : (V_{\delta+1}, \in, \widehat D(e)) \prec (V_{\delta+1}, \in, \widehat D(e))$ with $\operatorname{crit}(k) < \delta$.
 >    - **(1b, Element Optimum)** There is NO elementary embedding $k : V_{\delta+2} \prec V_{\delta+2}$ with $\operatorname{crit}(k) < \delta$ fixing $(\delta, \widehat D(e))$.
->    - *(Sharpness Boundary)* At one rank lower as a predicate — $(V_\delta, \in, P)$ for $P \subseteq V_\delta$ — under Totally Reinhardt $\delta$ ($R(\delta)$), **every** predicate $P \subseteq V_\delta$ admits an elementary $k : (V_\delta, \in, P) \prec (V_\delta, \in, P)$ with $\operatorname{crit}(k) < \delta$. Compare [`extensions/80-predicate-window.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/extensions/80-predicate-window.zh-CN.md) §80.4, where raising $S_2(\Lambda)$ from $V_{\kappa+1}$ to $V_{\kappa+2}$ hits the exact same rank wall.
+>    - *(Sharpness Boundary)* At one rank lower as a predicate — $(V_\delta, \in, P)$ for $P \subseteq V_\delta$ — under Totally Reinhardt $\delta$ ($R(\delta)$), **every** predicate $P \subseteq V_\delta$ admits an elementary $k : (V_\delta, \in, P) \prec (V_\delta, \in, P)$ with $\operatorname{crit}(k) < \delta$. Compare [`extensions/80-predicate-window.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/extensions/80-predicate-window.zh-CN.md) §80.4, where raising $S_2(\Lambda)$ from $V_{\kappa+1}$ to $V_{\kappa+2}$ hits the exact same rank wall.
 >
 > 2. **Regime 2 — Ordinal-Sequence Parameter $\Gamma(e)$ (Rank Strictly Below $L$):**  
 >    Let $\theta_0(\delta) := \sup\{\rho_\delta(D) + 1 : D \in \mathcal W_\delta\}$ and $\zeta_{\mathrm{ord}}(\delta) := \max(\delta + 6,\, \theta_0(\delta) + 5)$. Then
@@ -91,7 +91,7 @@ Recall from `main/63` §§2–4 (which refines [`obstructions/20-countable-obstr
 
 - **Proof of (3):** Under Kuratowski pairs $(x, y) = \{\{x\}, \{x, y\}\}$, for $A \subseteq \delta$, $\operatorname{rk}(A) \le \delta$ and $\operatorname{rk}(e(A)) \le L$ (attained at $A = \delta$, $e(\delta) = L$), so $\operatorname{rk}((A, e(A))) \le L + 2$ and $\operatorname{rk}(e_0) = L + 3 < L + 4$; thus $e_0 \in V_{L+4} \setminus V_{L+3}$ (same rank $L+3$ for $e \restriction V_{\delta+1}$). Inside $(V_{L+4}, \in)$, all ordered-pair components of $e_0$ have rank $\le L+2 < L+4$, so $\delta = \bigcup \operatorname{dom}(e_0)$, $L = e_0(\delta)$, and $V_L \in V_{L+1} \subset V_{L+4}$ are definable from $e_0$. Inside $V_L$, $\rho_\delta$ is definable from $\delta$ (`main/63` §2), and since $L$ is a closed height ($\operatorname{cf}(L) > \omega$), $\sup_{n<\omega} \beta_n < L$, so $\langle (\beta_n, D_{\beta_n}) : n < \omega \rangle \in V_L \subset V_{L+4}$ is definable in $(V_{L+4}, \in)$ from $e_0$ alone. Hence any $k : V_{L+4} \prec V_{L+4}$ fixing $e_0$ fixes $(\delta, \vec D(e))$, contradicting (1b).
 
-- **Proof of (4):** Given `ClosedLimit ζ` and $j, k : V_\zeta \prec V_\zeta$ with $\operatorname{crit}(k) = c < \operatorname{crit}(j) = \delta < \zeta$, assume $k(j \restriction V_\alpha) = j \restriction V_\alpha$ for some ordinal $\alpha \in \zeta$ with $\alpha \ge j(\delta) + 1$. Set $h := \delta$, $d := j$, $e := j \circ j$. Then $d \restriction \delta = \mathrm{id} = e \restriction \delta$, `Thin δ` follows from `Elementary.crit_gt_surj_ord`, and `Landing δ j`, `Landing δ (j ∘ j)` follow from elementarity of $j$ and $j \circ j$ on `vRank ζ`. By `Bk.build_series`, there exists a `TwinSeries δ j (j ∘ j)` sequence $s$ constructed via `trace j δ` and `trace (j ∘ j) δ`, whose entries only query $j(A)$ and $j(j(A))$ for $A \subseteq \delta$ (so $A \in V_{\delta+1}$ and $j(A) \in V_{j(\delta)+1} \subseteq V_\alpha$!). Thus $s$ is definable inside `vRank ζ` purely from `δ` and `j ↾ V_α`! Since $k$ fixes `j ↾ V_α`, $k$ fixes `δ` (the unique critical point of `j ↾ V_α`) and therefore fixes `s`. Then `Bk.TwinSeries.fixes_move` + `Bk.row_min` derive `False` directly (without `WeakProto`). *Machine-verified end-to-end in [`CommutingNoGo6A.lean`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L540-L625).* $\square$
+- **Proof of (4):** Given `ClosedLimit ζ` and $j, k : V_\zeta \prec V_\zeta$ with $\operatorname{crit}(k) = c < \operatorname{crit}(j) = \delta < \zeta$, assume $k(j \restriction V_\alpha) = j \restriction V_\alpha$ for some ordinal $\alpha \in \zeta$ with $\alpha \ge j(\delta) + 1$. Set $h := \delta$, $d := j$, $e := j \circ j$. Then $d \restriction \delta = \mathrm{id} = e \restriction \delta$, `Thin δ` follows from `Elementary.crit_gt_surj_ord`, and `Landing δ j`, `Landing δ (j ∘ j)` follow from elementarity of $j$ and $j \circ j$ on `vRank ζ`. By `Bk.build_series`, there exists a `TwinSeries δ j (j ∘ j)` sequence $s$ constructed via `trace j δ` and `trace (j ∘ j) δ`, whose entries only query $j(A)$ and $j(j(A))$ for $A \subseteq \delta$ (so $A \in V_{\delta+1}$ and $j(A) \in V_{j(\delta)+1} \subseteq V_\alpha$!). Thus $s$ is definable inside `vRank ζ` purely from `δ` and `j ↾ V_α`! Since $k$ fixes `j ↾ V_α`, $k$ fixes `δ` (the unique critical point of `j ↾ V_α`) and therefore fixes `s`. Then `Bk.TwinSeries.fixes_move` + `Bk.row_min` derive `False` directly (without `WeakProto`). *Machine-verified end-to-end in [`CommutingNoGo6A.lean`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L540-L625).* $\square$
 
 ---
 
@@ -112,7 +112,7 @@ Now apply ordinal trichotomy to $(\mu, \delta)$:
 2. **$\delta < \mu$**: Swap $(j, k)$ — contradicts Theorem 6A-1 applied to $(k, j)$ (since $j$ fixes $k \restriction V_\beta$ with $\beta \ge k(\mu)+1$).
 3. **$\mu = \delta$**: Since $\delta = \operatorname{crit}(j)$ is the unique critical point of $j \restriction V_\alpha$ (where $\alpha > \delta$), and $k$ fixes $j \restriction V_\alpha$, elementarity of $k$ gives $k(\delta) = \delta = \mu$, contradicting $\operatorname{crit}(k) = \mu$! $\square$
 
-*(Machine-verified in [`ModelsZFAxioms.no_mutually_fixing_embeddings`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1347-L1358) and [`ModelsZFAxioms.no_mutually_fixing_embeddings_global`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1363-L1372).)*
+*(Machine-verified in [`ModelsZFAxioms.no_mutually_fixing_embeddings`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1347-L1358) and [`ModelsZFAxioms.no_mutually_fixing_embeddings_global`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1363-L1372).)*
 
 > **Corollary 6A-1b (Pure `ZF` — Strict Critical-Point Dominance Over All Iterates & `I3`-Level No-Go).**  
 > Assume $(V, j, k) \models \mathrm{ZF}(j, k)$ with $j, k : V \prec V$ nontrivial and $k^+(j) = j$ (or `ClosedLimit ζ` with $j, k : V_\zeta \prec V_\zeta$ nontrivial and `FixesEmbedding ζ k j`). Then:
@@ -124,12 +124,12 @@ Now apply ordinal trichotomy to $(\mu, \delta)$:
 **Proof.**
 1. By induction on $n \in \omega$: $j_0 = j$ has $k^+(j_0) = j_0$. Assuming $k^+(j_n) = j_n$, for every $\alpha$,
    $$k(j_{n+1} \restriction V_\alpha) = k(j(j_n \restriction V_\beta) \restriction V_\alpha) = k(j \restriction V_{\beta'})(k(j_n \restriction V_\beta)) \restriction V_{k(\alpha)} = j(j_n \restriction V_{k(\beta)}) \restriction V_{k(\alpha)} = j_{n+1} \restriction V_{k(\alpha)}$$
-   (taking $\beta$ with $j(\beta) \ge \alpha$; formally verified in Lean via [`applyEmb2_fixes`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1143-L1170)). Thus $k^+(j_n) = j_n$ for all $n$. Since $\operatorname{crit}(j_n) = j^n(\delta)$, $k(\operatorname{crit}(j_n)) = \operatorname{crit}(j_n)$ rules out $\operatorname{crit}(k) = j^n(\delta)$, and Theorem 6A-1 rules out $\operatorname{crit}(k) < j^n(\delta)$, forcing $j^n(\delta) < \operatorname{crit}(k)$.
+   (taking $\beta$ with $j(\beta) \ge \alpha$; formally verified in Lean via [`applyEmb2_fixes`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1143-L1170)). Thus $k^+(j_n) = j_n$ for all $n$. Since $\operatorname{crit}(j_n) = j^n(\delta)$, $k(\operatorname{crit}(j_n)) = \operatorname{crit}(j_n)$ rules out $\operatorname{crit}(k) = j^n(\delta)$, and Theorem 6A-1 rules out $\operatorname{crit}(k) < j^n(\delta)$, forcing $j^n(\delta) < \operatorname{crit}(k)$.
 2. Hence $\lambda(j) \le \operatorname{crit}(k)$. Since $k$ fixes every $j^n(\delta)$ and fixes $\omega$, $k$ fixes the sequence $\langle j^n(\delta) : n < \omega \rangle$, hence $k(\lambda(j)) = \lambda(j)$. Therefore $\lambda(j) \neq \operatorname{crit}(k)$, giving strictly $\lambda(j) < \operatorname{crit}(k)$.
 3. If $i$ is definable in $(V, \in, j)$ from $k$-fixed parameters, then $k^+(j) = j$ implies $k^+(i) = i$, so (2) applies to $(i, k)$.
 4. Immediate from (2): $\zeta = \lambda(j) < \operatorname{crit}(k) < \zeta$, contradiction! $\square$
 
-*(Items 1, 2, 4 are machine-verified in [`ModelsZFAxioms.crit_gt_iterates_when_fixing`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1377-L1387), [`ModelsZFAxioms.crit_gt_sup_iterates_when_fixing`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1392-L1402), and [`ModelsZFAxioms.no_fixing_embedding_at_sup`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1407-L1416).)*
+*(Items 1, 2, 4 are machine-verified in [`ModelsZFAxioms.crit_gt_iterates_when_fixing`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1377-L1387), [`ModelsZFAxioms.crit_gt_sup_iterates_when_fixing`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1392-L1402), and [`ModelsZFAxioms.no_fixing_embedding_at_sup`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1407-L1416).)*
 
 **Honest Literature Attribution for `Thm 6A-1` & `Cor 6A-1a/1b`:**
 - `BKW19` (Bagaria–Koellner–Woodin, p. 11 / line 361) explicitly contrasted Berkeley cardinals with Reinhardt cardinals by assuming Berkeley cardinals allowed a lower-crit $j'$ fixing $j$; Goldberg (*Measurable cardinals and choiceless axioms*, Thm 4.2 & Lemma 4.6) introduced the Mitchell-like ultrafilter rank $\rho$; `obstructions/20`, `main/63`, `main/53` §3, `extensions/80.4`, and `extensions/104.1` built the local zero-AC ultrafilter-chain obstruction and refuted same-crit absorption $j \circ k = k$ and `P_2`.
@@ -186,7 +186,7 @@ where $\mathrm{Ord}^\omega$ carries the Baire (product of discrete) topology wit
 
 ### 2.1 Wall 1: `ZF + Totally Reinhardt` & the `104.2` Choice Gap
 
-Recall from [`extensions/80-predicate-window.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/extensions/80-predicate-window.zh-CN.md) §80.1 and [`extensions/104-no-listed-rows.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/extensions/104-no-listed-rows.zh-CN.md) §104.2 that a closed height $\Lambda$ satisfies **$R(\Lambda)$** (implying $\Lambda$ is totally Reinhardt, and $V_\Lambda \models \mathrm{ZF} + \text{Totally Reinhardt}$) if for every predicate $A \subseteq V_\Lambda$ and every club $C \subseteq \Lambda$, there exists an elementary $j : (V_\Lambda, \in, A) \prec (V_\Lambda, \in, A)$ with $\operatorname{crit}(j) \in C$.
+Recall from [`extensions/80-predicate-window.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/extensions/80-predicate-window.zh-CN.md) §80.1 and [`extensions/104-no-listed-rows.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/extensions/104-no-listed-rows.zh-CN.md) §104.2 that a closed height $\Lambda$ satisfies **$R(\Lambda)$** (implying $\Lambda$ is totally Reinhardt, and $V_\Lambda \models \mathrm{ZF} + \text{Totally Reinhardt}$) if for every predicate $A \subseteq V_\Lambda$ and every club $C \subseteq \Lambda$, there exists an elementary $j : (V_\Lambda, \in, A) \prec (V_\Lambda, \in, A)$ with $\operatorname{crit}(j) \in C$.
 
 #### (a) What Happens Under `ZF + DC + Totally Reinhardt` (Iterated $A$-Super-Reinhardtness)?
 
@@ -229,9 +229,9 @@ Can one eliminate the choice function in `104.2` / `Thm 6A-3` by defining a cano
 ### 2.2 Wall 2: `Rank-Berkeley` — Auditing `47`, `48`, `107` & Proving Theorem 6A-5 + Corollary 6A-5a
 
 We read verbatim:
-- [`obstructions/47-shifted-tree-rank.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/obstructions/47-shifted-tree-rank.zh-CN.md) (minimal fork $d, e$ at $(k, L)$, alphabet $A_0 = \{u \in \mathcal E_Z : u(k)=k\} \cup \{\mathrm{id}\}$, weighted tree rank $r_v(T_D, w)$, conditional refutation of $\beta(D) \le k$ in §5, and the **equality obstruction $r_{\mathrm{id}}^{e(X)}(T_k^{e(X)}) = k$** in §6);
-- [`obstructions/48-terminal-and-mahlo.md`](file:///home/antigravity/large-cardinal-research/research-notes/obstructions/48-terminal-and-mahlo.md) (terminal words $z$ of $T_D$, $D_z = \{A \subseteq k : z(A) \in D\}$, failure of $z$ acting on $V_Z$ to preserve the set of labels realized at height $Z$, and exact Mahlo uniformity gap);
-- [`main/107-history-gap.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/main/107-history-gap.zh-CN.md) (replacing self-reference with an $\alpha$-indexed history hierarchy $E_0 \supseteq E_1 \supseteq \dots$ and the limit intersection gap $\ell[\bigcap_{\alpha<\tau} E_\alpha] \subseteq \bigcap_{\alpha<\tau} \ell[E_\alpha]$).
+- [`obstructions/47-shifted-tree-rank.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/obstructions/47-shifted-tree-rank.zh-CN.md) (minimal fork $d, e$ at $(k, L)$, alphabet $A_0 = \{u \in \mathcal E_Z : u(k)=k\} \cup \{\mathrm{id}\}$, weighted tree rank $r_v(T_D, w)$, conditional refutation of $\beta(D) \le k$ in §5, and the **equality obstruction $r_{\mathrm{id}}^{e(X)}(T_k^{e(X)}) = k$** in §6);
+- [`obstructions/48-terminal-and-mahlo.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/obstructions/48-terminal-and-mahlo.md) (terminal words $z$ of $T_D$, $D_z = \{A \subseteq k : z(A) \in D\}$, failure of $z$ acting on $V_Z$ to preserve the set of labels realized at height $Z$, and exact Mahlo uniformity gap);
+- [`main/107-history-gap.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/main/107-history-gap.zh-CN.md) (replacing self-reference with an $\alpha$-indexed history hierarchy $E_0 \supseteq E_1 \supseteq \dots$ and the limit intersection gap $\ell[\bigcap_{\alpha<\tau} E_\alpha] \subseteq \bigcap_{\alpha<\tau} \ell[E_\alpha]$).
 
 #### Audit of Candidate New Invariants Against `47` §6
 Before stating our positive structural breakthrough (`Thm 6A-5` & `Cor 6A-5a`), we report honestly what happened when we tested every candidate invariant against `47` §6:
@@ -241,7 +241,7 @@ Before stating our positive structural breakthrough (`Thm 6A-5` & `Cor 6A-5a`), 
 
 #### Theorem 6A-5 & Corollary 6A-5a: Complete Bypass of `47` §6's Equality Obstruction & Exact Lower Bound on `107`'s History Hierarchy
 
-Recall the exact setup of [`obstructions/47-shifted-tree-rank.zh-CN.md`](file:///home/antigravity/large-cardinal-research/research-notes/obstructions/47-shifted-tree-rank.zh-CN.md) §1 (pure `ZF`, zero Choice):
+Recall the exact setup of [`obstructions/47-shifted-tree-rank.zh-CN.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/research-notes/obstructions/47-shifted-tree-rank.zh-CN.md) §1 (pure `ZF`, zero Choice):
 - $\delta$ is a Rank-Berkeley cardinal, $h > \delta$ is an unboundedly-outward-moving point, $\nu \in [\delta, h)$ is a limit ordinal with $u[\nu]$ cofinal in $\nu$ for all $u \in \mathcal E_\xi$ (explicitly, take **$\nu := \delta + \omega$**: since every $u \in \mathcal E_\xi$ fixes $\delta$, $u(\delta + n) = \delta + n$ for all $n < \omega$, so $u[\nu]$ is automatically cofinal in $\nu$!).
 - $Z(x) := h \cdot 2 + \omega^2 \cdot x$, $G(x) := Z(x) + \omega^2$.
 - $\mathcal E_\xi := \{u : V_\xi \prec V_\xi \mid \operatorname{crit}(u) < \delta \land u(\delta) = \delta \land u(h) = h \land u(\nu) = \nu\}$.
@@ -361,7 +361,7 @@ Also let $\kappa_0^{\mathrm{fork}}(G(k)) := \min\{\operatorname{crit}(q) : q \in
 
 ## TASK 6A-3: End-to-End First-Order `ModelsZFAxioms` Lean 4.33.1 Formalization
 
-### 3.1 Architecture of [`CommutingNoGo6A.lean`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean)
+### 3.1 Architecture of [`CommutingNoGo6A.lean`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean)
 
 Copied the verified Round 4 first-order `ZF` stack (`VHierarchy`, `InternalDef`, `ElemPreserves`, `ElemPreserves2`, `TwoMaps`, `Landings`, `Thin`, `LocalRows`, `CoarseBerkeley4B1`) to `/tmp/reinhardt_lab/round6/w6a/lean_6a/` and added `CommutingNoGo6A.lean` (1,432 lines).
 
@@ -369,12 +369,12 @@ Copied the verified Round 4 first-order `ZF` stack (`VHierarchy`, `InternalDef`,
 1. **Direct `TwoMaps` invocation without `WeakProto`:** Proved `Bk.no_lower_crit_fixing_embedding` directly from `Bk.build_series` + `Bk.TwinSeries.fixes_move` + `Bk.row_min` at the sharp threshold `succ (app j δ) ⊆ α` (i.e., $V_{j(\delta)+1}$).
 2. **All internal $n \in \omega^V$ induction via a `D₁`-definable `IterGood` invariant:** Instead of only proving `j^n(δ) < crit(k)` for external meta-level `Nat`, we defined the `D₁`-definable predicate `IterGood ζ k f c` (carrying `IsFun`, `∈`-preservation, `Ord`-preservation, `vRank`-preservation, `CriticalAt`, `Thin`, `Landing c f`, `Landing c (f ∘ f)`, `FixesEmbedding ζ k f`), proved preservation under `applyEmb2 ζ j` (left-application $j^+(f) = \bigcup_{\alpha < \zeta} j(f \restriction V_\alpha)$), and ran **internal `omega_ind`** inside `ZF` — so `crit_gt_iterates_when_fixing` holds for EVERY internal $n \in \omega^V$ (even nonstandard $n$ in nonstandard models of first-order `ZF`!), enabling `crit_gt_sup_iterates_when_fixing` ($\lambda(j) < \operatorname{crit}(k)$ strictly) and `no_fixing_embedding_at_sup` (`I3`-level $\zeta = \lambda(j)$)!
 3. **End-to-end first-order `ModelsZFAxioms` lifting:** All 6 main theorems are proved universally over every model `m : ModelsZFAxioms V` of the first-order axioms of `ZF`:
-   - [`Bk.ModelsZFAxioms.no_lower_crit_fixing_embedding`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1332-L1342)
-   - [`Bk.ModelsZFAxioms.no_mutually_fixing_embeddings`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1347-L1358)
-   - [`Bk.ModelsZFAxioms.no_mutually_fixing_embeddings_global`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1363-L1372)
-   - [`Bk.ModelsZFAxioms.crit_gt_iterates_when_fixing`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1377-L1387)
-   - [`Bk.ModelsZFAxioms.crit_gt_sup_iterates_when_fixing`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1392-L1402)
-   - [`Bk.ModelsZFAxioms.no_fixing_embedding_at_sup`](file:///tmp/reinhardt_lab/round6/w6a/lean_6a/CommutingNoGo6A.lean#L1407-L1416)
+   - [`Bk.ModelsZFAxioms.no_lower_crit_fixing_embedding`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1332-L1342)
+   - [`Bk.ModelsZFAxioms.no_mutually_fixing_embeddings`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1347-L1358)
+   - [`Bk.ModelsZFAxioms.no_mutually_fixing_embeddings_global`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1363-L1372)
+   - [`Bk.ModelsZFAxioms.crit_gt_iterates_when_fixing`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1377-L1387)
+   - [`Bk.ModelsZFAxioms.crit_gt_sup_iterates_when_fixing`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1392-L1402)
+   - [`Bk.ModelsZFAxioms.no_fixing_embedding_at_sup`](../../../lean/first_order_zf/CommutingEmbeddingsNoGo.lean#L1407-L1416)
 
 ### 3.2 Exact Verification Logs
 

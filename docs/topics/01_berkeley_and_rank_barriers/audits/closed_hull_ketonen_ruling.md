@@ -1,6 +1,6 @@
 # Wave 37 Gen-3 Referee & Patcher B Ruling (Track B — Crack 2)
 
-- **Audited Artifacts:** [`inventor_B_gen3_rBC_Gcl_ketonen_collision.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen3/inventor_B_gen3_rBC_Gcl_ketonen_collision.md) vs. [`prosecutor_B_gen3_audit.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen3/prosecutor_B_gen3_audit.md)
+- **Audited Artifacts:** [`inventor_B_gen3_rBC_Gcl_ketonen_collision.md`](../rbc_closed_hull_ketonen_analysis.md) vs. [`prosecutor_B_gen3_audit.md`](closed_hull_ketonen_audit.md)
 - **Official 4-Tier Verdict (Rule 3):** **`LIVE-WEAPON / ESCAPED-ZFC`** → Promote Patched Lem 0 + Thms 1–3 + Sharpened Prosecutor Theorem P2(a)–(c) as **`LW-17`**. Zero items blacklisted (`DEAD_AND_DONE_BLACKLIST.md` untouched). All 4 Anti-Friendly-Fire Rules satisfied; escapes all 4 Rule-1 `ZFC` calibration families + `ZFC-2`.
 
 ---

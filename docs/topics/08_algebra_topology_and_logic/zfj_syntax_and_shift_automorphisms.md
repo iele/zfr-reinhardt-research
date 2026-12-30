@@ -42,7 +42,7 @@ Moreover $n_j(\alpha + k) = n_j(\alpha)$ for all $k < \omega$: $n_j$ is constant
 
 ## 3. Targeted `ZFR`-Specific Finite Layered SAT/MUS Verification
 
-Script: [probe_zfr_class.py](../../scripts/rbc_finite_probe/probe_zfr_class.py) (20 cases, exact CDCL + semantic verifier + deletion-minimized MUS, runtime `16.09s`, exit `0`). Covers ONLY pure-`ZFR` syntax/shift mechanisms excluded from `BANNED-18`: (Z1) `n_j` shift + crits + moved points $> \lambda$, (Z2) ideal/ultrafilter + 3-partition $\{A_0,E,O\}$ duality, (Z3) coupled `n_j` + odd/even periodicity + $F_j$ + Suzuki, (Z4) `ZFR`/`GB`/`KM` reflection hierarchy.
+Script: [probe_zfr_class.py](../../../scripts/rbc_finite_probe/probe_zfr_class.py) (20 cases, exact CDCL + semantic verifier + deletion-minimized MUS, runtime `16.09s`, exit `0`). Covers ONLY pure-`ZFR` syntax/shift mechanisms excluded from `BANNED-18`: (Z1) `n_j` shift + crits + moved points $> \lambda$, (Z2) ideal/ultrafilter + 3-partition $\{A_0,E,O\}$ duality, (Z3) coupled `n_j` + odd/even periodicity + $F_j$ + Suzuki, (Z4) `ZFR`/`GB`/`KM` reflection hierarchy.
 
 | Case | Res | Vars / Cls | Classification & Verified Witness / Exact MUS |
 | :--- | :---: | :---: | :--- |

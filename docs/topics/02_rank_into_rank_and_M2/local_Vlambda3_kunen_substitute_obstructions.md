@@ -6,7 +6,7 @@
 ---
 
 ## 0. Blacklist & Prior-Wall Clearance Receipt
-- Audited [`DEAD_AND_DONE_BLACKLIST.md`](../../DEAD_AND_DONE_BLACKLIST.md) (`BANNED-01..87`), [`DISTILLED_CORE.md`](../../DISTILLED_CORE.md) (Cores 1–5), and [`strike_B_lambda_dc_M2_regimeI_decapitation.md`](../final_killshot/strike_B_lambda_dc_M2_regimeI_decapitation.md).
+- Audited [`DEAD_AND_DONE_BLACKLIST.md`](../../overview/obstruction_catalog.md) (`BANNED-01..87`), `DISTILLED_CORE.md` (Cores 1–5), and [`strike_B_lambda_dc_M2_regimeI_decapitation.md`](M2_lambda_dc_regimeI_obstructions.md).
 - **Structural Boundary Criterion (Meta-Check 1):** Let $N = L(V_{\lambda+1}) \models \mathrm{ZF} + \lambda\text{-DC}$ under `ZFC + I_0(\lambda)` and $M_0 = N[j \upharpoonright V_{\lambda+2}]$. Any parameter-free (or $V_{\lambda+2}$-parametric) object $F \in V_{\lambda+3}$ whose definition is absolute from $V_{\lambda+3}^N$ to $V_{\lambda+3}^{M_0}$ already exists with $j(F) \in V_{\lambda+3}^N \subseteq V_{\lambda+3}^{M_0}$ alongside $j[V_{\lambda+2}^N] \in V_{\lambda+3}^{M_0}$, and hence cannot yield `⊥` via evaluation on $j[V_{\lambda+2}]$ alone. All three candidates target genuinely higher-rank or fiber-level structures beyond `M_0`, Ketonen-rank conservation, `C_2^*` collapse, and `AlmostUA`.
 
 ---

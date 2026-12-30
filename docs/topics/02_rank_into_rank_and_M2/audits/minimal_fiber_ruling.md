@@ -1,6 +1,6 @@
 # Wave 37 Gen-1 Referee & Patcher A (Role C) Official Ruling
 
-- **Adjudicated Pair:** [`inventor_A_crack1_vlambda3_minimal_fiber_engine.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen1/inventor_A_crack1_vlambda3_minimal_fiber_engine.md) vs. [`prosecutor_A_audit.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen1/prosecutor_A_audit.md)
+- **Adjudicated Pair:** [`inventor_A_crack1_vlambda3_minimal_fiber_engine.md`](../vlambda3_minimal_fiber_and_filter_internality.md) vs. [`prosecutor_A_audit.md`](minimal_fiber_audit.md)
 - **Official 4-Tier Verdict:** **`LIVE-WEAPON / ESCAPED-ZFC`** *(Steps 1–6 verified 100% pure-`ZF` airtight after localized cleanups + Referee upgrades → promoted as **`LW-12`**; Step 7's contradiction bridge classified **`PATCHABLE`** → routed to Gen-2 under the Surgical Patch Directive below. Strictly NOT `DEAD-BY-ZFC-MODEL`; NOT `POTENTIAL BREAKTHROUGH`.)*
 - **Blacklist Status:** **0 violations** of `BANNED-01..84`; **NEVER blacklisted** (Rule 3).
 

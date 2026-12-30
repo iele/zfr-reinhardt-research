@@ -37,7 +37,7 @@
 
 ### 1. Exact Dependency Map of `No-Berkeley.md` and `Proof.md`
 
-Every non-rank transitive set `M` in [`No-Berkeley.md`](file:///home/antigravity/large-cardinal-research/berkeley/No-Berkeley.md) (and [`Proof.md`](file:///home/antigravity/large-cardinal-research/berkeley/Proof.md)) is encapsulated in a single parameter-fixing schema (`No-Berkeley.md` lines 15–21; `Proof.md` lines 340–352):
+Every non-rank transitive set `M` in [`No-Berkeley.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/berkeley/No-Berkeley.md) (and [`Proof.md`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/berkeley/Proof.md)) is encapsulated in a single parameter-fixing schema (`No-Berkeley.md` lines 15–21; `Proof.md` lines 340–352):
 
 > `(\star)` Given a rank segment `V_\tau` (`\tau > \delta`) and an arbitrary parameter `b \in V_\tau`, apply the proto-Berkeley hypothesis to the non-rank transitive set `M = V_\tau \cup \{ V_\tau, \{ V_\tau, b \} \}` (or `N = V_\tau \cup \{ V_\tau \setminus \{b\} \}` in `Proof.md`) to obtain an elementary `u : V_\tau \prec V_\tau` with `\operatorname{crit}(u) < \delta` and `u(b) = b`.
 
@@ -306,7 +306,7 @@ Now fix any `\zeta > \kappa` (in `C^{(n)}`). Pick `\eta \in C_\kappa` with `\eta
 
 ## Attack 4D — Formalizable Pure-`ZF` Theorems (Lean 4 Formalization Blueprint)
 
-All six theorems above are pure `ZF` (zero choice, zero class forcings, finite first-order proofs). Below are the self-contained formal proof skeletons of the **four highest-leverage Lean 4 targets** (building directly on the existing `No-Berkeley` Lean formalization in [`/home/antigravity/large-cardinal-research/berkeley/lean/`](file:///home/antigravity/large-cardinal-research/berkeley/lean/)):
+All six theorems above are pure `ZF` (zero choice, zero class forcings, finite first-order proofs). Below are the self-contained formal proof skeletons of the **four highest-leverage Lean 4 targets** (building directly on the existing `No-Berkeley` Lean formalization in [`/home/antigravity/large-cardinal-research/berkeley/lean/`](https://github.com/hzyhhzy/large-cardinal-research/blob/main/berkeley/lean/)):
 
 ### Target 1 (Theorem R4-2 Core): `\operatorname{cf}(\delta_0) = \omega` and `\kappa_\omega(j) = \delta_0` in Pure `ZF`
 - **Lean 4 dependencies**: Only `V_\alpha`, elementary embeddings `j : V_\alpha \prec V_\beta`, `P(\gamma, \theta)`, Replacement (`\beta^* = \sup_{\gamma < \delta_0} \beta_\gamma`), and Tarski satisfaction absoluteness for `V_\theta` inside `V_\eta` when `\theta + \omega < \eta`. **Does NOT even need Schlutzenberg's Lemma 4.7!**

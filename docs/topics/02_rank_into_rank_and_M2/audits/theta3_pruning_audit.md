@@ -1,6 +1,6 @@
 # Wave 37 Gen-2 ZFC Prosecutor A (Role B) Forensic Audit: `M_2` `Θ_3`-Pruning & Finite-Stage Collapse Engine
 
-- **Audited Blueprint:** [`inventor_A_gen2_M2_theta3_pruning_engine.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c6d27834-d5cf-4c38-9def-87a0226984ec/scratch/reports/wave37_gen2/inventor_A_gen2_M2_theta3_pruning_engine.md) (Lines 1–85)
+- **Audited Blueprint:** [`inventor_A_gen2_M2_theta3_pruning_engine.md`](../M2_theta3_stone_density_pruning.md) (Lines 1–85)
 - **Blacklist Cross-Check:** `BANNED-01..87` checked; **0 violations** (strictly disjoint from `BANNED-41/45/58/74/76..87`).
 - **Rule 1 & Rule 2 Compliance:** Zero reliance on `M_2`, `W_γ`, `SR`, or `TR` as consistency kills. Every critique below is a line-pinned logical defect, an explicit `ZFC + I_0(λ)` (`M_0`) `-2`-shift countercheck, or a proved internal structural theorem. Primary LaTeX source of `2006.01077` (`ZF+V_lambda+2_to_V_lambda+2_author_accepted.tex`) verified directly.
 - **Official 4-Tier Recommendation for Referee A:** **`LIVE-WEAPON / ESCAPED-ZFC`** (Theorems 1–4 are genuine pure-`ZF` theorems escaping `ZFC` calibration once localized defects are patched → upgrade `LW-12` / promote `LW-14`) + **`PATCHABLE`** (5 localized line-pinned technical defects + unproved Step 5 `TARGET BRIDGE LEMMA`). Strictly **NOT `DEAD-BY-ZFC-MODEL`**; **NOT `POTENTIAL BREAKTHROUGH`**.
