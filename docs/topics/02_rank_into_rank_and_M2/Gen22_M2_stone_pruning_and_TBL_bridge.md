@@ -1,0 +1,6 @@
+# Wave 37 Gen-22 (Track 2 / `LW-75`): Complete Zero-Axiom $M_2$ Door-Pruning Synthesis & the `TBL-A ∨ TBL-B` Target Bridge
+
+Section 1 of `Wave37Gen22Cores.lean` (7 theorems strictly `[]` zero-axiom) synthesizes `M2_theta3_stone_density_pruning.md` (`LW-14`), `M2_branching_sections_and_W0_collapse.md` (`LW-19`), and `M2_second_order_cliff_and_sharp_lifting.md` (`LW-21`):
+
+1. **Pruning Everything Below $\theta_{\lambda+2}$ (`self_exclusion_forces_W_proper_growth`, `single_ordinal_delta_drop_wf_min`, `branching_depth_cliff`, `regimeI_forces_otpW_ge_theta_lambda2`, `otpW_lt_theta_lambda2_refutes_regimeI`):** Self-exclusion $k \notin J'_k(P)$ forces $W \subsetneq J'_k(W)$, $(\delta, \sigma)$-drop forces universal $\delta_{\min}$-movement and $\alpha^* \in [1, \kappa_0) \cup \{\lambda\}$, and dual pullback coding forces $\operatorname{otp}(W) \ge \theta_{\lambda+2}$ across Regime I.
+2. **Exact Single Remaining Gap (`target_bridge_subcrit_kills_M2`, `tbl_a_or_tbl_b_kills_M2`):** Closing Door I-a ($\theta_{\lambda+2} \le \operatorname{otp}(W) < \theta_{\lambda+3}$) and Door I-b ($\theta_{\lambda+3} \le \operatorname{otp}(W) < \Theta_3$) in $M_2 \models \mathrm{ZF} + \lambda\text{-DC}$ reduces to establishing either **`TBL-A`** (order-type compression $\operatorname{otp}(W) \le \Theta_B$) or **`TBL-B`** ($C_{\mathrm{elem}}$-coherence stabilization).

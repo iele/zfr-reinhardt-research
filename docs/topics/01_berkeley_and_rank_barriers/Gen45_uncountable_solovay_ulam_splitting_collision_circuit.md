@@ -1,0 +1,11 @@
+# Wave 37 Gen-45 (`LW-145` — 145th Live Structural Weapon Milestone): Uncountable Simultaneous Splitting Collision Circuit on `ZF + rBC(λ_min)` Against `T₁₁` (Solovay / Ulam Stationary Splitting)
+
+**Module:** [`Wave37Gen45Cores.lean`](../../../lean/standalone_cores/Wave37Gen45Cores.lean) (Section 3, Theorems 17–24)  
+**Axiom Audit:** Strictly `[]` zero axioms (`Lean.collectAxioms = []`, `leanchecker` PASS)
+
+## 1. Bypassing `LW-142`'s `Hartogs(ω)` Barrier via Uncountable Simultaneous Splitting
+
+Following `LW-142`'s meta-theorem (no countable algebraic/definable hull can cover an uncountable tail $(\alpha, \lambda_{\min})$), this note verifies the complete 8-step **Uncountable Simultaneous Splitting Collision Circuit**:
+
+1. **Automatic Stage Pinning & Simultaneous Uncountable Index Pinning (`definable_least_rbc_stage_pinned_by_all_embeddings`, `uncountable_disjoint_partition_meeting_fix_pins_all_indices`, `uncountable_disjoint_fix_hitting_partition_kills_rbc`):** Any definable least `rBC` stage $\lambda_0$ satisfies $h(\lambda_0) = \lambda_0$, and any $h$-equivariant pairwise disjoint family $\vec{S} = \langle S_\xi : \xi < \lambda_0 \rangle$ pins **every** index $\xi$ whose piece $S_\xi$ meets $\mathrm{Fix}(h)$—collapsing `rBC` to `False` if every piece $S_\xi$ ($\alpha < \xi < \lambda_0$) meets $\mathrm{Fix}(h)$.
+2. **Pure-`ZF` $\omega$-Club Closure of $\mathrm{Fix}(h)$ & Collision Against `T₁₁` (`fix_set_of_omega_continuous_embedding_is_omega_closed`, `unbounded_fix_omega_club_plus_stationary_split_kills_rbc`, `pure_zf_rbc_forbids_definable_solovay_stationary_splitting`, `pure_zf_rbc_forbids_definable_ulam_matrix_with_stationary_columns`):** Proves $\mathrm{Fix}(h)$ is unconditionally $\omega$-closed for $\omega$-continuous $h$ (zero `funext`). Hence whenever $\mathrm{Fix}(h)$ forms an $\omega$-club in $\theta$, `ZF + rBC` collides head-on with Solovay/Ulam stationary splitting (`T₁₁`), refuting any $h$-equivariant $\lambda_0$-sized $\omega$-stationary partition and any $h$-fixed Ulam-matrix row with $\omega$-stationary columns across $(\alpha, \lambda_0)$, while `club_atom_ultrafilter_blocks_two_disjoint_stationary_pieces` isolates `Club`-atomicity as the exact shield preventing two disjoint pieces from both remaining stationary.

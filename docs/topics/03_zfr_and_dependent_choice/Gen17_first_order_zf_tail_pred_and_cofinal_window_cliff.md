@@ -1,0 +1,22 @@
+# Wave 37 Gen-17 (Re-Targeted Track 1 / `LW-59`): End-to-End First-Order `ZF` Refutation of `TailPredRankBerkeleyCountableOrd` & Unbounded-Exception Cofinal-Window Predicate-Preservation Cliff
+
+## 1. Scope & Provenance
+- **Target Theory:** Pure first-order `ZF` (`[ZF V]` and `Bk.ModelsZFAxioms V`, zero `AC`/`DC`/`KM`, including nonstandard models of `ZF`), descending along the countable-ordinal inconsistency cliff toward `ZFR ⊢ BCP_rank([Ord]^{<ω})`.
+- **Lean 4 Verification:**
+  1. **End-to-End First-Order `ZF` Module [`TailPredCountableOrd.lean`](../../../lean/proto_berkeley_cliff/TailPredCountableOrd.lean)** (981 lines, importing `CofinalFixCountableOrd` and `CountableOrdBCP`): compiled with `-DwarningAsError=true`, zero `sorry`, only standard Lean metatheory axioms `[propext, Classical.choice, Quot.sound]`, and replayed across the full 41-module transitive DAG via `leanchecker --fresh TailPredCountableOrd` (**PASS**).
+  2. **Zero-Axiom Unbounded-Exception Cofinal-Window Cores [`Wave37Gen17Cores.lean`](../../../lean/standalone_cores/Wave37Gen17Cores.lean) (Section 1)**: all 8 theorems (`window_rules_out_interior_limit`, `window_rules_out_interior_succ`, `window_same_index`, `muBlock_strict_mono_left`, `beta_fixed_downward`, `clean_block_fixes_M_and_beta`, `cofinal_window_unwinds_all`, `cofinal_window_detonation`) verified with **strictly zero axioms** (`axioms = []`) and `leanchecker --fresh` **PASS**.
+
+## 2. Theorem 17.1A — End-to-End First-Order `ZF` Refutation `ZF ⊢ ¬TailPredRankBerkeleyCountableOrd(\delta)`
+
+1. **Hypothesis & Weakening (`PredRankBerkeleyCountableOrd.toTailPred`):**
+   `TailPredRankBerkeleyCountableOrd δ` requires only that for every $A \in [\mathrm{Ord}]^\omega$ with limit supremum $\operatorname{un}(A)$ and every `ClosedLimit τ` ($\delta \in \tau, A \in V_\tau$), there exist $q : V_\tau \prec V_\tau$ ($\operatorname{crit}(q) < \delta$) and an $(A, \tau, q)$-dependent cutoff $\gamma_0 \in \operatorname{un}(A)$ (with **no** upper bound on $q(\gamma_0)$ and arbitrary infinite/uncountable exceptions below $\gamma_0$) such that $\forall y \in V_\tau,\, \gamma_0 \subseteq y \implies (y \in A \iff q(y) \in A)$.
+2. **Master Tail-Cutoff Locking & Parity Unwinding (`runSet_tail_fixed`, `evenOdd_tail_fix`, `ModelsZFAxioms.no_tailPredRankBerkeleyCountableOrd`):**
+   - For every run $m \ge N_0 := \mathrm{succ}(r_0)$ ($\gamma_0 \in \mu \cdot (r_0 + 1) \subseteq \alpha_m$), domain-side predecessor pullback (`∃ u, α_m = succ u` yields $\gamma_0 \subseteq u \notin \mathrm{runSet}(\alpha)$) rules out interior landing without needing any bound on $q(\gamma_0)$, and run-length comparison at $\alpha_m + \mathrm{succ}(\min(m, m')) \supseteq \gamma_0$ forces $q(\alpha_m) = \alpha_m$.
+   - Encoding `evenOddAlpha M β (2k) = M · (2k + 1)` and `evenOddAlpha M β (2k + 1) = M · (2k + 2) + β_k` pins $q(M) = M$ via `muBlock_strict_mono_left`, cancels $M \cdot (2k + 2)$ to give tail fixity $q(\beta_k) = \beta_k$ ($k \ge N_0$), and unwinds `betaVal` downward to drive both `two_maps` and `localWitness` to $\perp$ across every first-order model `m : ModelsZFAxioms V` of `ZF`.
+
+## 3. Theorem 17.1B — Unbounded-Exception Cofinal-Window Predicate-Preservation Cliff (`CofinalWindowPred`)
+
+**Theorem 17.1B (`window_rules_out_interior_limit`, `window_rules_out_interior_succ`, `window_same_index`, `clean_block_fixes_M_and_beta`, `cofinal_window_unwinds_all`, `cofinal_window_detonation`, Pure `ZF`, 0 axioms).**
+Suppose $y \in A \iff q(y) \in A$ fails on **unboundedly / cofinally many ordinals all the way up to $\sup(A)$**, holding merely on **cofinally many half-open double-block windows** $W_k := [M \cdot (2k + 1), M \cdot (2k + 3))$ ($M$ a limit ordinal):
+- On any clean window $W_k$, elementarity alone rules out interior landing for limit run-heads (`window_rules_out_interior_limit`), local preservation on $W_k$ rules out interior landing for successor run-heads (`window_rules_out_interior_succ`), and because $\alpha_n + r \in W_k$ for all $r < \omega$, `window_same_index` forces $q(\alpha_{2k}) = \alpha_{2k}$ and $q(\alpha_{2k+1}) = \alpha_{2k+1}$ against **all** runs $m < \omega$ (including runs outside $W_k$).
+- Hence **one** clean window fixes $q(M) = M$ and $q(\beta_k) = \beta_k$ (`clean_block_fixes_M_and_beta`), and cofinally many clean windows yield `CofinalFix` on `betaRec`, unwinding downward to fix $\mu$ and **every** $\mathrm{seq}_m$ ($m < \omega$) and detonating $\perp$.

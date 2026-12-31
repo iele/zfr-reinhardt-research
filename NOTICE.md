@@ -9,4 +9,4 @@ The 39 unmodified Lean 4 files in [`lean/upstream_berkeley_base/`](lean/upstream
 
 ## Original Contributions
 
-All **32 original Lean 4.33.1 modules** in `lean/first_order_zf/` (9 modules, 9,926 lines), `lean/extendible_cliff/` (5 modules, 6,049 lines), `lean/proto_berkeley_cliff/` (3 modules, 5,574 lines), and `lean/standalone_cores/` (15 modules, 18,216 lines) — totaling **39,765 lines** — together with `lean/verify.py`, `docs/` (178 research notes, overview catalogs, and chapter guides), and `scripts/` are original research and formalization artifacts released under the MIT License (see [`LICENSE`](LICENSE)).
+All **176 original Lean 4.33.1 modules** in `lean/first_order_zf/` (14 modules, 11,656 lines), `lean/extendible_cliff/` (5 modules, 6,049 lines), `lean/proto_berkeley_cliff/` (8 modules, 9,594 lines), and `lean/standalone_cores/` (149 modules, 149,259 lines) — totaling **176,558 lines** — together with `lean/verify.py`, `docs/` (577 research notes, overview catalogs, and chapter guides), and `scripts/` are original research and formalization artifacts released under the MIT License (see [`LICENSE`](LICENSE)).

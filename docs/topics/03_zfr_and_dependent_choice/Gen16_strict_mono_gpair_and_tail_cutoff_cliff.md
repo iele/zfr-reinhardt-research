@@ -1,0 +1,22 @@
+# Wave 37 Gen-16 (Re-Targeted Track 1 / `LW-56`): End-to-End First-Order `ZF` Strict Monotonicity of Shifted Gödel Pairing (`mem_gPair_succ_left`), `runSet`-Free Unified Cliff, & Infinite-Exception Tail-Cutoff Cliff
+
+## 1. Scope & Provenance
+- **Target Theory:** Pure first-order `ZF` (`[ZF V]` and `Bk.ModelsZFAxioms V`, zero `AC`/`DC`/`KM`, including nonstandard models of `ZF`), pushing the machine-checked inconsistency cliff downward toward `ZFR ⊢ BCP_rank([Ord]^{<ω})`.
+- **Lean 4 Verification:**
+  1. **End-to-End First-Order `ZF` Module [`StrictMonoGpair.lean`](../../../lean/proto_berkeley_cliff/StrictMonoGpair.lean)** (694 lines, importing `CofinalFixCountableOrd` and `CountableOrdBCP`): compiled with `-DwarningAsError=true`, zero `sorry`, only standard Lean metatheory axioms `[propext, Classical.choice, Quot.sound]`, and replayed across the full 41-module transitive DAG via `leanchecker --fresh StrictMonoGpair` (**PASS**).
+  2. **Zero-Axiom Infinite-Exception Tail-Cutoff Cores [`Wave37Gen16Cores.lean`](../../../lean/standalone_cores/Wave37Gen16Cores.lean) (Section 1)**: all 6 theorems (`muBlock_strict_mono_left`, `tail_cutoff_rules_out_interior`, `tail_cutoff_same_index`, `beta_fixed_downward`, `tail_cutoff_even_odd_unwinds_all`, `tail_cutoff_detonation`) verified with **strictly zero axioms** (`axioms = []`) and `leanchecker --fresh` **PASS**.
+
+## 2. Theorem 16.1A — Shifted Gödel Pairing Strict Left-Monotonicity & Unified Common Lower-Bound Cliff in First-Order `ZF`
+
+1. **Strict Left-Monotonicity (`Bk.mem_gPair_succ_left`):**
+   By ordinal induction, $u \subseteq \mathrm{gPair}(u, \emptyset)$ holds for every ordinal $u \in V$ (`ord_subset_gPair_empty`). Since $(x, \emptyset) <_{\mathrm{G}} (\mathrm{succ}(x), y)$ ($\max(x, \emptyset) = x \in \mathrm{succ}(x) \subseteq \max(\mathrm{succ}(x), y)$), we obtain for **all** ordinals $x, y \in V$:
+   $$x \;\subseteq\; \mathrm{gPair}(x, \emptyset) \;\in\; \mathrm{gPair}(\mathrm{succ}(x), y) \;=:\; \mathrm{sPair}(x, y).$$
+2. **`OrderTypeOmega` Prefix Recursion & Unified Lower-Bound Refutation (`Bk.ModelsZFAxioms.no_boundedCofinalFixCountableOrd`):**
+   Defining `sBetaVal μ fSeq` via $\beta_0 = \mathrm{sPair}(\mu, f(0))$, $\beta_{n+1} = \mathrm{sPair}(\beta_n, f(n+1))$ yields an injective, `Elementary`-preserved (`Elementary.sPair_map`), **strictly increasing** (`sBetaVal_strict_mono`: $\beta_n \in \beta_{n+1}$) $\omega^V$-sequence whose range automatically satisfies `OrderTypeOmega` (`sBetaVal_orderTypeOmega`) and `IsCountableOrdSet` **without `runSet`**. Restricting to sequences whose `sBetaVal`-prefix codes are bounded in $\tau$ (`BoundedCofinalFixCountableOrd δ`), both `BoundedCritCountableOrd δ` (`BoundedCritCountableOrd.toBoundedAllFix`) and `CofinalFixCountableOrd δ` imply `BoundedCofinalFixCountableOrd δ`, which is refuted across every first-order model of `ZF` (`ModelsZFAxioms.no_boundedCofinalFixCountableOrd`).
+
+## 3. Theorem 16.1B — Infinite-Exception Tail-Cutoff Predicate-Preservation Cliff Without `q(\gamma_0) < \sup(A)`
+
+**Theorem 16.1B (`tail_cutoff_rules_out_interior`, `tail_cutoff_same_index`, `tail_cutoff_even_odd_unwinds_all`, `tail_cutoff_detonation`, Pure `ZF`, 0 axioms).**
+Suppose $q : V_\tau \prec V_\tau$ ($\operatorname{crit}(q) < \delta$) preserves $y \in A \iff q(y) \in A$ merely on a **tail** $y \ge \gamma_0$ above some $q$-dependent ordinal cutoff $\gamma_0 < \sup(A)$ — allowing **infinitely many (even uncountably many)** exceptions below $\gamma_0$, and requiring **no** upper bound on $q(\gamma_0)$:
+- For every run $n$ starting strictly above $\gamma_0$ ($\alpha_n > \gamma_0$), if $q(\alpha_n) = \mathrm{succ}(z)$ with $z \in A$, elementarity of $q$ on $\exists u,\, x = \mathrm{succ}(u)$ yields $\alpha_n = \mathrm{succ}(u)$ with $q(u) = z \in A$ and $u \ge \gamma_0$, so the tail hypothesis applies directly in the domain of $q$ to give $u \in A$, contradicting run-head minimality (`tail_cutoff_rules_out_interior`); run-length comparison at $\alpha_n + (\min(m, n) + 1) > \gamma_0$ likewise forces $m = n$ (`tail_cutoff_same_index`).
+- Encoding $M \cdot (2k + 1)$ on even runs pins $q(M) = M$ via strict left-monotonicity (`muBlock_strict_mono_left`), and canceling $M \cdot (2k + 2)$ on odd runs $M \cdot (2k + 2) + \mathrm{betaRec}(P, \mu, \mathrm{seq})(k)$ unwinds downward to fix $\mu$ and **every** $\mathrm{seq}_m$ ($m < \omega$), detonating $\perp$ (`tail_cutoff_detonation`).

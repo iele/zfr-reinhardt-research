@@ -1,0 +1,10 @@
+# Wave 37 Gen-45 (`LW-144`): `M₂` Fiber Disagreement Confinement Outside `k₀[V_{λ+2}]²`, Constructive Woodin Least Disagreement `α*`, & Full-Iterate Generator-Shift Aperiodicity
+
+**Module:** [`Wave37Gen45Cores.lean`](../../../lean/standalone_cores/Wave37Gen45Cores.lean) (Section 2, Theorems 9–16)  
+**Axiom Audit:** Strictly `[]` zero axioms (`Lean.collectAxioms = []`, `leanchecker` PASS)
+
+## 1. Backward Collision Results on Distinct Fiber Lifts $\ell_1 \neq \ell_2 \in \mathcal{F}_3(k_0)$ & $P_0 = i \upharpoonright V_{\lambda+4}$
+
+1. **Confinement Outside $k_0[V_{\lambda+2}] \times k_0[V_{\lambda+2}]$ (`fiber_lifts_agree_on_k0_image_pairs`, `fiber_lift_disagreement_impossible_on_k0_supported_sets`):** Any two lifts $\ell_1, \ell_2 \in \mathcal{F}_3(k_0)$ agree identically on $k_0[V_{\lambda+2}]^2$, confining all disagreements on $R \in \mathrm{PWO}(V_{\lambda+2}) \subseteq V_{\lambda+3}$ strictly outside $k_0[V_{\lambda+2}]^2$ and forcing $\ell_1(F) = \ell_2(F)$ on every $k_0$-range-supported subset $F \subseteq V_{\lambda+2}$.
+2. **Constructive Woodin Least Disagreement & Non-Fixity (`woodin_least_ordinal_disagreement_between_canonical_lifts`, `backward_collision_self_pinned_least_disagreement_kills_pair`):** Explicit `Nat.decEq` upward search extracts the unique least disagreement ordinal $\alpha^* \le \xi_0$ between disagreeing canonical extensions $\ell_1^+, \ell_2^+$, and proves $\neg(\ell_1^+(\alpha^*) = \alpha^* \land \ell_2^+(\alpha^*) = \alpha^*)$ without `Classical.em`.
+3. **Full-Iterate Generator-Shift Aperiodicity & Injective Coding (`generator_shift_orbit_aperiodic_via_crit_ascent`, `backward_collision_periodic_generator_kills_m2`, `commuting_lifts_on_ordinals_preserve_fix_sets`, `relative_hulled_code_unique_ordinal_pin_requires_P0_shift`):** Escalates `LW-141` ($j^+(P_0) \neq P_0$) to full aperiodicity $(j^+)^m(P_0) \neq (j^+)^n(P_0)$ ($m \neq n$, killing all cycles $(j^+)^{k+1}(P_0) = P_0$), and proves distinct pinned fiber lifts with shared $(P_0, p)$ require distinct constructible ordinal codes $\alpha_1 \neq \alpha_2$.

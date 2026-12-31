@@ -1,0 +1,26 @@
+# Wave 37 Gen-15 (Re-Targeted Track 2 / `LW-54`): Pure-`ZF` Fiber Injection `\Theta(X) \le \aleph(\mathcal{P}(X))`, Branch-WF Hartogs Sandwich, Chapter 5 `KWP_1` `+2` Parity Asymmetry in `\mathcal{L}_3` vs. `\mathcal{L}_1`, & `\lambda\text{-DC}` Cofinality Clash Criterion
+
+## 1. Scope & Provenance
+- **Target Theory:** Pure `ZF` (zero `AC`, zero `DC_ω`, zero `WO(V_λ)`) and `ZF + λ-DC` inside $\mathcal{L}_3 = L(V_{\lambda+3})$ under $V_{\lambda+3} \prec V_{\lambda+3}$ / $V_{\lambda+4} \prec V_{\lambda+4}$, contrasting choiceless cardinality and `KWP_1` parity invariants against $\mathcal{L}_1 = L(V_{\lambda+1})$ (`ZFC + I_0(λ)`).
+- **Lean 4 Verification:** All 7 theorems (`surjection_to_powerset_injection`, `not_surj_of_not_set_inj`, `comp_inj`, `branch_wf_hartogs_bound`, `kwp1_parity_asymmetry`, `dc_lambda_cofinality_clash`, `cofinal_order_exceeds_cf_bound`) verified with **strictly zero axioms** (`axioms = []`) in [`Wave37Gen15Cores.lean`](../../../lean/standalone_cores/Wave37Gen15Cores.lean) (`-DwarningAsError=true`, `leanchecker --fresh` **PASS**).
+
+## 2. Theorems 15.2A-1 & 15.2A-2 — Pure-`ZF` Fiber Injection `\Theta(X) \le \aleph(\mathcal{P}(X))` & Branch-WF Hartogs Sandwich
+
+1. **Theorem 15.2A-1 (`surjection_to_powerset_injection`, `not_surj_of_not_set_inj`, Pure `ZF`, 0 axioms):**
+   For any set $X$ and ordinal $\alpha$, every surjection $f : X \twoheadrightarrow \alpha$ induces an explicit parameter-free injection $\alpha \hookrightarrow \mathcal{P}(X)$ via fibers $\xi \mapsto f^{-1}[\{\xi\}]$. Consequently, in pure `ZF` for every set $X$,
+   $$\Theta(X) \;\le\; \aleph\big(\mathcal{P}(X)\big) \;\le\; \Theta\big(\mathcal{P}(X)\big).$$
+   In particular, inside $\mathcal{L}_3 = L(V_{\lambda+3})$, $\theta_{\lambda+2}^{\mathcal{L}_3} = \Theta^{\mathcal{L}_3}(V_{\lambda+1}) \le \aleph(V_{\lambda+2})^{\mathcal{L}_3}$ and $\Theta^{\mathcal{L}_3}(V_{\lambda+2}) \le \aleph(V_{\lambda+3})^{\mathcal{L}_3} \le \Theta_3 := \Theta^{\mathcal{L}_3}(V_{\lambda+3})$.
+2. **Theorem 15.2A-2 (`comp_inj`, `branch_wf_hartogs_bound`, Pure `ZF`, 0 axioms):**
+   Since $\mathcal{T}_{\mathcal{L}_3}(s_0, k_0) \subseteq \mathcal{F}_3(s_0) \subseteq V_{\lambda+3}$, in **Branch WF** (where $(\mathcal{T}_{\mathcal{L}_3}(s_0, k_0) \setminus \{k_0\}, <_{W, \mathcal{T}}^{\mathcal{L}_3})$ is well-ordered of order-type $\eta_{\mathcal{T}}$), the order-isomorphism $e : \eta_{\mathcal{T}} \xrightarrow{\sim} \mathcal{T}_{\mathcal{L}_3}(s_0, k_0) \setminus \{k_0\} \subseteq V_{\lambda+3}$ composes with the convex-block minimum injection $b_{\min} : Z_W^{\mathcal{L}_3} \hookrightarrow \eta_{\mathcal{T}}$ (`LW-42`) to produce an explicit $\mathcal{L}_3$-internal injection chain
+   $$Z_W^{\mathcal{L}_3} \;\hookrightarrow\; \eta_{\mathcal{T}} \;\hookrightarrow\; V_{\lambda+3},$$
+   forcing $\operatorname{cf}^{\mathcal{L}_3}(\theta_{\lambda+2}) \le \operatorname{otp}(Z_W^{\mathcal{L}_3}) \le \eta_{\mathcal{T}} < \aleph(V_{\lambda+3})^{\mathcal{L}_3} \le \Theta_3$ (strict `< \eta_{\mathcal{T}}$ whenever any block has $\ge 2$ elements).
+
+## 3. Theorems 15.2B-1 & 15.2B-2 — Chapter 5 `KWP_1` `+2` Parity Asymmetry & `\lambda\text{-DC}` Cofinality Clash Criterion
+
+1. **Theorem 15.2B-1 (`kwp1_parity_asymmetry`, Pure `ZF`, 0 axioms):**
+   Because $j_2 := j \upharpoonright V_{\lambda+2} \in V_{\lambda+3} \subseteq \mathcal{L}_3$ witnesses $I(\lambda, \lambda)$ internally to $\mathcal{L}_3$, Chapter 5 Theorem 2(1) (`rbc_tr_and_zfr_vs_kwp1.md`, requiring zero rank-reflecting cardinal) enforces
+   $$\forall \eta < \theta_{\lambda+2}^{\mathcal{L}_3},\qquad \mathcal{L}_3 \models \big(V_{\lambda+2} \not\hookrightarrow \mathcal{P}(\eta)\big).$$
+   At $\eta = \lambda < \lambda^+ \le \theta_{\lambda+2}^{\mathcal{L}_3}$, this gives $\mathcal{L}_3 \models (V_{\lambda+2} \not\hookrightarrow \mathcal{P}(\lambda))$, whereas in $\mathcal{L}_1 = L(V_{\lambda+1})$ under `ZFC + I_0(λ)`, $\mathrm{WO}(V_\lambda)$ yields $V_{\lambda+1} \hookrightarrow \mathcal{P}(\lambda)$ ($\gamma^{\mathcal{L}_1}(V_{\lambda+1}) = \lambda$); combined, these also refute $V_{\lambda+2} \hookrightarrow V_{\lambda+1}$.
+2. **Theorem 15.2B-2 (`dc_lambda_cofinality_clash`, `cofinal_order_exceeds_cf_bound`, Pure `ZF`, 0 axioms) & Prosecutor Precision Audit:**
+   - Any cofinal map $g : Z_W \to \theta$ combined with $\operatorname{cf}(\theta) > \lambda$ rules out a surjection $\lambda \twoheadrightarrow Z_W$.
+   - *Prosecutor Calibration Caveats:* (a) `LW-51`'s `dc_omega_eliminates_minimalless` eliminates *descending-chain-free* minimalless sets under $\mathrm{DC}_\omega$ (reducing Branch $\neg$WF in $\mathcal{L}_3$ to an explicit $\mathcal{L}_3$-internal $\omega$-descending $<_{W, \mathcal{T}}^{\mathcal{L}_3}$-chain $\langle h_n : n < \omega \rangle$, since raw $<_{\mathrm{lex}}$ on $\mathcal{P}(\alpha)$ can admit $\omega$-descending chains even in `ZFC`); (b) neither `kwp1_parity_asymmetry` nor `dc_lambda_cofinality_clash` alone refutes Branch WF without separately establishing either $\eta_{\mathcal{T}} \ge \aleph(V_{\lambda+3})^{\mathcal{L}_3}$ or $(\operatorname{cf}^{\mathcal{L}_3}(\theta_{\lambda+2}) > \lambda \;\land\; |Z_W^{\mathcal{L}_3}|^{\mathcal{L}_3} \le \lambda)$ (note $\operatorname{cf}^{H_3}(\Theta_1) = \operatorname{cf}^{H_3}(\Theta_2) = \omega$ in $H_3 = \mathrm{HOD}^{\mathcal{L}_3}$ singularizes *downward* to $\omega$).

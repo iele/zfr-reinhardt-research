@@ -1,0 +1,21 @@
+# Wave 37 Gen-13 (Track 2 / `LW-48`): Two-Level Single-Block Localization inside `\mathcal{B}_{\xi_{\min}}^{\mathcal{L}_3}` (Total Exclusion of Subcase 2B) & Exact Lower-Bound Characterization for `S_{W_*^{(\lambda_0)}, \gamma_\infty^*}(s_0)`
+
+## 1. Scope & Provenance
+- **Target Theory:** Pure `ZF` (zero `AC`, zero `DC_\omega`, zero `WO(V_\lambda)`) inside $\mathcal{L}_3 = L(V_{\lambda+3})$ (with fixed parameters $s_0, k_0, k_1, D_P, G_P, W, \gamma_\infty^* \in \mathcal{L}_3$).
+- **Lean 4 Verification:** All 8 algebraic cores (`single_fiber_localization_of_trace_min`, `minimalless_fiber_excludes_all_subcase_2B`, `trace_prefix_infimum_preserves_ximin`, `limit_stone_exact_match_not_in_S`, `limit_stone_exact_match_strict_lower_bound`, `limit_stone_exact_match_escapes_lam0_if_bounded`, `limit_stone_overshoot_exceeds_some_S`, `limit_stone_strict_lower_bound_iff`) verified with **strictly zero axioms** (`axioms = []`) in [`Wave37Gen13Cores.lean`](../../../lean/standalone_cores/Wave37Gen13Cores.lean) (`-DwarningAsError=true`, `leanchecker --fresh` **PASS**).
+
+## 2. Theorem G13-1 — Two-Level Localization inside `\mathcal{B}_{\xi_{\min}}^{\mathcal{L}_3}` & Total Exclusion of Subcase 2B
+
+Let $S_{\min} := S \cap \mathcal{B}_{\xi_{\min}}^{\mathcal{L}_3} \neq \emptyset$ be the single-block $<_{W, \mathcal{T}}^{\mathcal{L}_3}$-minimalless slice from `LW-45` Theorem G12-2 ($\xi_{\min} = \min(d_W^{\mathcal{L}_3}[S])$), and let $\tilde{S}_0 := \Psi_0^{\mathcal{L}_3}[S_{\min}] \subseteq \mathcal{P}(\mu)^{\mathcal{L}_3}$.
+
+**Theorem G13-1 (Pure `ZF` inside $\mathcal{L}_3$, 0 axioms).**
+1. *(Case $\neg$WF-Fib — Pure Subcase-2A Single-Fiber Localization):* If $\tilde{S}_0$ has a $<_{\mathrm{lex}}$-minimal element $X_{0,\min} \in \tilde{S}_0$, then the single $W$-trace fiber slice $S_{\mathrm{fib}} := \{h \in S_{\min} : \Psi_0^{\mathcal{L}_3}(h) = X_{0,\min}\} \subseteq \mathcal{F}_{X_{0,\min}}^{\mathcal{L}_3}$ is nonempty and has **no $<_{\mathcal{T}_{\mathcal{L}_3}}$-minimal element** (`single_fiber_localization_of_trace_min`). Moreover, **zero Subcase-2B elements exist anywhere in $S_{\mathrm{fib}}$**: every $h \in S_{\mathrm{fib}}$ strictly satisfies $W_{C_h^*} \setminus W \neq \emptyset$ (`minimalless_fiber_excludes_all_subcase_2B`), because any $h_0 \in S_{\mathrm{fib}}$ with $W_{C_{h_0}^*} \subseteq W$ would satisfy $W_{C_{h_0}^*} = e_W[X_{0,\min}] \subseteq W_{C_h^*}$ for all $h \in S_{\mathrm{fib}}$, collapsing $S_{\mathrm{fib}}$ to $\{h_0\}$ by the $\subseteq$-antichain law.
+2. *(Case $\neg$WF-Trace — Strict Post-$\xi_{\min}$ Splitting Inside $\mu$):* If $\tilde{S}_0$ has no $<_{\mathrm{lex}}$-minimal element, its prefix-infimum $X_{0,*}$ on $\mu$ satisfies $X_{0,*} \cap (\xi_{\min}+1) = \xi_{\min}$ and $S_{0, \xi_{\min}+1} = \tilde{S}_0 \neq \emptyset$ (`trace_prefix_infimum_preserves_ximin`), so its terminating limit ordinal $\lambda_{0,W} \le \mu$ satisfies $\xi_{\min} + \omega \le \lambda_{0,W} \le \mu$ with $\mathrm{Split}(\tilde{S}_0) \subseteq_{\mathrm{cof}} \lambda_{0,W}$.
+
+## 3. Theorem G13-2 — Exact Lower-Bound vs. Overshoot Characterization on `S_{W_*^{(\lambda_0)}, \gamma_\infty^*}(s_0)`
+
+**Theorem G13-2 (Pure `ZF` inside $\mathcal{L}_3$, 0 axioms).**
+*For any $h_\infty \in S_{W_*^{(\lambda_0)}, \gamma_\infty^*}(s_0) \cap \mathcal{T}_{\mathcal{L}_3}(s_0, k_0)$ (so $X_* \cap \lambda_0 \subseteq \Psi_{\mathrm{int}}(h_\infty)$ by `LW-45` Thm G12-3(2)):*
+1. *(Exact Match Below $\lambda_0$):* If $\Psi_{\mathrm{int}}(h_\infty) \cap \lambda_0 = X_* \cap \lambda_0$, then $h_\infty \notin S$, $h_\infty <_{\mathcal{T}_{\mathcal{L}_3}} h$ for **every** $h \in S$, and whenever $X_* \cap \lambda_0 \subseteq \xi_0 < \lambda_0$ one must have $\Psi_{\mathrm{int}}(h_\infty) \setminus \lambda_0 \neq \emptyset$.
+2. *(Strict Overshoot Below $\lambda_0$):* If $\Psi_{\mathrm{int}}(h_\infty) \cap \lambda_0 \supsetneq X_* \cap \lambda_0$, at the least $\eta_0 < \lambda_0$ with $\Psi_{\mathrm{int}}(h_\infty)(\eta_0) \land \neg X_*(\eta_0)$ some $h \in S$ satisfies $h <_{\mathcal{T}_{\mathcal{L}_3}} h_\infty$.
+3. *(Equivalence):* $(\forall h \in S,\, h_\infty <_{\mathcal{T}_{\mathcal{L}_3}} h) \iff \Psi_{\mathrm{int}}(h_\infty) \cap \lambda_0 = X_* \cap \lambda_0$ (`limit_stone_strict_lower_bound_iff`).

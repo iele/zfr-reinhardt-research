@@ -1,0 +1,22 @@
+# Wave 37 Gen-11 (Track 3 / `LW-43`): Universal Non-Fixity & Strict `\omega^V`-Aperiodicity of Same-Critical-Point Internal Witnesses (`Crack B6-3` Branch 1 & Branch 2), Certified End-to-End in First-Order `ZF`
+
+## 1. Scope & Provenance
+- **Target Theory:** Strictly **plain `ZF + rBC(\lambda_{\min})`** (zero `AC`, zero `DC`, zero `SR`/`TR`/`ZFR`).
+- **Two-Tier Lean 4 Kernel Verification:**
+  1. **End-to-End First-Order `ZF` Module [`LeastRankBerkeleyNoFixedWitness.lean`](../../../lean/first_order_zf/LeastRankBerkeleyNoFixedWitness.lean)** (411 lines over `LeastRankBerkeleyP4Cofinal.lean` and `CommutingEmbeddingsNoGo.lean`, `Bk.ModelsZFAxioms V`): proves `ModelsZFAxioms.least_rBC_no_fixed_internal_witness`, `IntElementary.comp`, and `ModelsZFAxioms.least_rBC_witness_orbit_aperiodic` across **every first-order model of `ZF`** (full 49-module DAG `-DwarningAsError=true` and `leanchecker --fresh` **PASS**).
+  2. **Standalone Zero-Axiom Cores [`Wave37Gen11Cores.lean`](../../../lean/standalone_cores/Wave37Gen11Cores.lean)**: all 6 algebraic cores (`no_fixed_lower_crit_witness`, `dstar_family_aperiodic`, `dstar_m_apply_UeStar`, `subcase1_UeStar_orbit_distinct`, `subcase2_UeStar_fix_iff_rank`, `branch2_e0_moves_d1`) verified with **strictly zero axioms** (`axioms = []`, `leanchecker --fresh` **PASS**).
+
+## 2. Theorem G11-3A — Universal Non-Fixity Across All `c \in \lambda_{\min}` & Infinite Same-Critical-Point Minimal-Witness Orbits
+
+**Theorem G11-3A (Plain First-Order `ZF + rBC(\lambda_{\min})`, End-to-End `ModelsZFAxioms` Verified).**
+*Let $\lambda_{\min}$ satisfy `LeastRankBerkeley`, let $\tau$ be a `ClosedLimit` with $j : V_\tau \prec V_\tau$ and $\operatorname{crit}(j) = \kappa \in \lambda_{\min}$, let $\chi \in \tau$ be a `ClosedLimit` above $\max(\beta^*_{\min}, \lambda_{\min})$ fixed by $j$ ($j(\chi) = \chi$), and let $d : V_\chi \prec V_\chi$ be any internal elementary embedding with $\operatorname{crit}(d) = c \in \lambda_{\min}$ (**no $\kappa \le c$ required!**). Then:*
+1. *(Universal Non-Fixity):* **$j(d) \neq d$ unconditionally** (`ModelsZFAxioms.least_rBC_no_fixed_internal_witness` / `no_fixed_lower_crit_witness`): if $j(d) = d$, then $k := j \upharpoonright V_\chi : V_\chi \prec V_\chi$ satisfies `FixesEmbedding χ k d`, so Corollary 6A-1b (`crit_gt_sup_iterates_when_fixing`) forces $\lambda(d) = \operatorname{critSup}(d, c) \in \kappa$, contradicting Theorem P4(a) ($\lambda_{\min} \subseteq \operatorname{critSup}(d, c)$) since $\kappa \in \lambda_{\min}$.
+2. *(Strict $\omega^V$-Aperiodicity & Same-Critical-Point Splitting):* When $j(\lambda_{\min}) = \lambda_{\min}$, iterating $k^{(p)} = k^{p+1}$ on $V_\chi$ via `IntElementary.comp` proves **$\forall m \neq n \in \omega^V,\, j^m(d) \neq j^n(d)$ unconditionally** (`ModelsZFAxioms.least_rBC_witness_orbit_aperiodic` / `dstar_family_aperiodic`), and whenever **$c \in \kappa$** ($c < \kappa$), **every $d_n := j^n(d)$ ($n \in \omega^V$) is an internal elementary self-embedding of $V_\chi$ sharing the exact same fixed critical point $c$**!
+3. *(`Crack B6-3` Branch 1 Consequence & $U_{e^*}$-Orbit Dichotomy):* In Branch 1 ($L_0^{(n)} = L^*_{1,0}$), $d^*_{(m)} := d_1^m(d^*)$ ($m < \omega$) forms a strictly aperiodic infinite family of minimal $(1_{n,0})$-left-witnesses on $V_{K^*}$ all at critical point $\kappa^*_{1,0}$ (noting $d^* : V_{K^*} \prec_{\Sigma_{20}} V_{K^*}$ exceeds the bounded quantifier complexity of `TwinSeries`), satisfying $d^*_{(m)}(U_{e^*}) = d_1^m(W^*_0)$ ($W^*_0 := d^*(U_{e^*}) \neq U_{e^*}$, `dstar_m_apply_UeStar`):
+   - **Subcase 1 ($d^*(\kappa^*_{1,0}) \ge \kappa_1$):** all $d^*_{(m)}(U_{e^*})$ ($m < \omega$) are pairwise distinct with normal pushforwards on $d_1^m(d^*(\kappa^*_{1,0})) \uparrow \lambda_{\min}$ (`subcase1_UeStar_orbit_distinct`);
+   - **Subcase 2 ($d^*(\kappa^*_{1,0}) < \kappa_1$):** $d_1(W^*_0) = W^*_0 \iff (d_1(d^*))(\alpha^*_{1,0}) = d^*(\alpha^*_{1,0})$ (`subcase2_UeStar_fix_iff_rank`).
+
+## 3. Theorem G11-3B — Unconditional `e_0(d_1) \neq d_1` in `Crack B6-3` Branch 2 (`\tau_0 > K_1`)
+
+**Theorem G11-3B (Plain `ZF + rBC(\lambda_{\min})`, 0 axioms).**
+*In `Crack B6-3` Branch 2 ($L_0^{(n)} < L^*_{1,0}$) with $\tau_0 > K_1$, **$e_0(d_1) \neq d_1$ unconditionally** (`branch2_e0_moves_d1`): if $e_0(K_1) = K_1$, Theorem G11-3A forces $e_0^m(d_1)$ to be strictly aperiodic since $\operatorname{crit}(e_0) = \kappa_0 < \lambda_{\min} = \lambda(d_1)$; if $e_0(K_1) \neq K_1$, $\operatorname{dom}(e_0(d_1)) = V_{e_0(K_1)} \neq V_{K_1} = \operatorname{dom}(d_1)$.*

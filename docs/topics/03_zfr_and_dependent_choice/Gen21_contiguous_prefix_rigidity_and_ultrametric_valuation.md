@@ -1,0 +1,6 @@
+# Wave 37 Gen-21 (Track 1 / `LW-71`): Contiguous Initial-Segment Overlap Rigidity & Ultrametric Breakdown-Index Valuation `K(q) ∈ ω`
+
+Section 1 of `Wave37Gen21Cores.lean` (8 theorems strictly `[]` zero-axiom) extracts the exact multi-embedding semigroup invariant induced by the Cantor-`betaRec` set $A = \{a_k = \omega^\eta \cdot (k+1) + \beta_k : k < \omega\}$ (`LW-68`):
+
+1. **Contiguous Finite Initial-Segment Overlap (`overlap_downward_closed`, `exact_prefix_overlap_at_least_move`, `prefix_cutoff_unique`, `overlap_empty_of_header_move`):** For every rank-elementary $q : V_\tau \prec V_\tau$ moving at least one $s_n$, $\{k \in \omega : q(a_k) \in A\}$ is strictly downward-closed and equals a unique contiguous finite prefix $[0, K(q))$ ($K(q) = 0$ if $q$ moves $\eta$ or $\mu$, else $K(q) = n_*(q)$, the least index where $q(s_n) \neq s_n$).
+2. **Ultrametric Composition & Left-Distributive Prefix Preservation (`comp_fix_iff`, `comp_breakdown_min`, `ld_fixed_point_transport`, `ld_common_prefix_preserved`):** $K(q_1 \circ q_2) = \min(K(q_1), K(q_2))$ holds unconditionally for non-decreasing embeddings, while left-distributive application $(q_1 \cdot q_2)(q_1(x)) = q_1(q_2(x))$ transports $q_2$-fixed points to $q_1(x)$ and satisfies $K(q_1 \cdot q_2) \ge \min(K(q_1), K(q_2))$.

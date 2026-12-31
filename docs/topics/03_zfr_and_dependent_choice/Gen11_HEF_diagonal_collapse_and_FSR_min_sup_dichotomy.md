@@ -1,0 +1,20 @@
+# Wave 37 Gen-11 (Track 1 / `LW-41`): Complete Off-Diagonal Extinction & Exact 2D Diagonal Collapse of the `HEF(j)`-Shadow Algebra, plus Pure `ZF_2 + TR` `Crack C6-2` `min`/`sup` `\theta`-Chain Dichotomy
+
+## 1. Scope & Provenance
+- **Target Theory:** Pure `ZFR` / `ZF_2 + TR` (zero `AC`, zero `DC`, zero `CC`), completing the off-diagonal $(r, s, t) \in \omega^3$ classification of `LW-35`/`LW-38` inside $\mathrm{HEF}(j) = N_\omega(j)$ and resolving the `LW-25` **`Crack C6-2`** $\theta$-chain dichotomy question.
+- **Lean 4 Verification:** All 5 theorems (`shadow_app_regimeC_rest_eq`, `shadow_app_regimeC_offdiag_ge_rstar_ne`, `shadow_app_exact_diagonal_locus`, `fsr_chain_sup_dichotomy`, `fsr_branch2_forces_unbounded_F`) verified with **strictly zero axioms** (`axioms = []`) in [`Wave37Gen11Cores.lean`](../../../lean/standalone_cores/Wave37Gen11Cores.lean) (`-DwarningAsError=true`, `leanchecker --fresh` **PASS**).
+
+## 2. Theorem 11.1A — Extinction of All Off-Diagonal Triples in `\omega^3` & Exact 2D Diagonal Locus
+
+**Theorem 11.1A-1 & 11.1A-2 (Pure `ZFR` / `ZF_2`, 0 axioms).**
+*For global $j, k : V \prec V$ with $k^+(j) = j$ ($q^* := f_j(\lambda(k)) \le r^* := f_j(\kappa_0(k))$) and amenable shadows $\tilde{k}_r := j_{r,\omega}^+(k) : \mathrm{HEF}(j) \prec \mathrm{HEF}(j)$ ($r < \omega$):*
+1. *(Bounded-Restriction Fixity & `BANNED-75` Off-Diagonal Extinction for $r < q^*, r^* \le s \neq t$):* For $s \ge r^*$, $\tilde{k}_s$ has $\operatorname{crit}(\tilde{k}_s) = \kappa_0(k)$ and $\tilde{k}_s(\kappa_0(k)) = \kappa_1(k)$, so $x_s := \tilde{k}_s \upharpoonright V_{\kappa_0(k)+1}^{\mathrm{HEF}(j)} \in V_{\kappa_1(k)+4}^{\mathrm{HEF}(j)} \subset V_{\lambda(k)}^{\mathrm{HEF}(j)}$. When $r < q^*$, $\lambda(k) < j_{r,\omega}(\kappa_0(k)) = \operatorname{crit}(\tilde{k}_r)$ forces $\tilde{k}_r(x_s) = x_s$, giving $(\tilde{k}_r^+(\tilde{k}_s)) \upharpoonright V_{\kappa_0(k)+1}^{\mathrm{HEF}(j)} = x_s$ (`shadow_app_regimeC_rest_eq`). For $a = \min(s, t) < b = \max(s, t)$ ($r^* \le a < b$), $x_s = x_t \iff j_{a,b}(k \upharpoonright V_{\kappa_0(k)+1}^V) = k \upharpoonright V_{\kappa_0(k)+1}^V$, which is unconditionally refuted by `BANNED-75` Thm 1.1(2) since $\operatorname{crit}(j_{a,b}) = \kappa_a(j) < \lambda(j) < \kappa_0(k)$. Hence $\tilde{k}_r^+(\tilde{k}_s) \neq \tilde{k}_t$ for all $r^* \le s \neq t$ (`shadow_app_regimeC_offdiag_ge_rstar_ne`).
+2. *(Exact 2D Diagonal Collapse Across All of $\omega^3$):* Combining `LW-35`, `LW-38`, and (1), **every off-diagonal triple ($t \neq s$) in $\omega^3$ escapes unconditionally** (`shadow_app_exact_diagonal_locus`):
+   $$\forall (r, s, t) \in \omega^3,\qquad \tilde{k}_r^+(\tilde{k}_s) = \tilde{k}_t \;\Longrightarrow\; r < q^* \;\land\; r < s \;\land\; t = s \quad\Big(\Longleftrightarrow\; \big(j_{r,s}^+(k)\big)^+(k) = k\Big).$$
+
+## 3. Theorem 11.1B — Exact `min` vs. `sup` Structure of the `\mathfrak{F}^{\mathrm{SR}^+}(\theta)` `\theta`-Chain (`Crack C6-2`)
+
+**Theorem 11.1B-1 (Pure `ZF_2 + TR`, 0 axioms).**
+*For the descending $\theta$-chain $X_\alpha := \mathcal{U}_{\mathcal{F}_{<\alpha}}(\theta) \in \mathfrak{F}^{\mathrm{SR}^+}(\theta)$ ($\alpha < \theta$) with intersection $\supseteq \mathcal{U}_{\mathcal{F}}(\theta) \in \mathfrak{F}^{\mathrm{SR}^+}(\theta)$:*
+1. Because $\Phi_\alpha(\theta) = \min\rho_\theta[X_\alpha]$ (not $\sup\rho_\theta[X_\alpha]$), descending inclusion drives $\Phi_\alpha(\theta)$ upward below $\Phi(\mathcal{F})(\theta)$ while driving $s(\alpha) := \sup\rho_\theta[X_\alpha]$ downward above $s(\mathcal{F}) := \sup\rho_\theta[\mathcal{U}_{\mathcal{F}}(\theta)]$.
+2. Some $X_\alpha$ triggers Branch 1 ($\mu^{\mathrm{SR}^+}(\theta) = 2$) iff $\inf_{\alpha < \theta} s(\alpha) < M^{\mathrm{SR}^+}(\theta)$, forcing $s(\mathcal{F}) < M^{\mathrm{SR}^+}(\theta)$ (`fsr_chain_sup_dichotomy`); in Branch 2, $\mathcal{U}_{\mathcal{F}}(\theta)$ satisfies strict rank spread $\min\rho_\theta[\mathcal{U}_{\mathcal{F}}(\theta)] = \Phi(\mathcal{F})(\theta) < M^{\mathrm{SR}^+}(\theta) \le \sup\rho_\theta[\mathcal{U}_{\mathcal{F}}(\theta)]$ (`fsr_branch2_forces_unbounded_F`).
