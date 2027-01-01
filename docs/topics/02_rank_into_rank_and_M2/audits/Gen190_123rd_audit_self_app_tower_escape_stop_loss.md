@@ -1,0 +1,6 @@
+# 123rd Adversarial Structural Audit (`Gen190_T2`, `LW-579`): Track XVIII `V_{λ₁+2}` Self-Application Stop-Loss & Remaining Escape Door
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`, since `V_{λ₁+2} ≺ V_{λ₁+2}` violates Kunen's theorem in `ZFC`), while proving via concrete zero-axiom witness `SelfAppTower` that the pure self-application tower algebra `(e_n)_{n ∈ ω}` is internally consistent.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave80Gen190T2` in `lean/standalone_cores/Wave80Gen190Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS):
+  - `SelfAppTower` (`map1` & `map2`): proves `stop_loss_self_app_tower_escapes_track_xviii` with left-distributive, `r₀`-equivariant self-application `app a (app b c) = app (app a b) (app a c)` and zero `r₀`-fixed points or `ω`-sequences in `[γ₀, λ₁)`.
+  - **Exact remaining escape door**: closing bare `ZF + Extendible(κ) + IsIntElem(V_κ, q)` requires either forcing an `r₀`-fixed `V_{λ₁+2}`-definable selector/ultrafilter (or `HOD`-definability) or tying `e₀` back to `κ`-extendibility below `κ` (e.g., via `TR(κ)` / `λ₁`-reflection).

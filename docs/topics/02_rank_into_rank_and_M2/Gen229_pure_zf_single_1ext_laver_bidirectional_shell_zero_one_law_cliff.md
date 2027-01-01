@@ -1,0 +1,10 @@
+# Gen-229 (`LW-695`): Single `1-ext(κ, H, p)` Witness Complete Bidirectional 0-1 Rank-Shell & Ordinal-Interval Law Cliff (Historic `70`th `extendible_cliff/` Module Milestone)
+
+- **Wave / Phase**: Wave 119 Gen-229 (Track LVII SEAL — **Historic `70`th `extendible_cliff/` Module Milestone! Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRLaverBidirectionalShellZeroOneLawCliff.lean` (`890` lines, **70th** `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `12/12` exported theorems (`6` `Bk.*` + `6` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_r0_fixed_subset_rank_shell_zero_one_law` & `no_1extendible_intI3_with_r0_fixed_subset_splitting_rank_shells` (`⊢ False`): via `r₀`-elementarity pullback on existential shell-hitting formulas, ANY `r₀`-fixed set `X ∈ V_H` meets rank shell `V_{dSeq (n+1)} \ V_{dSeq n}` IF AND ONLY IF it meets the first rank shell `V_{dSeq 1} \ V_{dSeq 0}` (`⊢ False` if splitting any two rank shells `m, n ∈ ω` in either order).
+2. `oneExtendible_intI3_r0_fixed_subset_ordinal_interval_zero_one_law` & `no_1extendible_intI3_with_r0_fixed_subset_splitting_ordinal_intervals` (`⊢ False`): exact bidirectional 0-1 law across all ordinal intervals `[dSeq n, dSeq (n+1))` (`⊢ False` if splitting any two intervals `m, n ∈ ω`).
+3. `oneExtendible_intI3_r0_fixed_subset_of_vSigmaO_misses_first_shell_iff_in_vDeltaStar` & `no_1extendible_intI3_with_r0_fixed_subset_of_vSigmaO_meeting_annulus_missing_first_shell` (`⊢ False`): sharp characterization — an `r₀`-fixed subset `X ⊆ V_{σ_O}` is disjoint from the single first rank shell `V_{dSeq 1} \ V_{dSeq 0}` IF AND ONLY IF `X ⊆ V_{δ*}` (`⊢ False` if meeting `V_{σ_O} \ V_{δ*}` while missing shell 0).

@@ -1,0 +1,4 @@
+# 156th Adversarial Structural Audit (`Gen223_T2`, `LW-678`): Track LI Single `1-ext(κ, H, p)` Non-Surjectivity, Off-Diagonal Binary-Op, & Cross-Orbit Homomorphism Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverCrossOrbitNonSurjEscape` (`natStrictOrbit`, identity cross-orbit hom, and non-equivariant swap `f_surj` hitting `0` at `1` while sending `0 ↦ 1`) that all Track LI consequences coexist cleanly without contradiction on a strict shift orbit.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave113Gen223T2` in `lean/standalone_cores/Wave113Gen223Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_cross_orbit_non_surj_escapes_track_li`.

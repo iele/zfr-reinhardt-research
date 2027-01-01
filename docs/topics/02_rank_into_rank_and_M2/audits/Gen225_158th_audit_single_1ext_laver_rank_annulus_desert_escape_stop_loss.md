@@ -1,0 +1,4 @@
+# 158th Adversarial Structural Audit (`Gen225_T2`, `LW-684`): Track LIII Single `1-ext(κ, H, p)` Rank-Annulus Fixed-Point Desert & Bounded-Subset Collapse Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverRankAnnulusDesertEscape` (`critLayerTower` on `Nat` with `r0Crit 0 = 0`, `r0Crit (k+1) = k+2`, `layer n x := x < n + 1`, `Fix(r0Crit) = {0} = layer 0`, and non-fixed sharpness witness `1 ∈ layer 1 \ layer 0`) that the entire rank-annulus fixed-point desert and bounded-subset collapse coexist cleanly without contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave115Gen225T2` in `lean/standalone_cores/Wave115Gen225Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_rank_annulus_desert_escapes_track_liii`.

@@ -1,0 +1,4 @@
+# 146th Adversarial Structural Audit (`Gen213_T2`, `LW-648`): Track XLI Single `1-ext(κ, H, p)` Left Self-Distributive Laver Algebra Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverLeftSelfDistEscape` (`concreteLeftSD` via `shiftAbove` on `Nat`) that Left Self-Distributivity, Diagonal Self-Application, Anti-Idempotence, and Square-to-Shift all coexist cleanly without global contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave103Gen213T2` in `lean/standalone_cores/Wave103Gen213Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_left_self_dist_escapes_track_xli`.

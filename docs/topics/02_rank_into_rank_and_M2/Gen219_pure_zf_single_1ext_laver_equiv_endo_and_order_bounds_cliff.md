@@ -1,0 +1,10 @@
+# Gen-219 (`LW-665`): Single `1-ext(κ, H, p)` Witness Equivalence-Relation Collapse, Endomorphism Fixed-Point/Shift 0-1 Law, & No Doubly-Bounded `r₀`-Fixed Total Order on Laver Orbits Cliff (Historic 60th `extendible_cliff/` Module)
+
+- **Wave / Phase**: Wave 109 Gen-219 (Track XLVII SEAL — **Historic 60th `extendible_cliff/` Module Milestone! Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRLaverEquivEndoAndOrderBoundsCliff.lean` (`2,022` lines, 60th `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `10/10` exported theorems (`5` `Bk.*` + `5` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_r0_fixed_equiv_rel_laver_orbit_collapse_dichotomy` & `no_1extendible_intI3_with_r0_fixed_equiv_rel_merging_adj_and_splitting_laver_orbit` (`⊢ False`): any `r₀`-fixed equivalence relation on `vRank H` that identifies `seq 0` with `seq 1` collapses the entire Laver orbit into a single equivalence class (`⊢ False` if it also separates any two orbit elements), instantiated across `eSeq, dSeq, LSeq, MSeq`.
+2. `oneExtendible_intI3_r0_fixed_endo_fixed_and_shift_zero_one_law` & `no_1extendible_intI3_with_r0_fixed_endo_splitting_fixpoints_on_laver_orbit` (`⊢ False`): every `r₀`-fixed endomorphism `f ∈ vRank H` satisfies the exact 0-1 law on fixed points (`app f (seq n) = seq n ↔ app f (seq 0) = seq 0`) and shift action (`app f (seq n) = seq (n+1) ↔ app f (seq 0) = seq 1`) across all four Laver orbits (`⊢ False` if splitting fixpoints).
+3. `no_1extendible_intI3_with_doubly_bounded_r0_fixed_strict_total_order_on_laver_orbit` (`⊢ False`): NO `r₀`-fixed strict total order on any of the four Laver orbits (`eSeq, dSeq, LSeq, MSeq`) can simultaneously admit both a minimal element and a maximal element (`⊢ False`).

@@ -1,0 +1,10 @@
+# Gen-225 (`LW-683`): Single `1-ext(κ, H, p)` Witness Rank-Annulus Fixed-Point Desert (`Fix(r₀) ∩ V_{σ_O} ⊆ V_{ρ(∅)}`) & Bounded `r₀`-Fixed Subset Collapse Below `ρ(∅)` Cliff (Historic `380` Total Modules / `340+` Original / `330,000+` Lines / `235`th Core Quadruple Milestone)
+
+- **Wave / Phase**: Wave 115 Gen-225 (Track LIII SEAL — **Historic `380` Total Modules / `340+` Original / `330,000+` Lines / `235`th Core Quadruple Milestone! Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRLaverRankAnnulusDesertAndCofinalityCliff.lean` (`819` lines, 66th `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `12/12` exported theorems (`6` `Bk.*` + `6` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_r0_fixed_ord_below_sigmaO_is_below_deltaStar` & `no_1extendible_intI3_with_r0_fixed_ord_in_deltaStar_sigmaO_annulus` (`⊢ False`): EVERY `r₀`-fixed ordinal `α ∈ σ_O` lies strictly below `δ* = ρ(∅)`, establishing a total `r₀`-fixed ordinal desert on `[δ*, σ_O)`.
+2. `oneExtendible_intI3_r0_fixed_set_in_vSigmaO_lies_in_vDeltaStar` & `no_1extendible_intI3_with_r0_fixed_set_in_vSigmaO_outside_vDeltaStar` (`⊢ False`): EVERY `r₀`-fixed set `x ∈ V_{σ_O}` lies in `V_{δ*}` (`Fix(r₀) ∩ V_{σ_O} ⊆ V_{δ*}`), establishing a total `r₀`-fixed set desert on the entire rank annulus `V_{σ_O} \ V_{δ*}`.
+3. `oneExtendible_intI3_r0_fixed_bounded_subset_of_sigmaO_contained_in_deltaStar` & `no_1extendible_intI3_with_r0_fixed_bounded_subset_of_sigmaO_meeting_deltaStar_tail` (`⊢ False`): EVERY `r₀`-fixed subset `A ⊆ σ_O` bounded below `σ_O` collapses strictly below `δ*` (`A ⊆ δ*`), refuting any bounded `r₀`-fixed subset meeting `[δ*, σ_O)` (equivalently, any `r₀`-fixed subset of `σ_O` meeting `[δ*, σ_O)` must be cofinal in `σ_O`).

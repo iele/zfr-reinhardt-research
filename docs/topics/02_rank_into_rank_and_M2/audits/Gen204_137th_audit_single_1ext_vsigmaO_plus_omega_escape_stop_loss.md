@@ -1,0 +1,4 @@
+# 137th Adversarial Structural Audit (`Gen204_T2`, `LW-621`): Track XXXII Single `1-ext(κ, H, p)` `V_{σ_O + ω}` & Sequence Dichotomy Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtVSigmaOPlusOmegaEscape` (`map1`/`map2` on `Ord94`) that the fixed limit rank `σ_O + ω` cleanly coexists with `r₀`-fixed `ω`-sequences bounded below `ρ ∅`, and (when dropping `r₀`-fixedness) with the cofinal `ω`-sequence `Ord94.orbit` in `σ_O` (confirming sharpness of `r₀`-fixedness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave94Gen204T2` in `lean/standalone_cores/Wave94Gen204Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_vsigmaO_plus_omega_escapes_track_xxxii`.

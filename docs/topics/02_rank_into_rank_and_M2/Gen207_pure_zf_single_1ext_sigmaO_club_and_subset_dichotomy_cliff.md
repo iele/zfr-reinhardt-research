@@ -1,0 +1,10 @@
+# Gen-207 (`LW-629`): 140th Audit Milestone — Single `1-ext(κ, H, p)` Witness Explicit Disjoint Clubs on `σ_O` & `r₀`-Fixed Subset Supremum / Interval-Penetration Dichotomy Cliff
+
+- **Wave / Phase**: Wave 97 Gen-207 (Track XXXV SEAL — **140th Structural Audit Milestone; Single `1-ext(κ, H, p)` Witness Only!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRSigmaOClubAndSubsetDichotomyCliff.lean` (`1,009` lines, 48th `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `10/10` exported theorems (`5` `Bk.*` + `5` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_sigmaO_has_disjoint_clubs` & `no_1extendible_intI3_with_proper_club_filter_on_sigmaO` (`⊢ False`): constructs explicit disjoint clubs `C_even, C_odd ⊆ σ_O` via pure-`ZF` parity on `ω` (`parityFn := omegaRec ∅ parityFlip`) along the Ketonen orbit `ρ`, proving both are unbounded and vacuously closed below `σ_O` and completely disjoint (`C_even ∩ C_odd = ∅`), thereby refuting ANY proper filter on `σ_O` containing all clubs (`⊢ False`, zero `r₀`-fixedness needed).
+2. `oneExtendible_intI3_r0_fixed_subset_of_sigmaO_sup_dichotomy`: for ANY `r₀`-fixed subset `A ∈ vRank H` of `σ_O` (`A ⊆ σ_O`, `app r₀ A = A`), proves `Ord (un A)`, `un A ⊆ σ_O`, `app r₀ (un A) = un A`, and the exact supremum dichotomy **`un A ∈ ρ ∅ ∨ un A = σ_O`** (excluding all of `[ρ ∅, σ_O)` including `ρ ∅` itself).
+3. `oneExtendible_intI3_r0_fixed_subset_hitting_interval_hits_below_and_is_cofinal` & `no_1extendible_intI3_with_nonempty_r0_fixed_subset_of_interval` (`⊢ False`): ANY `r₀`-fixed `A ⊆ σ_O` containing even a single element in `[ρ ∅, σ_O)` is forced to BOTH hit below `ρ ∅` AND be cofinal in `σ_O` (`un A = σ_O`); in particular NO nonempty `r₀`-fixed subset of `[ρ ∅, σ_O)` can exist (`⊢ False`).

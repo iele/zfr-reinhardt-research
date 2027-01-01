@@ -1,0 +1,5 @@
+# 126th Adversarial Structural Audit (`Gen193_T2`, `LW-588`): Track XXI Tail-Normal Ultrafilter & Least-Measure Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `TailNormalUltrafilterEscape` that an unbounded `r₀`-fixed tail filter and a non-`r₀`-fixed shifted ultrafilter tower coexist without contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave83Gen193T2` in `lean/standalone_cores/Wave83Gen193Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS):
+  - `TailNormalUltrafilterEscape` (`map1` & `map2`): proves `stop_loss_tail_filter_and_shifted_ultrafilter_escape_track_xxi`, isolating the exact remaining gap: closing bare `ZF + Extendible(κ) + IsIntElem(V_κ, q)` requires either making `U_γ` definable from `r₀`-fixed parameters (so `U_0 = r₀(U_0)` contradicts strict shift) or trapping an `r₀`-fixed ultrafilter's least-measure ordinal in `[γ, λ₁)`.

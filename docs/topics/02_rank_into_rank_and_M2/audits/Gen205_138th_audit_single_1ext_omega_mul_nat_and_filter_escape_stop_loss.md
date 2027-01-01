@@ -1,0 +1,4 @@
+# 138th Adversarial Structural Audit (`Gen205_T2`, `LW-624`): Track XXXIII Single `1-ext(κ, H, p)` `V_{σ_O + ω·k}` & Countably Complete Filter Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtOmegaMulNatAndFilterEscape` (`map1`/`map2` on `Ord95`) that the entire transfinite `σ_O + ω·k` tower cleanly coexists with `r₀`-fixed countably complete filters concentrated strictly below `ρ ∅` (`U_conc`), and (when dropping countable completeness) with `r₀`-fixed unbounded tail filters (`U_tail`) on `σ_O` (confirming sharpness of countable completeness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave95Gen205T2` in `lean/standalone_cores/Wave95Gen205Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_omega_mul_nat_and_filter_escapes_track_xxxiii`.

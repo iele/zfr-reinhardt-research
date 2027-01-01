@@ -1,0 +1,4 @@
+# Gen-178 (`LW-542`, Track V SEAL): Pure-`ZF` Laver Left-Distributive Algebra (`laverApp λ j k`), Strict Critical-Point Progression, and Non-Associativity (`⊢ False` on Associativity)
+
+- **Module**: [`lean/first_order_zf/LaverAlgebraAndSelfDistributiveCliff.lean`](../../../lean/first_order_zf/LaverAlgebraAndSelfDistributiveCliff.lean) (20th `first_order_zf/` module; `-DwarningAsError=true`, `12/12` public theorems strictly `[propext, Classical.choice, Quot.sound]`, full-DAG `leanchecker --fresh` PASS)
+- **Main Verified Theorems (`Bk.ModelsZFAxioms`)**: `laverApp_isFun_and_commute`, `laverApp_elementary`, `laverApp_crit` (`CriticalAt (laverApp λ j k) (app j c)`), `laverApp_self_strict_crit_increase` (`laverApp λ j j ≠ j`), `laverApp_left_distributive` (`laverApp λ j (laverApp λ k m) = laverApp λ (laverApp λ j k) (laverApp λ j m)`), and `laverApp_non_associative` (`laverApp λ (laverApp λ j j) j ≠ laverApp λ j (laverApp λ j j)`).

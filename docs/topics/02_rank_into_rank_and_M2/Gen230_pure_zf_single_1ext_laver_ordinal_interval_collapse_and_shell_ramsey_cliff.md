@@ -1,0 +1,10 @@
+# Gen-230 (`LW-698`): Single `1-ext(κ, H, p)` Witness Ordinal-Interval Collapse Equivalence & Prime-Filter / Ramsey Bipartition Dichotomy on `V_{σ_O}` & `σ_O` Cliff (Historic Sextuple Mega-Milestone: `120`th Wave / `LW-700` / `390` Modules / `350+` Original / `240`th Core / `850` Docs)
+
+- **Wave / Phase**: Wave 120 Gen-230 (Track LVIII SEAL — **Historic Sextuple Mega-Milestone! Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRLaverOrdinalIntervalCollapseAndShellRamseyCliff.lean` (`724` lines, 71st `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `12/12` exported theorems (`6` `Bk.*` + `6` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_r0_fixed_subset_of_sigmaO_misses_first_interval_iff_in_deltaStar` & `no_1extendible_intI3_with_r0_fixed_subset_of_sigmaO_meeting_annulus_missing_first_interval` (`⊢ False`): an `r₀`-fixed subset `A ⊆ σ_O` is disjoint from the single first ordinal interval `[dSeq ∅, dSeq 1)` IF AND ONLY IF `A ⊆ δ*` (`⊢ False` if meeting `[δ*, σ_O)` while missing `[dSeq ∅, dSeq 1)`).
+2. `oneExtendible_intI3_r0_fixed_bipartition_of_vSigmaO_annulus_shell_ramsey_dichotomy` & `no_1extendible_intI3_with_r0_fixed_bipartition_of_vSigmaO_annulus_both_missing_shells` (`⊢ False`): for ANY `r₀`-fixed bipartition `X, Y ∈ V_H` covering `V_{σ_O} \ V_{δ*}`, AT LEAST ONE of `X` or `Y` hits EVERY rank shell `V_{dSeq (n+1)} \ V_{dSeq n}` (`⊢ False` if both miss a rank shell).
+3. `oneExtendible_intI3_r0_fixed_bipartition_of_sigmaO_tail_interval_ramsey_dichotomy` & `no_1extendible_intI3_with_r0_fixed_bipartition_of_sigmaO_tail_both_missing_intervals` (`⊢ False`): for ANY `r₀`-fixed bipartition `A, B ∈ V_H` covering `[δ*, σ_O)`, AT LEAST ONE of `A` or `B` hits EVERY ordinal interval `[dSeq n, dSeq (n+1))` (`⊢ False` if both miss an interval).

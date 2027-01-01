@@ -1,0 +1,4 @@
+# 149th Adversarial Structural Audit (`Gen216_T2`, `LW-657`): Track XLIV Single `1-ext(κ, H, p)` Laver Tail-Descent & No-Fixed-Orbit-Subset Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverTailDescentEscape` that strict tail descent with empty intersection coexists cleanly with the non-countably-complete Fréchet filter `U_frechet` and non-`r₀`-fixed subset `B_nonfixed = {0}` (confirming sharpness of both countable completeness and `r₀`-fixedness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave106Gen216T2` in `lean/standalone_cores/Wave106Gen216Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_tail_descent_escapes_track_xliv`.

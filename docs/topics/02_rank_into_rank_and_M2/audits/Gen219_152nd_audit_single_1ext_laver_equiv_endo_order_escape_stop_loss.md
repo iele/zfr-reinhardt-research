@@ -1,0 +1,4 @@
+# 152nd Adversarial Structural Audit (`Gen219_T2`, `LW-666`): Track XLVII Single `1-ext(κ, H, p)` Equivalence Collapse, Endomorphism 0-1 Law, & Order-Bounds Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverEquivEndoOrderEscape` (`natInjOrbit`, `id`/`Nat.succ` equivariant endomorphisms, and singly-bounded `Nat.lt` having minimal element `0` with no maximum) that all Track XLVII consequences coexist cleanly without contradiction, and dropping `r₀`-equivariance immediately allows `f_split` fixing `0` while moving `1` (sharpness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave109Gen219T2` in `lean/standalone_cores/Wave109Gen219Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_equiv_endo_order_escapes_track_xlvii`.

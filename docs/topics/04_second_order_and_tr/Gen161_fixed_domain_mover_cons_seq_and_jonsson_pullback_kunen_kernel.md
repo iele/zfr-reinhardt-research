@@ -1,0 +1,17 @@
+# Fixed-Domain Mover No-Surjection, Shift-`+1` Cons-Sequence Coding, & `${}^\omega\lambda$-Jónsson Pullback Kunen Kernel (`Wave 52 Gen-161` Role C, `LW-493`)
+
+- **Wave / Generation:** `Wave 52 Gen-161` (`v2.56.0-gen161`, Campaign 2 Phase 3 Round 8, Role C — Substantive Zero-Axiom Kernel & First-Order `ZF` Definability Verification)
+- **Live Weapon ID:** `LW-493`
+- **Zero-Axiom Kernel Formalization:** [`lean/standalone_cores/Wave52Gen161Cores.lean`](../../../lean/standalone_cores/Wave52Gen161Cores.lean) (`Wave52Gen161T3`: `t3_fixed_dom_mover_no_surj`, `t3_consSeq`, `t3_consSeq_zero`, `t3_consSeq_succ`, `t3_consSeq_inj`, `t3_jonsson_omega_pullback_false`, `t3_lw493_choice_cliff_kunen_master_kernel` — `35/35` decls / `19/19` theorems in `Wave52Gen161Cores` strictly `[]`, `leanchecker` PASS)
+- **First-Order `ZF` Integration:** [`lean/extendible_cliff/OneExtendibleChoiceCliffKunenVk.lean`](../../../lean/extendible_cliff/OneExtendibleChoiceCliffKunenVk.lean) (`UP.mover3`, `UP.isFlatPairM`, `UP.isBijM`, `UP.jonssonFlatM`, `no_i1_rankSup_wellOrder_vRank_succ`, 66-module `leanchecker --fresh` PASS)
+
+## 1. Constructive Combinatorial & Definability Kernels
+
+1. **Fixed-Domain Critical Mover No-Surjection (`t3_fixed_dom_mover_no_surj` & `Bk.no_onto_of_fixed_dom_mover`):**
+   If $f$ fixes every $x \in S$, moves $\kappa \in f(\kappa)$, fixes every $\alpha \in \kappa$, preserves surjectivity $g : S \twoheadrightarrow \kappa \implies f(g) : S \twoheadrightarrow f(\kappa)$, and satisfies $f(g)(f(x)) = f(g(x))$ for $x \in S$, then any surjection $g : S \twoheadrightarrow \kappa$ yields $x \in S$ with $f(g)(x) = \kappa$; since $g(x) \in \kappa$ is fixed by $f$, $\kappa = f(g)(x) = f(g)(f(x)) = f(g(x)) = g(x) \in \kappa$, contradicting irreflexivity (`¬ mem κ κ`).
+2. **Shift-`+1` Cons-Sequence Injection (`t3_consSeq_inj` & `encSeq`):**
+   Prepending an ordinal tag $\gamma \in L$ at index $0$ (`t3_consSeq γ s 0 = γ`) and shifting slice-code coordinates by $+1$ (`t3_consSeq γ s (n + 1) = s n`) gives an explicit, choice-free bijection-onto-image $L \times (\mathbb{N} \to L) \hookrightarrow (\mathbb{N} \to L)$ whose left inverse reads index $0$ and indices $n + 1$. Combined with $\lambda = \bigcup_{n < \omega} \kappa_n$ and injective slice rankings $\operatorname{rkSlice}_n : \mathcal{P}(\kappa_n) \hookrightarrow \kappa_{n+1} < \lambda$, this embeds $\mathcal{P}(\lambda) \times \lambda \hookrightarrow {}^\omega\lambda$ inside pure `ZF` + `WO(V_{λ+1})`.
+3. **Sub-Transitive `V_{λ+2}` Bounded Formula Tree (`SubTransSet` & `UP.jonssonFlatM`):**
+   Because $M_2 = V_{\lambda+2}$ is a successor rank segment (not a `ClosedRank` limit segment, since $x \in V_{\lambda+2} \not\Rightarrow \mathcal{P}(x) \in V_{\lambda+2}$), `OneExtendibleChoiceCliffKunenVk.lean` establishes `SubTransSet M` (`TransSet M ∧ ∀ x y, x ∈ M → y ⊆ x → y ∈ M`), under which `UP.isPow`, `UP.isFun`, `UP.isOnto`, `UP.isFlatPairM`, `UP.isBijM`, and `UP.mover3` are all absolute and transfer across $j : M_2 \prec M_2$ via `UP.emb3` and `UP.emb5_st` without ever invoking `IsVModel M_2`.
+4. **Pointwise-`ω` Pullback Kunen Detonation (`t3_jonsson_omega_pullback_false` & `t3_lw493_choice_cliff_kunen_master_kernel`):**
+   Whenever $j(n) = n$ for all $n \in \omega$ and $j(F)(s) = \alpha$ for some $s : \omega \to \operatorname{ran}(j \upharpoonright \lambda)$, pulling back $t(n) := j^{-1}(s(n))$ yields $j(t)(n) = j(t(n)) = s(n)$, so $j(F(t)) = j(F)(j(t)) = j(F)(s) = \alpha$, contradicting $\forall \delta,\ j(\delta) \neq \alpha$ at $\alpha = \kappa_0 = \operatorname{crit}(j)$.

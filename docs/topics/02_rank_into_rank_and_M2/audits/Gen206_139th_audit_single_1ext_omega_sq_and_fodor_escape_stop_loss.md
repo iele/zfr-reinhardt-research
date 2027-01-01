@@ -1,0 +1,4 @@
+# 139th Adversarial Structural Audit (`Gen206_T2`, `LW-627`): Track XXXIV Single `1-ext(κ, H, p)` `V_{σ_O + ω²}` & Fodor/Normal Filter Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtOmegaSqAndFodorEscape` (`map1`/`map2` on `Ord96`) that `σ_O + ω²` cleanly coexists with principal `r₀`-fixed Fodor/normal filters concentrated below `ρ ∅` (`U_fodor_conc`), and (when dropping Fodor/normality) with `r₀`-fixed unbounded tail filters (`U_tail`) on `σ_O`.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave96Gen206T2` in `lean/standalone_cores/Wave96Gen206Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_omega_sq_and_fodor_escapes_track_xxxiv`.

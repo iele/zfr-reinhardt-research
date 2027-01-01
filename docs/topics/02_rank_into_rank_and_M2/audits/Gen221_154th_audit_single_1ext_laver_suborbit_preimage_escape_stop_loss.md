@@ -1,0 +1,4 @@
+# 154th Adversarial Structural Audit (`Gen221_T2`, `LW-672`): Track XLIX Single `1-ext(κ, H, p)` Suborbit, Fixed-Parameter Preimage, & `k`-Shift Endomorphism Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverSuborbitPreimageEscape` (`natShiftOrbit`, `k`-shift equivariance `(r0 x) + k = r0 (x + k)`, and sharpness witness `f_dev` sending `0 ↦ 1` and `1 ↦ 0 ≠ 2`) that all Track XLIX consequences coexist cleanly without contradiction on a pure shift orbit.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave111Gen221T2` in `lean/standalone_cores/Wave111Gen221Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_suborbit_preimage_escapes_track_xlix`.

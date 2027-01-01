@@ -1,0 +1,10 @@
+# Gen-206 (`LW-626`): Single `1-ext(κ, H, p)` Witness `V_{σ_O + ω²} ≺ V_{σ_O + ω²}` & Unconditional Fodor/Normal Filter Refutation on `σ_O` Cliff
+
+- **Wave / Phase**: Wave 96 Gen-206 (Track XXXIV SEAL — **Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRVSigmaOOmegaSqAndFodorCliff.lean` (`1,680` lines, 47th `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `8/8` exported theorems (`4` `Bk.*` + `4` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_forces_VsigmaO_plus_omega_sq_elem`: proves `∀ α ∈ κ, α + ω² ∈ κ` via `p : V_{κ+1} → V_{H+1}` and `CriticalAt p κ`, pushes closure through `p` to get **`σ_O + ω² ∈ H`**, and proves `Ord (σ_O + ω²)`, `IsLimitOrd (σ_O + ω²)`, `app r₀ (σ_O + ω²) = σ_O + ω²`, and **`Elementary (vRank (σ_O + ω²)) (graph (vRank (σ_O + ω²)) (app r₀))`** (`V_{σ_O + ω²} ≺ V_{σ_O + ω²}`)!
+2. `no_1extendible_intI3_with_unbounded_fodor_filter_on_sigmaO` (`⊢ False`): constructs inside pure `ZF` the explicit **Ketonen-orbit regressive index function** `g : σ_O → σ_O` (`g(α) = ∅` for `α ∈ ρ ∅`, and `g(α) = n` for the least `n ∈ ω` with `α ∈ ρ(n+1)` when `ρ ∅ ⊆ α`), proving `ω ∈ ρ ∅`, strict regressiveness `g(α) ∈ α` for all nonzero `α ∈ σ_O`, and fiber boundedness below `ρ(n+1)` (or `ρ ∅`) — unconditionally refuting ANY upward-closed unbounded Fodor/normal filter on `σ_O` (NO `r₀`-fixedness needed, `⊢ False`)!
+3. `oneExtendible_intI3_r0_fixed_fodor_filter_concentrates_below_rho0` & `no_1extendible_intI3_with_r0_fixed_fodor_filter_skipping_below_rho0` (`⊢ False`): combining Theorem 2 with the `r₀`-fixed measure dichotomy on `σ_O`, forces EVERY `r₀`-fixed upward-closed Fodor/normal filter `U ∈ vRank H` on `σ_O` to concentrate strictly below `ρ ∅` (`∃ β₀ ∈ ρ ∅, β₀ ∈ U`).

@@ -1,0 +1,4 @@
+# 108th Structural Audit (`Gen-175`, `LW-534`, Track I STOP-LOSS TRIGGER): Why Even `DC_ω + FinitePrefixPass` Cannot Bridge to `FilterPassingIntI3`
+
+- **Audit Core**: `Wave65Gen175T2` in [`lean/standalone_cores/Wave65Gen175Cores.lean`](../../../../lean/standalone_cores/Wave65Gen175Cores.lean) (185th standalone core; strictly `[]` axioms, `leanchecker` PASS)
+- **Stop-Loss Verdict**: `dc_omega_plus_finite_prefix_does_not_force_limit_pass` proves constructively that a shrinking chain of nonempty witness pools $P_0 \supseteq P_1 \supseteq \cdots$ can admit a full `DC_ω` sequence $f(n) \in P_n$ passing every finite prefix while $\bigcap_n P_n = \emptyset$. Therefore `DC_ω` alone cannot bridge `FirstOrderTR0` / `FinitePrefixPass` to `FilterPassingIntI3` without a **direct-limit / iterability closure** principle. **Track I is cleanly sealed and hands off to Track II (Direct-Limit & Transfinite Iterability Engine).**

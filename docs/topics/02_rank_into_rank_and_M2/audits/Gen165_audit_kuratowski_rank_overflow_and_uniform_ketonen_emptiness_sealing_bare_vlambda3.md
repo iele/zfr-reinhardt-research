@@ -1,0 +1,15 @@
+# Wave 55 Gen-165 (`LW-504`, Role B — 98th Adversarial Structural Audit): Kuratowski $+2$ Rank Overflow, Fixed-Point Trace Collapse `trace j λ λ = ∅`, & Uniform Ketonen Emptiness at $\operatorname{cf}(\lambda) = \omega$ Sealing Bare $V_{\lambda+3} \prec V_{\lambda+3}$
+
+## 1. Audit Verdict (Sealing Rung 0 in 1 Round)
+
+Verified axiom-free (`collectAxioms = []`, `14/14` declarations clean, `leanchecker` PASS) in namespace `Wave55Gen165T2` of [`Wave55Gen165Cores.lean`](../../../../lean/standalone_cores/Wave55Gen165Cores.lean):
+
+1. **Audit 98-A (Kuratowski Graph & Orbit Rank Overflow Inside $V_{\lambda+3}$):**
+   - For $f : V_{\lambda+1} \to V_{\lambda+1}$, Kuratowski pairs $(X, Y) = \{\{X\}, \{X, Y\}\}$ with $\operatorname{rank}(X) = \lambda$ have rank $\lambda + 2$, placing $\operatorname{graph}(V_{\lambda+1}, f)$ at rank $\lambda + 3 \in V_{\lambda+4} \setminus V_{\lambda+3}$ (`kuratowski_graph_escapes_vlambda3`).
+   - Flat subset-pair coding `flatPairSub X Y = ({0} × X) ∪ ({1} × Y) ⊆ V_λ` drops pair rank to $\lambda$ and graph rank to $\lambda + 1 \in V_{\lambda+2} \subseteq V_{\lambda+3}$ (`flat_vs_kuratowski_rank_gap_two`, exact $+2$ rank saving). Moreover, a Kuratowski $\omega$-sequence $\{(n, G_n) : n \in \omega\}$ of rank-$(\lambda+1)$ flat graphs again hits rank $\lambda + 3 \notin V_{\lambda+3}$ (`kuratowski_orbit_seq_escapes_vlambda3`), requiring flat-tagged orbit coding $\bigcup_n (\{n\} \times G_n)$ of rank $\lambda + 1 \in V_{\lambda+2}$ (`flat_orbit_code_fits_vlambda2`) whenever an entire internal Laver orbit must sit inside $V_{\lambda+3}$ as a single element.
+2. **Audit 98-B (Why 1-Extendible Ketonen Descent Stops Dead at Bare $\mathsf{ZF} + V_{\lambda+3} \prec V_{\lambda+3}$):**
+   - Although $\lambda = \sup_{n < \omega} \kappa_n$ satisfies `liftFun λ j_0 Z = app j Z` for all $Z \subseteq \lambda$ by cofinality (`liftFun_agrees_at_cofinal_sup`), $j(\lambda) = \lambda$ forces `trace j λ λ = {α < λ : λ ∈ j(A)} = ∅ ∉ KW λ λ` (`trace_fixed_point_empty_at_lambda`).
+   - Worse, **every uniform ultrafilter on $\lambda$ fails countable completeness at $\operatorname{cf}(\lambda) = \omega$ in pure `ZF`**: partitioning $\lambda$ into the $\omega$-blocks $[\kappa_{n-1}, \kappa_n)$ via block-index map $r : \lambda \to \omega$ and testing $g_n(x) := r(x) - n$ constructs an infinite descending `KRel`-chain unless $U$ concentrates on some bounded $\kappa_n < \lambda$ (`uniform_KW_empty_at_cofinal_omega`).
+   - Finally, the genuine critical-point traces $D_n := \operatorname{trace}(j, \lambda, \kappa_n) \in \mathrm{KW}(\lambda, \lambda)$ concentrate on bounded $\kappa_n < \lambda$ (`crit_trace_bounded_not_uniform`) and shift strictly upward $j(D_n) = D_{n+1}$ (`crit_trace_shifts_upward`) with strictly ascending Ketonen ranks $\rho(D_0) < \rho(D_1) < \cdots$ (`critical_orbit_trace_nonuniform_and_shifted`) rather than descending.
+
+**Hard Seal Decision:** Bare $\mathsf{ZF} + (V_{\lambda+3} \prec V_{\lambda+3})$ is permanently sealed at Rung 0 (`0` follow-up waves); all subsequent waves descend strictly Top-Down from proved `⊢ False` cliffs per [`roadmap.md`](../../../overview/roadmap.md).

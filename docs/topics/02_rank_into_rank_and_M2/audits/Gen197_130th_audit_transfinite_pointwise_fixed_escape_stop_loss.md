@@ -1,0 +1,5 @@
+# 130th Milestone Adversarial Structural Audit (`Gen197_T2`, `LW-600` Milestone): Track XXV Pointwise-Fixed Domain Barrier Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `TransfinitePointwiseFixedEscape` that any non-pointwise-fixed domain (such as `P(κ)` or `V_κ`, which contain `c₀ < κ` moved by `r₀`) still escapes the pointwise-fixed barrier cleanly.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave87Gen197T2` in `lean/standalone_cores/Wave87Gen197Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS):
+  - `TransfinitePointwiseFixedEscape` (`map1` & `map2`): proves `stop_loss_non_pointwise_fixed_domain_escapes_track_xxv` and isolates the 3 exact closure paths (`TrackXXVGapClosurePath`): closing the `P(κ)`/`V_κ` bridge into `γ`, proving `γ` is a strong limit above `V_κ`, or reflecting `V_{ketonenSup κ}` below `κ` via `Extendible(κ)`.

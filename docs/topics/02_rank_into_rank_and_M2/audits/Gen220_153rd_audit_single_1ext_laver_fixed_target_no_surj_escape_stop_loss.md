@@ -1,0 +1,4 @@
+# 153rd Adversarial Structural Audit (`Gen220_T2`, `LW-669`): Track XLVIII Single `1-ext(κ, H, p)` Fixed-Target, No-`ω`-Surjection, & Ternary Shift Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverFixedTargetNoSurjEscape` (`natShiftOrbit` + `constZero` + sharpness witnesses `(fun n => n) 0 = 0` and `P_proj` separating `(0,1,2)` from `(1,2,3)`) that all Track XLVIII consequences coexist cleanly without contradiction on a pure fixedpoint-free shift orbit.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave110Gen220T2` in `lean/standalone_cores/Wave110Gen220Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_fixed_target_no_surj_escapes_track_xlviii`.

@@ -1,0 +1,25 @@
+# Gen-171 (`LW-521`): Pure-`ZF` 1-Extendible Minimal-Rank Trace Cliff, Unconditional Least Internal-$I_3$ Critical-Point Stretch, and `SingletonMinKetonenFiber` Dichotomy Refutation
+
+- **Module**: [`lean/extendible_cliff/OneExtendibleMinKetonenUACliff.lean`](../../../lean/extendible_cliff/OneExtendibleMinKetonenUACliff.lean) (`2,234` lines, 24th `extendible_cliff/` module; `-DwarningAsError=true`, `15/15` public theorems audited strictly within `[propext, Classical.choice, Quot.sound]`, full-DAG `leanchecker --fresh OneExtendibleMinKetonenUACliff` PASS)
+- **Companion Zero-Axiom Core**: `Wave61Gen171T1` in [`lean/standalone_cores/Wave61Gen171Cores.lean`](../../../lean/standalone_cores/Wave61Gen171Cores.lean) (`841` lines, 181st standalone core; `157/157` declarations strictly `[]`, `leanchecker` PASS)
+- **Honest Global Status**: `+0` global open-axiom breakthroughs. Bare `ZF + 1-ext(κ) + TR(κ)` remains **open** (see the companion 104th Audit `LW-522` for the three exact mathematical escape doors).
+
+## 1. Main Verified First-Order `ZF` Theorems (`Bk.ModelsZFAxioms`)
+
+Building on the unconditional canonical Ketonen filter and minimal-rank fiber $\mathcal{M}_0(\kappa)$ established in `Gen-169` (`OneExtendibleCanonicalFilterAndTransfiniteDCCliff.lean`), `OneExtendibleMinKetonenUACliff.lean` compiles the internal Tarski satisfaction relation `IsSatRelM`, function composition `IsCompM`, and internal elementarity `IsIntElemRelM` directly into the `UP IsVModel` framework, obtaining three pure-`ZF` theorems (all lifted to `Bk.ModelsZFAxioms` with zero `AC`, zero `DC`, and zero `UA`):
+
+1. **Full `Elementary` Pushforward (`ModelsZFAxioms.oneExtendible_push_elementary`)**:
+   For any 1-extendible witness $(\kappa, H, p)$ with $p : V_{\kappa+1} \prec V_{H+1}$, $\mathrm{crit}(p) = \kappa$, and any full elementary embedding $q : V_\kappa \prec V_\kappa$, its pushforward $p(q)$ is a full elementary embedding $V_H \prec V_H$.
+2. **Unconditional Least Internal-$I_3$ Critical-Point Stretch (`ModelsZFAxioms.oneExtendible_least_intI3_crit_stretches_kappa`)**:
+   With **zero** `UA` and **zero** trace-rank hypotheses: if $c_{\min} \in \kappa$ is the least ordinal moved by some internal elementary embedding $q : V_\kappa \prec_{\mathrm{int}} V_\kappa$, and $q_0$ witnesses $q_0(c_{\min}) \ne c_{\min}$, then pushing $q_0$ across **any** 1-extendible witness $p$ **must stretch $\kappa$**:
+   $$p(q_0)(\kappa) \ne \kappa \qquad\text{and}\qquad \mathrm{movedSet}(q_0, \kappa) \in \mathrm{trace}(p, \kappa, \kappa).$$
+   *Proof mechanism*: If $p(q_0)(\kappa) = \kappa$, then elementarity of $p(q_0) : V_H \prec V_H$ preserves the `IsVModel`-definable predicate "least ordinal in $\kappa$ moved by some `IsIntElem (vRank κ)`", forcing $p(q_0)(c_{\min}) = c_{\min}$. Since $p(q_0)$ agrees with $q_0$ on $V_\kappa$, this gives $q_0(c_{\min}) = c_{\min}$, contradiction.
+3. **Pure-`ZF` Minimal-Rank Trace Local Cliff (`ModelsZFAxioms.no_1extendible_minRankTrace_intElem_movedSet_in_ideal`)**:
+   If $\mathrm{trace}(p, \kappa, \kappa) \in \mathcal{M}_0(\kappa)$ (the 1-extendible trace lands in the minimal-rank Ketonen fiber), then there is **no** non-trivial internal elementary embedding $q : V_\kappa \prec_{\mathrm{int}} V_\kappa$ with $\mathrm{movedSet}(q, \kappa) \in \mathcal{I}_{\mathrm{can}}(\kappa)$ (`⊢ False`).
+   *Proof mechanism*: Any such $q$ makes the definable ideal-avoidance pool $X_{\mathrm{id}} = \{y \in \kappa : \exists t \in V_{\kappa+1},\, \mathrm{IsIntElem}(V_\kappa, t) \land (\kappa \setminus \mathrm{movedSet}(t, \kappa)) \in \mathcal{F}_{\mathrm{can}}(\kappa) \land t(y) \ne y\}$ nonempty. Picking $x_0 = \min X_{\mathrm{id}}$ and a witness $q_0$, the assumption $\mathrm{trace}(p, \kappa, \kappa) \in \mathcal{M}_0(\kappa)$ forces $\kappa \setminus \mathrm{movedSet}(q_0, \kappa) \in \mathrm{trace}(p, \kappa, \kappa)$, hence $p(q_0)(\kappa) = \kappa$. Since $p(q_0)$ also fixes $\mathcal{F}_{\mathrm{can}}(\kappa)$ by canonical invariance, elementarity of $p(q_0)$ fixes $x_0 = \min X_{\mathrm{id}}$, contradicting $q_0(x_0) \ne x_0$.
+4. **Dichotomy Refutation of Local Ketonen `UA` (`ModelsZFAxioms.oneExtendible_dichotomy_forces_non_ua_of_not_ideal` & `oneExtendible_dichotomy_refutes_singletonMinFiber_of_not_ideal`)**:
+   Coupling `Gen-169`'s unconditional self-lift dichotomy with the non-ideal condition $\forall N \in \omega,\, \mathrm{movedSet}(\mathrm{selfLiftFixed}(\kappa, q, N), \kappa) \notin \mathcal{I}_{\mathrm{can}}(\kappa)$ directly yields $|\mathcal{M}_0(\kappa)| \ge 2$ and refutes `SingletonMinKetonenFiber κ` (`⊢ False`).
+
+## 2. Structural Takeaway
+
+The blade cuts cleanly into the combined hypothesis `1-ext(κ) + minRankTrace + movedSet ∈ I_can(κ)` and forces the least internal-$I_3$ critical point to be stretched by every 1-extendible trace, but does **not** refute bare `1-ext(κ) + TR(κ)` because neither $\mathrm{trace}(p,\kappa,\kappa) \in \mathcal{M}_0(\kappa)$ nor non-emptiness of $X_{\mathrm{id}}$ is forced by `1-ext(κ) + TR(κ)` alone.

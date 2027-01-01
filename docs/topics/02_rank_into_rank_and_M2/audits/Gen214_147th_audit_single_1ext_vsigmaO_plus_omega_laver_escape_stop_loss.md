@@ -1,0 +1,4 @@
+# 147th Adversarial Structural Audit (`Gen214_T2`, `LW-651`): Track XLII Single `1-ext(κ, H, p)` Limit-Rank `V_{σ_O + ω}` Laver Tower Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtVSigmaOPlusOmegaLaverEscape` (`concreteUnifiedTower` on `Nat`) that unified 3-layer limit-rank Laver conjugation, aperiodicity, non-fixedness, and adjacent non-commutativity coexist cleanly without global contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave104Gen214T2` in `lean/standalone_cores/Wave104Gen214Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_vsigmaO_plus_omega_laver_escapes_track_xlii`.

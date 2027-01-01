@@ -1,0 +1,10 @@
+# Gen-208 (`LW-632`): Single `1-ext(κ, H, p)` Witness `r₀`-Fixed Function Range / Fixed-Point Dichotomy & `r₀`-Fixed `ω`-Coloring No-Fresh-Color-in-Interval Rigidity Cliff
+
+- **Wave / Phase**: Wave 98 Gen-208 (Track XXXVI SEAL — **Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRSigmaOFixedFnAndColoringCliff.lean` (`1,056` lines, 49th `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `14/14` exported theorems (`7` `Bk.*` + `7` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_r0_fixed_fn_range_dichotomy` & `no_1extendible_intI3_with_r0_fixed_fn_into_interval` (`⊢ False`): for ANY `r₀`-fixed `f : σ_O → σ_O` in `vRank H`, its range `Ran(f) := repl σ_O (app f)` is `r₀`-fixed and satisfies **`un (Ran(f)) ∈ ρ ∅ ∨ un (Ran(f)) = σ_O`**; in particular NO `r₀`-fixed `f : σ_O → σ_O` can map all of `σ_O` into `[ρ ∅, σ_O)` (`⊢ False`).
+2. `oneExtendible_intI3_r0_fixed_fn_fixpoints_dichotomy`, `oneExtendible_intI3_r0_fixed_fn_fixpoint_in_interval_hits_below_and_is_cofinal`, & `no_1extendible_intI3_with_r0_fixed_fn_fixpoints_only_in_interval` (`⊢ False`): `Fix(f) := sep σ_O (fun α => app f α = α)` satisfies **`un (Fix(f)) ∈ ρ ∅ ∨ un (Fix(f)) = σ_O`**, and any `r₀`-fixed `f` with a fixed point in `[ρ ∅, σ_O)` MUST ALSO have a fixed point strictly below `ρ ∅` and cofinally many fixed points in `σ_O` (`⊢ False` if none below `ρ ∅`).
+3. `oneExtendible_intI3_r0_fixed_omega_coloring_rigidity` & `no_1extendible_intI3_with_r0_fixed_omega_coloring_fresh_color_in_interval` (`⊢ False`): for ANY `r₀`-fixed `ω`-coloring `col : σ_O → ω` in `vRank H`, every color `k ∈ ω` that appears anywhere in `[ρ ∅, σ_O)` MUST ALREADY appear strictly below `ρ ∅` AND recur cofinally in `σ_O`; NO `r₀`-fixed `ω`-coloring can introduce a fresh color in `[ρ ∅, σ_O)` (`⊢ False`).

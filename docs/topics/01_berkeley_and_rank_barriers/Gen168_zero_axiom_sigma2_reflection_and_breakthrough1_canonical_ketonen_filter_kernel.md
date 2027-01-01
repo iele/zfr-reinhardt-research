@@ -1,0 +1,6 @@
+# Wave 58 Gen-168 (`LW-514`, Role C): Constructive Zero-Axiom $\Sigma_2$-Reflection Kernel & Breakthrough Discovery I Witness-Free Canonical Ketonen Filter $\mathcal{F}_{\mathrm{can}} = \bigcap \mathcal{M}_0$ Auto-Invariance
+
+Verified with `collectAxioms = []` (`423` lines, `50/50` declarations `bad=0`, `leanchecker` PASS) in namespace `Wave58Gen168T3` of [`Wave58Gen168Cores.lean`](../../../lean/standalone_cores/Wave58Gen168Cores.lean):
+
+- **`t3_choiceless_sigma2_reflection_via_least_witness_sup` & `t3_extendible_le_least_rbc_contradiction`:** Pure zero-Choice constructive kernels for `supBelow` least-counterexample bounding and the Rung 3 `κ ≤ λ_min` cross-axis contradiction.
+- **Breakthrough Discovery I Kernel (`t3_canonical_filter_auto_invariant` & `t3_e0_flip_fixes_fcan_moves_all`):** Proves with zero axioms (`propext`-free, `funext`-free) that the minimum-rank fiber intersection $\mathcal{F}_{\mathrm{can}} = \bigcap \mathcal{M}_0$ is a proper filter automatically invariant (`F_can (lift_q A) ↔ F_can A`) under **every** rank-preserving permutation $S$ of the ultrafilter pool—even in an explicit 2-ultrafilter `E_0`-flip model `(u1Flip, u2Flip)` where $S$ moves **every** individual ultrafilter in $\mathcal{M}_0$!

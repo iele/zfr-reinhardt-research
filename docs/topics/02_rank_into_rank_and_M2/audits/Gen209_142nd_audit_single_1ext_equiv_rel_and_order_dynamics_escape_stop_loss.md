@@ -1,0 +1,4 @@
+# 142nd Adversarial Structural Audit (`Gen209_T2`, `LW-636`): Track XXXVII Single `1-ext(κ, H, p)` Equivalence-Relation & Order-Dynamics Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtEquivRelAndOrderDynamicsEscape` (`map1`/`map2` on `Ord99`) that `r₀`-fixed regressive maps hitting both below `ρ ∅` and cofinally in `σ_O` (`f_reg_all`) coexist cleanly, and dropping `r₀`-fixedness immediately allows `f_reg_only_interval` regressive only at `orbit 0` (sharpness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave99Gen209T2` in `lean/standalone_cores/Wave99Gen209Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_equiv_rel_and_order_dynamics_escapes_track_xxxvii`.

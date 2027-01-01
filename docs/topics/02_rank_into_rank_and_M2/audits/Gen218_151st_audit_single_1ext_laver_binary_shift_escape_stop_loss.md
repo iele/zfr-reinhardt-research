@@ -1,0 +1,4 @@
+# 151st Adversarial Structural Audit (`Gen218_T2`, `LW-663`): Track XLVI Single `1-ext(κ, H, p)` Binary Shift-Indiscernibility & Well-Founded Descent Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverBinaryShiftEscape` (`natShiftOrbit` + ascending well-founded `Nat.lt`) that binary shift-indiscernibility and no-wellfounded-descent coexist cleanly without contradiction, and dropping `r₀`-fixedness immediately allows `P_nonfixed` separating `(0, 1)` from `(1, 2)` (sharpness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave108Gen218T2` in `lean/standalone_cores/Wave108Gen218Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_binary_shift_escapes_track_xlvi`.

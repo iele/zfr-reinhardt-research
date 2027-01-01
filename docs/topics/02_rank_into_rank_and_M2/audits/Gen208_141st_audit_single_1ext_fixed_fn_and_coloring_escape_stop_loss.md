@@ -1,0 +1,4 @@
+# 141st Adversarial Structural Audit (`Gen208_T2`, `LW-633`): Track XXXVI Single `1-ext(κ, H, p)` Fixed-Function & Coloring Rigidity Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtFixedFnAndColoringEscape` (`map1`/`map2` on `Ord98`) that `r₀`-fixed functions bounded below `ρ ∅` (`f_const_below`) and `r₀`-fixed `ω`-colorings obeying the no-fresh-color law (`col_fixed`) coexist cleanly without contradiction, and dropping `r₀`-fixedness immediately allows `col_nonfixed` introducing fresh color `1` ONLY at `orbit 0` (sharpness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave98Gen208T2` in `lean/standalone_cores/Wave98Gen208Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_fixed_fn_and_coloring_escapes_track_xxxvi`.

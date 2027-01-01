@@ -1,0 +1,4 @@
+# 159th Adversarial Structural Audit (`Gen226_T2`, `LW-687`): Track LIV Single `1-ext(κ, H, p)` Rank-Bounded Subset Collapse & No `r₀`-Fixed `ω`-Cofinal Sequence Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverNoFixedCofinalSeqEscape` (`critLayerTower` on `Nat` with `const_zero_equivariant` and non-fixed cofinal sharpness witness `s_cof i := i + 1`) that bounded `r₀`-equivariant function collapse and trapping of all `r₀`-fixed `ω`-sequences in `layer 0` coexist cleanly without contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave116Gen226T2` in `lean/standalone_cores/Wave116Gen226Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_no_fixed_cofinal_seq_escapes_track_liv`.

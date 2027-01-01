@@ -1,0 +1,10 @@
+# Wave 57 Gen-167 (`LW-510`, Role B — HISTORIC CENTENNIAL 100TH ADVERSARIAL STRUCTURAL AUDIT): The Exact `2 × 2` Cover-Invariance vs. Cardinality Razor Matrix & Complete Axis-A Boundary Seal
+
+## 1. Centennial 100th Audit Milestone (`Wave57Gen167T2`, `135/135` Declarations `collectAxioms = []`)
+
+Verified axiom-free (`715` lines, `135` declarations, `BAD=0`, `leanchecker` PASS) in [`Wave57Gen167Cores.lean`](../../../../lean/standalone_cores/Wave57Gen167Cores.lean):
+
+- **Cell (1, 1) — Sub-`crit` / Countable Cover + Periodic Invariance $j^n[Y] = Y$ (`⊢ False` in `ZF`):** `periodic_ord_cover_below_crit_collapses_pointwise` and `countable_periodic_ord_cover_collapses_pointwise` prove constructively on well-founded strict linear orders `WFOrd` that periodic set-invariance forces 1-step pointwise fixity across all $y \in Y$.
+- **Cell (1, 2) — Countable Cover + Forward Invariance $j[Y_+] \subseteq Y_+$ (`SURVIVES in ZFR & rBC`):** `forward_orbit_cover_escapes_pointwise_fixity` proves that `critMover κ` gives every $y \ge \kappa$ a countable forward orbit $Y_+$ with $j[Y_+] \subseteq Y_+$ and infinite self-overlap while moving **every** element of $Y_+$ and omitting $y$ from $j[Y_+]$.
+- **Cell (2, 1) — Fixed-Ceiling Large Cover $|Y| \ge V_\delta$ ($\lambda \ge \delta > \operatorname{crit}(j)$) + Exact Invariance $j[Y_\lambda] = Y_\lambda$ (`SURVIVES` — Goldberg July 2026 `CoverExact.pdf` Threshold):** `large_cover_at_fixed_ceiling_escapes` and `ceilMover_hull_eq_fixed_ceiling` construct exact invariant covers at fixed ceiling $\lambda$ that move sub-ceiling critical ordinals.
+- **Centennial Master Seal (`centennial_100th_audit_axis_a_complete_boundary_seal`):** Combines the 7-level Axis-A downward chain (`ExactFix → CofinalFix → TailPred / CofinalWindow → InfiniteOverlap → OrbitReturn → CoarseProximity`) with the simultaneous `critTower κ m` realization of both half-step relaxations (`∀ K < ω, ∃ q_K` and `∀ y, ∃ Y_+ ∋ y, q[Y_+] ⊆ Y_+`), **officially and permanently sealing Axis A right at the `ZFR` survival wall**.

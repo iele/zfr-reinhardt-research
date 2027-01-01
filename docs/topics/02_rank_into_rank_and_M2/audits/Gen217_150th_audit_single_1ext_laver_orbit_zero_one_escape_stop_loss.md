@@ -1,0 +1,4 @@
+# Historic 150th Adversarial Structural Audit Milestone (`Gen217_T2`, `LW-660`): Track XLV Single `1-ext(κ, H, p)` Laver Orbit 0-1 Indiscernibility Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverOrbitZeroOneEscape` (`natOrbit`) that the exact 0-1 indiscernibility law, `ω`-coloring monochromaticity, and impossibility of `r₀`-fixed injections into `ω` coexist cleanly without contradiction, and dropping `r₀`-fixedness immediately restores the identity injection `col_id := id` into `ω` (confirming sharpness of `r₀`-fixedness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave107Gen217T2` in `lean/standalone_cores/Wave107Gen217Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_orbit_zero_one_escapes_track_xlv`.

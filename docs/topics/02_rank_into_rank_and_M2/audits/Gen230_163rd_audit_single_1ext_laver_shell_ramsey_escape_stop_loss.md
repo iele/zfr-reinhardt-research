@@ -1,0 +1,4 @@
+# 163rd Adversarial Structural Audit (`Gen230_T2`, `LW-699`, Sextuple Mega-Milestone): Track LVIII Single `1-ext(κ, H, p)` Shell & Interval Ramsey Bipartition Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverShellRamseyEscape` (`natShellTower` + non-elementary bipartition sharpness witness `X_zero = {1}` missing shell 1 & `Y_rest = {y ≠ 1}` missing shell 0) that the prime-filter / Ramsey bipartition dichotomy coexists cleanly without contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave120Gen230T2` in `lean/standalone_cores/Wave120Gen230Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_shell_ramsey_escapes_track_lviii`.

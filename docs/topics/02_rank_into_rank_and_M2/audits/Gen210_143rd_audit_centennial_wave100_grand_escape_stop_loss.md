@@ -1,0 +1,4 @@
+# 143rd Adversarial Structural Audit (`Gen210_T2`, `LW-639`): Track XXXVIII Centennial Wave 100 Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtCentennialGrandEscape` (`map1`/`map2` on `Ord100`) that the entire `V_{σ_O + ω²}` tower, explicit disjoint clubs `C_even100 ∩ C_odd100 = ∅`, and `r₀`-fixed pair-colorings (`P_const`) coexist cleanly without contradiction, and dropping `r₀`-fixedness immediately allows `P_nonfixed` with upward `1`-homogeneous anchors only in `[ρ ∅, σ_O)` (sharpness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave100Gen210T2` in `lean/standalone_cores/Wave100Gen210Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_centennial_grand_escapes_track_xxxviii`.

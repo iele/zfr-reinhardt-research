@@ -1,0 +1,4 @@
+# 140th Adversarial Structural Audit Milestone (`Gen207_T2`, `LW-630`): Track XXXV Single `1-ext(κ, H, p)` Disjoint Clubs & Subset Dichotomy Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtClubAndSubsetDichotomyEscape` (`map1`/`map2` on `Ord97`) that explicit disjoint clubs `C_even97 ∩ C_odd97 = ∅` and an `r₀`-fixed subset `A_pen` hitting below `ρ ∅` and cofinal in `σ_O` coexist cleanly without contradiction, and dropping `r₀`-fixedness immediately allows `A_nonfixed = {orbit 0} ⊆ [ρ ∅, σ_O)` (sharpness).
+- **Lean 4 Zero-Axiom Witnesses**: `Wave97Gen207T2` in `lean/standalone_cores/Wave97Gen207Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_club_and_subset_dichotomy_escapes_track_xxxv`.

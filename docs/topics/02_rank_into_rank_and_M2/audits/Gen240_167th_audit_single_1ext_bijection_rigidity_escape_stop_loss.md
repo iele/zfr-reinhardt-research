@@ -1,0 +1,3 @@
+# 167th Adversarial Structural Audit (`Wave124Gen240T2`, `LW-717`): Track LXVIII Single `1-ext(κ, H, p)` Bijection/Injection Fixpoint Reflection Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while `Single1ExtBijectionRigidityEscape` in `Wave124Gen240Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS) constructively witnesses that `id : Nat → Nat` preserves and reflects `Fix(r0Crit) = {0}` and non-equivariant `f_swap` sends annulus `1` to fixpoint `0` (sharpness).

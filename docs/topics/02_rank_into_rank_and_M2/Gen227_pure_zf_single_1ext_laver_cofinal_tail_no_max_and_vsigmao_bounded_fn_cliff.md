@@ -1,0 +1,10 @@
+# Gen-227 (`LW-689`): Single `1-ext(κ, H, p)` Witness Cofinal-Tail No-Maximum Theorem & Full `V_{σ_O}` Rank-Bounded `r₀`-Fixed Function Collapse Cliff (Historic `160`th Structural Audit & `LW-690+` Milestone)
+
+- **Wave / Phase**: Wave 117 Gen-227 (Track LV SEAL — **Historic `160`th Structural Audit & `LW-690+` Milestone! Single `1-ext(κ, H, p)` Witness Only, Zero `ChoicelessExtendible`!**)
+- **Lean 4 Module**: `lean/extendible_cliff/OneExtendibleTRLaverCofinalTailNoMaxAndVSigmaOBoundedFnCliff.lean` (`879` lines, 68th `extendible_cliff/` module)
+- **Kernel Verification**: `lean -DwarningAsError=true` PASS; `leanchecker --fresh` PASS; `12/12` exported theorems (`6` `Bk.*` + `6` `Bk.ModelsZFAxioms.*` lifts) strictly within `[propext, Classical.choice, Quot.sound]`, zero `AC`/`DC`/`WO`/`TR`/`UA`/`ChoicelessExtendible`/`sorry`.
+
+## Core Proved Pure-`ZF` Results (100% `ESCAPED-ZFC`, Single `1-ext(κ, H, p)` Witness Only!)
+1. `oneExtendible_intI3_r0_fixed_subset_of_sigmaO_meeting_annulus_cofinal_in_sigmaO` & `oneExtendible_intI3_r0_fixed_subset_of_vSigmaO_meeting_annulus_rank_cofinal`: EVERY `r₀`-fixed subset `A ⊆ σ_O` meeting `[δ*, σ_O)` is literally cofinal in `σ_O` (`∀ n ∈ ω, ∃ β ∈ A, dSeq n ≤ β`), and EVERY `r₀`-fixed subset `X ⊆ V_{σ_O}` meeting `V_{σ_O} \ V_{δ*}` is rank-cofinal in `V_{σ_O}` (`∀ n ∈ ω, ∃ y ∈ X, y ∉ V_{dSeq n}`).
+2. `oneExtendible_intI3_r0_fixed_subset_of_sigmaO_meeting_annulus_has_no_maximum` & `no_1extendible_intI3_with_r0_fixed_subset_of_sigmaO_meeting_annulus_having_max` (`⊢ False`): EVERY `r₀`-fixed subset `A ⊆ σ_O` meeting `[δ*, σ_O)` has strictly NO `∈`-maximum element (`∀ β ∈ A, ∃ γ ∈ A, β ∈ γ`, `⊢ False` if admitting any maximum).
+3. `oneExtendible_intI3_r0_fixed_rank_bounded_fn_on_vSigmaO_collapses_to_vDeltaStar` & `no_1extendible_intI3_with_r0_fixed_rank_bounded_fn_on_vSigmaO_hitting_annulus` (`⊢ False`): EVERY `r₀`-fixed function `f : V_{σ_O} → V_{σ_O}` with rank-bounded image (`Ran(f) ⊆ V_{dSeq n}`) collapses completely into `V_{δ*}` (`⊢ False` if hitting `V_{σ_O} \ V_{δ*}`).

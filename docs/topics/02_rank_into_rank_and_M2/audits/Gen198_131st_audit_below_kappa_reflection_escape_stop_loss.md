@@ -1,0 +1,4 @@
+# 131st Adversarial Structural Audit (`Gen198_T2`, `LW-603`): Track XXVI Below-`κ` Reflection Stop-Loss & `Π_2` Non-Reflection Gate
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `BelowKappaReflectionEscape` (`map1`, `map2`) that `ChoicelessExtendible` is `Π_2`-unbounded and does not reflect to `ξ₀ < κ`, allowing `ξ₀` to terminate the descent as a non-extendible least witness.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave88Gen198T2` in `lean/standalone_cores/Wave88Gen198Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_non_extendible_reflected_witness_escapes_track_xxvi` & `pi2_reflection_gate_blocks_extendible`.

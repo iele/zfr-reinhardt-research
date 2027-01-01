@@ -1,0 +1,4 @@
+# 157th Adversarial Structural Audit (`Gen224_T2`, `LW-681`): Track LII Single `1-ext(κ, H, p)` No-Period, Order-Preservation, & No-Retract Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverNoPeriodOrderPresEscape` (`natStrictOrbit` + non-equivariant sharpness witnesses `f_inv` nontrivial involution and `f_ret` base-collapsing retract) that all Track LII consequences coexist cleanly without contradiction on a strict shift orbit.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave114Gen224T2` in `lean/standalone_cores/Wave114Gen224Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_no_period_order_pres_escapes_track_lii`.

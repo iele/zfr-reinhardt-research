@@ -1,0 +1,5 @@
+# 125th Milestone Adversarial Structural Audit (`Gen192_T2`, `LW-585`): Track XX `V_{λ₁+ω}` & Non-`r₀`-Fixed Surjection Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `TransfiniteRankNoFixedSurj` that a non-`r₀`-fixed surjection/choice function (shifted along `n ↦ n + 1` by `r₀`) or choiceless `ZF` escapes cleanly.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave82Gen192T2` in `lean/standalone_cores/Wave82Gen192Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS):
+  - `TransfiniteRankNoFixedSurj` (`map1` & `map2`): proves `stop_loss_nonfixed_surj_and_transfinite_limit_escape_track_xx`, isolating the exact remaining gap: closing bare `ZF + Extendible(κ) + IsIntElem(V_κ, q)` requires removing `r₀`-fixedness completely (either refuting in pure `ZF` with zero surjection/choice on `V_{λ₁+1}`, or tying `λ₁ + ω` back to `κ`-extendibility / `TR(κ)`).

@@ -1,0 +1,4 @@
+# 112th Structural Audit (`Gen-179`, `LW-546`, Phase B STOP-LOSS GATE): Moved-Parameter & External-Predicate Escapes from Suzuki Non-Definability
+
+- **Audit Core**: `Wave69Gen179T2` in [`lean/standalone_cores/Wave69Gen179Cores.lean`](../../../../lean/standalone_cores/Wave69Gen179Cores.lean) (189th standalone core; strictly `[]` axioms across `map₁` and `map₂`, `leanchecker` PASS)
+- **Stop-Loss Verdict**: Both `moved_parameter_escapes_suzuki_non_definability` (definability from a moved parameter `j a ≠ a` preserves base elementarity and critical point) and `external_predicate_expansion_escapes_suzuki` (adding `j` as an external predicate `(M, ∈, j)` / `L(V_{λ+1})[j]`) bypass Suzuki's theorem constructively in `[]` axioms (`track_vi_stop_loss_gate_calibrated`), calibrating why bare `ZF + (V_{λ+2} ≺ V_{λ+2})` and `ZFR` survive Suzuki non-definability and sealing Phase B cleanly.

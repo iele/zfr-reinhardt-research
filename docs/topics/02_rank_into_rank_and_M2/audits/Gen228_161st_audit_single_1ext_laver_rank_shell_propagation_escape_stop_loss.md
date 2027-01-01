@@ -1,0 +1,4 @@
+# 161st Adversarial Structural Audit (`Gen228_T2`, `LW-693`): Track LVI Single `1-ext(κ, H, p)` Rank-Shell Propagation & No-Top-Shell Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverRankShellPropagationEscape` (`critLayerTower` on `Nat` where `shell n = {n + 1}`, plus non-closed singleton sharpness witness `{1}` hitting `shell 0` while missing `shell 1`) that rank-shell propagation and no-top-shell coexist cleanly without contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave118Gen228T2` in `lean/standalone_cores/Wave118Gen228Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_rank_shell_propagation_escapes_track_lvi`.

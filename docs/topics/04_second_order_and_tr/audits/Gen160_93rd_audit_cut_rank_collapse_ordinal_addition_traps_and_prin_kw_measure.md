@@ -1,0 +1,25 @@
+# Wave 52 Gen-160 — 93rd Structural Audit Report (`LW-489`, Role B)
+
+- **Release:** `v2.55.0-gen160` (**Historic `Gen-160` / 250th Lean 4 Module / `211,117` Verified Lines / 93rd Structural Audit**)
+- **Audited Target:** `docs/topics/04_second_order_and_tr/one_extendible_totally_reinhardt_boundaries.md` Theorem 1(1) lower bound (line 37) and `lean/upstream_berkeley_base/Ketonen.lean` lines 81–108 (`mem_KW_of_measure`, `trace_mem_KW`).
+- **Zero-Axiom Kernel Verification:** Namespace `Wave52Gen160T2` in [`lean/standalone_cores/Wave52Gen160Cores.lean`](../../../../lean/standalone_cores/Wave52Gen160Cores.lean) (`cut_restriction_exact`, `ordAdd_right_absorbs`, `ordAdd_left_not_injective`, `sqLt_irrefl`, `sqLt_mono_left`, `sqLt_mono_right`, `sqLt_mono_nondec_strict`, `prin_eval_measure_strict`, `top_level_bound_vacuous`, `gen160_roleB_master_synthesis` — `0` axioms `[]`, `leanchecker` **PASS**).
+
+## 1. Cut-Rank Collapse Target-Height Subtlety in Baseline Line 37
+
+- **Line-Pinned Prose Statement:** Line 37 of `one_extendible_totally_reinhardt_boundaries.md` argues:
+  > *"Because the rank collapse of $R \cap (V_\xi \times V_\xi)$ lies in $V_\kappa$, '$f_R(\xi) = \operatorname{otp}(R \cap (V_\xi \times V_\xi))$' transfers along $p : V_{\kappa+1} \prec V_{H+1}$; since $p \upharpoonright V_\kappa = \mathrm{id}$ gives $p(R) \cap (V_\kappa \times V_\kappa) = R$, we get $p(f_R)(\kappa) = \alpha$..."*
+- **Audit Finding:**
+  1. At domain cuts $\xi < \kappa$ inside $M = V_{\kappa+1}$, $Z \cap V_\xi \in V_\kappa$, so `cκ.rank_mem_vRank` places the collapse witness $\pi_\xi \in V_\kappa \subseteq V_{\kappa+1}$ with height $\alpha_\xi \in \kappa$.
+  2. At the **target evaluation point $\xi = \kappa < H$** inside $N = V_{H+1}$, however, the collapse witness $\pi_\kappa$ on $Z \subseteq V_\kappa$ does **not** lie in $V_\kappa$ when $\alpha \ge \kappa$ (e.g., $\kappa \le \alpha < \Theta(V_\kappa)$)! Instead, it lies in **$V_H \subseteq V_{H+1}$ specifically because $c_H : \mathrm{ClosedRank}(H)$** (`cH.no_surj_vRank` forces $\alpha < \Theta(V_\kappa) \le H$ — indeed $\alpha \in H$ — and `cH.rank_mem_vRank` on $Z \in V_{\kappa+1} \subseteq V_H$ places $\pi_\kappa \in V_H \subseteq V_{H+1}$).
+  3. Meanwhile, $p \upharpoonright V_\kappa = \mathrm{id}$ fixes every $x, y \in Z \subseteq V_\kappa$ and ordered pair $\langle x, y \rangle \in V_\kappa$, so $p(Z) \cap V_\kappa = Z$ and $\langle x, y \rangle \in p(R) \iff \langle x, y \rangle \in R$ hold identically (`Wave52Gen160T2.cut_restriction_exact`), and `OneExtendibleKetonenThetaVkLowerBound.oneExtendible_cutRankFun_push_eval` closes $p(f_{\mathrm{cut}})(\kappa) = \beta$ without gaps via `IsCutCollapseMapM` and `isOntoOrdMap_unique`.
+
+## 2. Ordinal-Addition Absorption Traps vs. Gödel Square Pairing `(max, lex)`
+
+- **Trap 2a — Right-Addition Absorption (`ordAdd_right_absorbs`):** Defining $g_\beta(\xi) := f_\beta(\xi) + \xi$ makes $g_\beta$ strictly increasing in $\xi$, **but right-addition by a limit ordinal absorbs finite/sub-$\kappa$ left-coordinate differences** ($1 + \omega = 2 + \omega = \omega$, `ordAdd (false, 1) (true, 0) = ordAdd (false, 2) (true, 0)`), which forced line 37 to pre-multiply by $\kappa$ ($\alpha := \kappa \cdot \gamma < \Theta(V_\kappa)$).
+- **Trap 2b — Left-Addition Non-Injectivity (`ordAdd_left_not_injective`):** Flipping the order to $g_\beta(\xi) := \xi + f_\beta(\xi)$ separates $\kappa + \beta_1 < \kappa + \beta_2$ at $\xi = \kappa$, **but destroys strict monotonicity and injectivity in $\xi$** ($0 + \omega = 1 + \omega = \omega$ when $f_\beta$ is constant $\omega$, `ordAdd (false, 0) (true, 0) = ordAdd (false, 1) (true, 0)`), invalidating regressive inversion $h(g_2(\xi)) = g_1(\xi)$.
+- **Square-Order Elimination (`sqLt` / `sqPair`):** Gödel's $(\max, \mathrm{lex})$ square order (`sqLt` / `Bk.sqPair`) is simultaneously strictly increasing in **both** coordinates (`sqLt_mono_left`, `sqLt_mono_right`, `sqLt_mono_nondec_strict`) and injective (`Bk.sqPair_inj`), eliminating ordinal multiplication $\kappa \cdot \gamma$ and ordinal addition altogether. Even more sharply, in `OneExtendibleKetonenThetaVkLowerBound.lean`, `sqPair_inj` guarantees injectivity of $\xi \mapsto \mathrm{sqPair}(f_\beta(\xi), \xi)$ on $\kappa$ **without even needing nondecreasingness of $f_\beta$**!
+
+## 3. Principal & Trace `KW` Measure Verification (`Ketonen.lean:81–108`)
+
+- In `Ketonen.lean` lines 81–91 (`mem_KW_of_measure`), $\mathrm{prin}(\zeta, \xi) := \{A \subseteq \zeta \mid \xi \in A\}$ ($\xi \in \zeta \in \kappa$) satisfies `WFOn (funcs ζ κ) (fRel ζ (prin ζ ξ))` and the lower-level bound $\forall f \in \mathrm{funcs}(\zeta, \kappa),\; m(f) \in \kappa$ via the definable evaluation measure $m(f) := f(\xi) \in \kappa$ (`prin_eval_measure_strict`, `Bk.prin_mem_KW`).
+- In `Ketonen.lean` lines 95–108 (`trace_mem_KW`), $\mathrm{trace}(p, \kappa, \eta) \in \mathrm{KW}(\kappa, \kappa)$ holds for **every** $\eta \in H = p(\kappa)$ (whether $\eta < \kappa$ or $\eta \ge \kappa$), with the lower-level rank clause $\kappa \in \kappa \to \cdots$ vacuously discharged (`top_level_bound_vacuous`, `Bk.oneExtendible_trace_mem_KW`).

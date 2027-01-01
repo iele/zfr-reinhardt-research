@@ -1,0 +1,4 @@
+# 136th Adversarial Structural Audit (`Gen203_T2`, `LW-618`): Track XXXI Single `1-ext(κ, H, p)` All-`n` `V_{σ_O + n}` & Measure Dichotomy Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtAllNatVSigmaOAndMeasureEscape` (`map1`/`map2` on `Ord93`) that the entire fixed `σ_O + n` tower (including `n = 3`) cleanly coexists with `r₀`-fixed measures hitting below `ρ ∅`, `r₀`-fixed self-embeddings with critical point below `ρ ∅`, and (when dropping `r₀`-fixedness) measures and self-embeddings anchored at `ρ ∅`.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave93Gen203T2` in `lean/standalone_cores/Wave93Gen203Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_all_nat_vsigmaO_and_measure_escapes_track_xxxi`.

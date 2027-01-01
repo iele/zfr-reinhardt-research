@@ -1,0 +1,4 @@
+# 144th Adversarial Structural Audit (`Gen211_T2`, `LW-642`): Track XXXIX Single `1-ext(κ, H, p)` Laver Self-Application Tower Stop-Loss
+
+- **Verdict**: **`ESCAPED-ZFC` / STOP-LOSS CALIBRATED (`+0` global open-axiom refutation)**. Refuted in all 4 `ZFC` calibration families (including `ZFC + I_0(λ)`), while proving via concrete zero-axiom witness `Single1ExtLaverSelfAppAboveKappaEscape` (`eMap n` on `Ord101` satisfying the exact Laver conjugation law `map1 (eMap n x) = eMap (n + 1) (map1 x)`) that an infinite pairwise-distinct Laver self-application tower with strictly ascending above-`κ` critical points escapes cleanly without global contradiction.
+- **Lean 4 Zero-Axiom Witnesses**: `Wave101Gen211T2` in `lean/standalone_cores/Wave101Gen211Cores.lean` (`[]` axioms across `map₁`/`map₂`, `leanchecker --fresh` PASS): `stop_loss_single_1ext_laver_self_app_above_kappa_escapes_track_xxxix`.
